@@ -1,0 +1,77 @@
+# Bukti mesin hijau (Week 9, branch feature/13-notes-search, commit 45829fc)
+Tanggal: 2026-12-10 · Flutter 3.47.1 · dijalankan di 07-week-7-clean-architecture/
+
+$ dart format --output=none --set-exit-if-changed lib test
+Formatted 45 files (0 changed) in 0.13 seconds.
+exit=0
+
+$ flutter analyze
+Analyzing 07-week-7-clean-architecture...                       
+No issues found! (ran in 4.4s)
+
+$ grep -rn "^import" lib/features/*/domain lib/core | grep -E "package:flutter|sqflite|dio|/data/|/presentation/"
+(kosong: domain & core bebas Flutter/sqflite/dio/data/presentation)
+
+$ grep -rln "sqflite|openDatabase|AppDatabase" lib/features/*/presentation/{pages,widgets}
+(kosong: tidak ada panggilan database dari widget)
+
+$ flutter test test/search_filter_test.dart
+00:00 +0: filterNotesByTitle filter abaikan huruf besar/kecil
+00:00 +1: filterNotesByTitle spasi di awal/akhir query diabaikan
+00:00 +2: filterNotesByTitle query kosong atau hanya spasi mengembalikan semua
+00:00 +3: filterNotesByTitle daftar kosong dan judul non-ASCII
+00:00 +4: filterNotesByTitle query tak cocok mengembalikan kosong
+00:00 +5: visibleNotesProvider memisahkan total catatan dan hasil filter
+00:00 +6: All tests passed!
+
+$ flutter test (seluruh suite, reporter json diringkas per file)
+exit=0
+  cached_post_test.dart
+    [PASS] payload cache dapat diserialisasi dan dibaca kembali
+    [PASS] fromJson cache aman terhadap field hilang
+  format_test.dart
+    [PASS] parseNoteId aman untuk route tidak valid
+    [PASS] formatLastOpened menjaga teks waktu atau fallback
+  get_notes_test.dart
+    [PASS] GetNotes meneruskan daftar dari repository palsu
+    [PASS] GetNotes meneruskan Failure tanpa melempar
+    [PASS] AddNote menolak judul kosong sebelum menyentuh repository
+  note_test.dart
+    [PASS] NoteModel.fromMap aman terhadap field yang hilang
+    [PASS] flag dirty bertahan pada mapping model
+    [PASS] provider sukses dengan repository palsu
+    [PASS] provider menerima Failure dari repository palsu
+  notes_search_widget_test.dart
+    [PASS] mengetik menyaring daftar lalu pulih saat dikosongkan
+    [PASS] query tak cocok menampilkan empty state hasil pencarian
+    [PASS] tanpa catatan sama sekali tetap tampil Belum ada catatan
+    [PASS] kolom cari tetap sinkron dengan query saat halaman dibangun ulang
+    [PASS] hapus hasil filter terakhir tidak error dan badge dirty diperbarui
+    [PASS] query diubah dari luar kolom ikut tampil di kolom cari
+  notes_validation_widget_test.dart
+    [PASS] dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+    [PASS] dialog catatan baru error hilang saat judul diketik lalu catatan tersimpan
+    [PASS] dialog catatan baru pesan gagal simpan hilang saat pengguna mengetik lagi
+    [PASS] dialog catatan baru dialog ditutup saat menyimpan: badge dirty tetap diperbarui
+    [PASS] halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+    [PASS] halaman detail update gagal menampilkan snackbar
+    [PASS] halaman detail ketukan ganda hanya menyimpan sekali
+  search_filter_test.dart
+    [PASS] filterNotesByTitle filter abaikan huruf besar/kecil
+    [PASS] filterNotesByTitle spasi di awal/akhir query diabaikan
+    [PASS] filterNotesByTitle query kosong atau hanya spasi mengembalikan semua
+    [PASS] filterNotesByTitle daftar kosong dan judul non-ASCII
+    [PASS] filterNotesByTitle query tak cocok mengembalikan kosong
+    [PASS] visibleNotesProvider memisahkan total catatan dan hasil filter
+  validate_note_test.dart
+    [PASS] validateNoteTitle menolak judul kosong dan hanya spasi
+    [PASS] validateNoteTitle menerima judul berisi teks
+    [PASS] AddNote menyimpan judul dan isi yang sudah di-trim
+    [PASS] UpdateNote judul kosong ditolak sebelum repository disentuh
+    [PASS] UpdateNote judul valid di-trim dan ditandai dirty
+    [PASS] NotesNotifier tulis gagal: Failure dikembalikan, daftar tetap tampil
+  week7_after_golden_test.dart
+    [PASS] after notes pada layar ponsel
+    [PASS] after posts pada layar ponsel
+    [PASS] after settings pada layar ponsel
+  TOTAL: 39/39 pass

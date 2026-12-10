@@ -25,12 +25,12 @@ Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentas
 | 6 | Authentication, Security & FCM | ✅ | Auth, secure storage, FCM, test, dokumentasi, dan bukti perubahan token setelah clear data tersedia. |
 | 7 | Clean Architecture | ✅ | Refactor feature-first, dependency rule, test use case, dokumentasi, APK, dan screenshot tersedia. |
 | 8 | Mid Project Review | ✅ | Git Flow (`develop`, issue → PR → review → squash merge), CI format/analyze/test, validasi judul + 13 test, peer review & AI review terverifikasi, dan screenshot tersedia. |
-| 9 | AI-Assisted Development | ⬜ | Baru tersedia struktur folder dan README placeholder. |
+| 9 | AI-Assisted Development | ✅ | Fitur cari judul catatan + empty state dibuat dengan AI (Sonnet), diverifikasi 6 langkah, 4 bug/halusinasi dibuktikan, refactor ke provider, review AI dengan tabel terima/tolak, 39 test, `docs/ai-log.md`, dan screenshot BlueStacks tersedia. |
 | 10 | AI Feature Integration | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 | 11 | Performance Optimization | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 | 12 | Testing & Quality Assurance | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 
-Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–8 sudah selesai; Week 9–12 belum dikerjakan.
+Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–9 sudah selesai; Week 10–12 belum dikerjakan.
 
 ## Alur kerja
 
