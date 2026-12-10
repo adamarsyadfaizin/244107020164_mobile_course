@@ -1,0 +1,34 @@
+# Bukti MERAH: kode AI diterapkan apa adanya (commit belum ada, working tree di atas develop a70c0a7)
+
+## 1. dart format --set-exit-if-changed (aturan CI)
+Changed test\features\notes\search_notes_test.dart   <- file test buatan AI (gaya format Dart < 3.7)
+(notes_providers.dart juga ditandai, tetapi itu karena akhir baris LF/CRLF campur akibat cara developer menempel kode, bukan kesalahan AI)
+exit=1
+
+Cuplikan diff dart format pada test AI:
+-  test('filterNotesByTitle: case-insensitive dan query kosong tampilkan semua',
+-      () {
++  test(
++    'filterNotesByTitle: case-insensitive dan query kosong tampilkan semua',
++    () {
+
+## 2. flutter test (seluruh suite) dengan kode AI
+29 / 30 pass
+FAIL week7_after_golden_test.dart :: after notes pada layar ponsel   (golden berubah karena kolom cari; AI tidak menyebutnya)
+
+## 3. Ukuran perubahan (git diff --numstat -- lib)
+9	0	lib/features/notes/domain/usecases/search_notes.dart
+61	35	lib/features/notes/presentation/pages/notes_page.dart
+11	0	lib/features/notes/presentation/providers/notes_providers.dart
+total insert=81 (batas prompt: 80); klaim AI: 'sekitar 40 baris'
+NotesPage.build() = 91 baris (aturan jobsheet: pecah fungsi > 40 baris)
+
+## 4. Test desync (ditulis developer sebelum refactor) terhadap kode AI
+00:01 +3: kolom cari tetap sinkron dengan query saat halaman dibangun ulang
+Expected: exactly one matching candidate
+  Actual: _AncestorWidgetFinder:<Found 0 widgets with type "TextField" that are ancestors of widgets
+   Which: means none were found but one was expected
+  kolom cari tetap sinkron dengan query saat halaman dibangun ulang
+00:01 +3 -1: kolom cari tetap sinkron dengan query saat halaman dibangun ulang [E]
+  The test description was: kolom cari tetap sinkron dengan query saat halaman dibangun ulang
+  test/notes_search_widget_test.dart: kolom cari tetap sinkron dengan query saat halaman dibangun ulang

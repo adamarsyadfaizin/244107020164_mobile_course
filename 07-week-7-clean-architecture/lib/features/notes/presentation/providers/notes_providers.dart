@@ -8,6 +8,7 @@ import '../../domain/entities/note.dart';
 import '../../domain/repositories/note_repository.dart';
 import '../../domain/usecases/add_note.dart';
 import '../../domain/usecases/get_notes.dart';
+import '../../domain/usecases/search_notes.dart';
 import '../../domain/usecases/sync_notes.dart';
 import '../../domain/usecases/update_note.dart';
 
@@ -121,3 +122,31 @@ final notesSyncProvider = AsyncNotifierProvider<NotesSyncNotifier, int>(
   NotesSyncNotifier.new,
   retry: (retryCount, error) => null,
 );
+
+class NotesQueryNotifier extends Notifier<String> {
+  @override
+  String build() => '';
+
+  void set(String value) => state = value;
+}
+
+final notesQueryProvider = NotifierProvider<NotesQueryNotifier, String>(
+  NotesQueryNotifier.new,
+);
+
+/// Catatan yang tampil setelah difilter query, plus jumlah total catatan
+/// agar UI bisa membedakan "belum ada catatan" dan "tidak ada hasil".
+typedef VisibleNotes = ({List<Note> notes, int total, String query});
+
+final visibleNotesProvider = Provider<AsyncValue<VisibleNotes>>((ref) {
+  final query = ref.watch(notesQueryProvider);
+  return ref
+      .watch(notesProvider)
+      .whenData(
+        (all) => (
+          notes: filterNotesByTitle(all, query),
+          total: all.length,
+          query: query.trim(),
+        ),
+      );
+});

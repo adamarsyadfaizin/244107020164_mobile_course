@@ -1,0 +1,24 @@
+# Bukti MERAH temuan review AI #1 (setelah commit 527fa81, sebelum fix)
+00:01 +11: test/notes_search_widget_test.dart: query diubah dari luar kolom ikut tampil di kolom cari
+Expected: exactly one matching candidate
+  Actual: _AncestorWidgetFinder:<Found 0 widgets with type "TextField" that are ancestors of widgets
+   Which: means none were found but one was expected
+  query diubah dari luar kolom ikut tampil di kolom cari
+00:01 +11 -1: test/notes_search_widget_test.dart: query diubah dari luar kolom ikut tampil di kolom cari [E]
+  The test description was: query diubah dari luar kolom ikut tampil di kolom cari
+00:01 +11 -1: Some tests failed.
+
+# Bukti HIJAU setelah fix (ref.listen di NoteSearchField)
+00:00 +0: test/search_filter_test.dart: filterNotesByTitle filter abaikan huruf besar/kecil
+00:00 +1: test/search_filter_test.dart: filterNotesByTitle spasi di awal/akhir query diabaikan
+00:00 +2: test/search_filter_test.dart: filterNotesByTitle query kosong atau hanya spasi mengembalikan semua
+00:00 +3: test/search_filter_test.dart: filterNotesByTitle daftar kosong dan judul non-ASCII
+00:00 +4: test/search_filter_test.dart: filterNotesByTitle query tak cocok mengembalikan kosong
+00:00 +5: test/search_filter_test.dart: visibleNotesProvider memisahkan total catatan dan hasil filter
+00:00 +6: test/notes_search_widget_test.dart: mengetik menyaring daftar lalu pulih saat dikosongkan
+00:01 +7: test/notes_search_widget_test.dart: query tak cocok menampilkan empty state hasil pencarian
+00:01 +8: test/notes_search_widget_test.dart: tanpa catatan sama sekali tetap tampil Belum ada catatan
+00:01 +9: test/notes_search_widget_test.dart: kolom cari tetap sinkron dengan query saat halaman dibangun ulang
+00:01 +10: test/notes_search_widget_test.dart: hapus hasil filter terakhir tidak error dan badge dirty diperbarui
+00:01 +11: test/notes_search_widget_test.dart: query diubah dari luar kolom ikut tampil di kolom cari
+00:01 +12: All tests passed!
