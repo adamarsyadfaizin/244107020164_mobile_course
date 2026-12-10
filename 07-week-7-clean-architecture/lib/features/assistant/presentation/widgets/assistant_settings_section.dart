@@ -57,34 +57,55 @@ class AssistantSettingsSection extends ConsumerWidget {
   }
 
   Future<void> _editKey(BuildContext context, WidgetRef ref) async {
-    final controller = TextEditingController();
     final key = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('API key Gemini'),
-        content: TextField(
-          controller: controller,
-          obscureText: true,
-          autocorrect: false,
-          enableSuggestions: false,
-          decoration: const InputDecoration(
-            labelText: 'Tempel key dari Google AI Studio',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Simpan'),
-          ),
-        ],
-      ),
+      builder: (_) => const _ApiKeyDialog(),
     );
-    controller.dispose();
     if (key == null || key.isEmpty) return;
     await ref.read(apiKeyStatusProvider.notifier).save(key);
   }
+}
+
+/// Dialog memiliki controller-nya sendiri dan membuangnya di [State.dispose],
+/// yaitu setelah animasi tutup selesai. Membuang controller tepat setelah
+/// `showDialog` kembali membuat aplikasi crash (`_dependents.isEmpty`).
+class _ApiKeyDialog extends StatefulWidget {
+  const _ApiKeyDialog();
+
+  @override
+  State<_ApiKeyDialog> createState() => _ApiKeyDialogState();
+}
+
+class _ApiKeyDialogState extends State<_ApiKeyDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('API key Gemini'),
+    content: TextField(
+      controller: _controller,
+      obscureText: true,
+      autocorrect: false,
+      enableSuggestions: false,
+      decoration: const InputDecoration(
+        labelText: 'Tempel key dari Google AI Studio',
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Batal'),
+      ),
+      FilledButton(
+        onPressed: () => Navigator.pop(context, _controller.text.trim()),
+        child: const Text('Simpan'),
+      ),
+    ],
+  );
 }
