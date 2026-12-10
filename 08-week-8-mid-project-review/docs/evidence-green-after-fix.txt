@@ -1,0 +1,15 @@
+$ flutter test test/validate_note_test.dart test/notes_validation_widget_test.dart   # SESUDAH perbaikan
+All tests passed!
+test/notes_validation_widget_test.dart: dialog catatan baru dialog ditutup saat menyimpan: badge dirty tetap diperbarui
+test/notes_validation_widget_test.dart: dialog catatan baru error hilang saat judul diketik lalu catatan tersimpan
+test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+test/notes_validation_widget_test.dart: dialog catatan baru pesan gagal simpan hilang saat pengguna mengetik lagi
+test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+test/notes_validation_widget_test.dart: halaman detail ketukan ganda hanya menyimpan sekali
+test/notes_validation_widget_test.dart: halaman detail update gagal menampilkan snackbar
+test/validate_note_test.dart: AddNote menyimpan judul dan isi yang sudah di-trim
+test/validate_note_test.dart: NotesNotifier tulis gagal: Failure dikembalikan, daftar tetap tampil
+test/validate_note_test.dart: UpdateNote judul kosong ditolak sebelum repository disentuh
+test/validate_note_test.dart: UpdateNote judul valid di-trim dan ditandai dirty
+test/validate_note_test.dart: validateNoteTitle menerima judul berisi teks
+test/validate_note_test.dart: validateNoteTitle menolak judul kosong dan hanya spasi

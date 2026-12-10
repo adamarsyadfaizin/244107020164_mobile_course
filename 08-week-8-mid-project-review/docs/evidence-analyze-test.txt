@@ -1,0 +1,39 @@
+# Bukti mesin hijau — branch develop setelah merge PR #4 dan #5 (daf401c)
+
+$ dart format --output=none --set-exit-if-changed lib test
+Formatted 41 files (0 changed) in 0.26 seconds.
+exit=0
+
+$ flutter analyze
+Analyzing 07-week-7-clean-architecture...                       
+No issues found! (ran in 7.9s)
+
+$ flutter test --reporter json   # diringkas: satu baris per test
+PASS test/cached_post_test.dart: fromJson cache aman terhadap field hilang
+PASS test/cached_post_test.dart: payload cache dapat diserialisasi dan dibaca kembali
+PASS test/format_test.dart: formatLastOpened menjaga teks waktu atau fallback
+PASS test/format_test.dart: parseNoteId aman untuk route tidak valid
+PASS test/get_notes_test.dart: AddNote menolak judul kosong sebelum menyentuh repository
+PASS test/get_notes_test.dart: GetNotes meneruskan Failure tanpa melempar
+PASS test/get_notes_test.dart: GetNotes meneruskan daftar dari repository palsu
+PASS test/note_test.dart: NoteModel.fromMap aman terhadap field yang hilang
+PASS test/note_test.dart: flag dirty bertahan pada mapping model
+PASS test/note_test.dart: provider menerima Failure dari repository palsu
+PASS test/note_test.dart: provider sukses dengan repository palsu
+PASS test/notes_validation_widget_test.dart: dialog catatan baru dialog ditutup saat menyimpan: badge dirty tetap diperbarui
+PASS test/notes_validation_widget_test.dart: dialog catatan baru error hilang saat judul diketik lalu catatan tersimpan
+PASS test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+PASS test/notes_validation_widget_test.dart: dialog catatan baru pesan gagal simpan hilang saat pengguna mengetik lagi
+PASS test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+PASS test/notes_validation_widget_test.dart: halaman detail ketukan ganda hanya menyimpan sekali
+PASS test/notes_validation_widget_test.dart: halaman detail update gagal menampilkan snackbar
+PASS test/validate_note_test.dart: AddNote menyimpan judul dan isi yang sudah di-trim
+PASS test/validate_note_test.dart: NotesNotifier tulis gagal: Failure dikembalikan, daftar tetap tampil
+PASS test/validate_note_test.dart: UpdateNote judul kosong ditolak sebelum repository disentuh
+PASS test/validate_note_test.dart: UpdateNote judul valid di-trim dan ditandai dirty
+PASS test/validate_note_test.dart: validateNoteTitle menerima judul berisi teks
+PASS test/validate_note_test.dart: validateNoteTitle menolak judul kosong dan hanya spasi
+PASS test/week7_after_golden_test.dart: after notes pada layar ponsel
+PASS test/week7_after_golden_test.dart: after posts pada layar ponsel
+PASS test/week7_after_golden_test.dart: after settings pada layar ponsel
+TOTAL 27 test, 27 lulus
