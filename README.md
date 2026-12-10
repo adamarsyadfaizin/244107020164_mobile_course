@@ -13,7 +13,7 @@ Repository portofolio praktikum Mobile Development milik:
 
 ## Checklist Week 1–12
 
-Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentasi, dan screenshot yang tersedia di repository lokal per 12 Oktober 2026.
+Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentasi, dan screenshot yang tersedia di repository lokal per 10 Desember 2026.
 
 | Week | Materi | Status | Catatan |
 | ---: | --- | :---: | --- |
@@ -24,13 +24,17 @@ Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentas
 | 5 | Local Storage & Offline First | ✅ | SharedPreferences, SQLite, offline-first, test, dokumentasi, dan screenshot tersedia. |
 | 6 | Authentication, Security & FCM | ✅ | Auth, secure storage, FCM, test, dokumentasi, dan bukti perubahan token setelah clear data tersedia. |
 | 7 | Clean Architecture | ✅ | Refactor feature-first, dependency rule, test use case, dokumentasi, APK, dan screenshot tersedia. |
-| 8 | Mid Project Review | ⬜ | Baru tersedia struktur folder dan README placeholder. |
+| 8 | Mid Project Review | ✅ | Git Flow (`develop`, issue → PR → review → squash merge), CI format/analyze/test, validasi judul + 13 test, peer review & AI review terverifikasi, dan screenshot tersedia. |
 | 9 | AI-Assisted Development | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 | 10 | AI Feature Integration | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 | 11 | Performance Optimization | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 | 12 | Testing & Quality Assurance | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 
-Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–7 sudah selesai; Week 8–12 belum dikerjakan.
+Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–8 sudah selesai; Week 9–12 belum dikerjakan.
+
+## Alur kerja
+
+Sejak Week 8 repository memakai Git Flow: `main` hanya menerima rilis dari `develop`, setiap perubahan dimulai dari issue dan masuk lewat PR kecil ke `develop`, dan workflow `.github/workflows/flutter-ci.yml` menolak PR yang belum lolos `dart format`, `flutter analyze`, atau `flutter test`.
 
 ## Struktur repository
 
