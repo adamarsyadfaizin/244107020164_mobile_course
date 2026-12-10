@@ -1,0 +1,11 @@
+$ flutter test test/validate_note_test.dart test/notes_validation_widget_test.dart   # commit dd1a786 + test baru, SEBELUM perbaikan
+Expected: no matching candidates
+  Actual: _TextWidgetFinder:<Found 1 widget with text "Gagal menyimpan catatan.": [
+00:01 +8 -1: test/notes_validation_widget_test.dart: dialog catatan baru pesan gagal simpan hilang saat pengguna mengetik lagi [E]
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "1 dirty": []>
+00:02 +8 -2: test/notes_validation_widget_test.dart: dialog catatan baru dialog ditutup saat menyimpan: badge dirty tetap diperbarui [E]
+Expected: <1>
+  Actual: <2>
+00:02 +10 -3: test/notes_validation_widget_test.dart: halaman detail ketukan ganda hanya menyimpan sekali [E]
+00:02 +10 -3: Some tests failed.

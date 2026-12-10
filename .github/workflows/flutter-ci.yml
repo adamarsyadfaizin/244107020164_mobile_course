@@ -1,0 +1,40 @@
+name: flutter-ci
+
+# PR kotor (format/analyze/test gagal) ditolak sebelum reviewer membaca kode.
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  notes-app:
+    name: format + analyze + test (week 7 notes)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 07-week-7-clean-architecture
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.1
+          cache: true
+
+      - name: flutter pub get
+        run: flutter pub get
+
+      - name: dart format (gagal bila ada file belum rapi)
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: flutter analyze
+        run: flutter analyze
+
+      - name: flutter test (golden hanya dijalankan lokal)
+        run: flutter test --exclude-tags golden
