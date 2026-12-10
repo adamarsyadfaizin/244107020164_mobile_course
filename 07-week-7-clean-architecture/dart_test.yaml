@@ -1,0 +1,5 @@
+tags:
+  golden:
+    description: >-
+      Golden test bergantung pada rendering font OS. Dijalankan lokal
+      (Windows); CI Linux memakai --exclude-tags golden.
