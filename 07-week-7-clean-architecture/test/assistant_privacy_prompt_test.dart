@@ -90,6 +90,18 @@ void main() {
       );
     });
 
+    test('kata dasar mirip ikut cocok, kata umum diabaikan', () {
+      expect(
+        localFallbackAnswer('Apa saja yang perlu saya beli?', notes),
+        contains('"Belanja mingguan"'),
+      );
+      final umum = [_note(3, 'Saya yang menulis ini saja')];
+      expect(
+        localFallbackAnswer('Apa saja yang perlu saya beli?', umum),
+        contains('tidak ada catatan yang cocok'),
+      );
+    });
+
     test('memberi tahu bila tidak ada catatan yang cocok', () {
       expect(
         localFallbackAnswer('cuaca besok', notes),
