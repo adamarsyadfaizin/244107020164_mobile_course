@@ -1,6 +1,7 @@
 import '../../../../core/failures.dart';
 import '../entities/note.dart';
 import '../repositories/note_repository.dart';
+import '../validators/note_title.dart';
 
 class AddNote {
   const AddNote(this._repository);
@@ -9,14 +10,9 @@ class AddNote {
   Future<({Note? note, Failure? failure})> call({
     required String title,
     String body = '',
-  }) {
-    final cleanTitle = title.trim();
-    if (cleanTitle.isEmpty) {
-      return Future.value((
-        note: null,
-        failure: const LocalFailure('Judul catatan harus diisi.'),
-      ));
-    }
-    return _repository.addNote(title: cleanTitle, body: body.trim());
+  }) async {
+    final invalid = validateNoteTitle(title);
+    if (invalid != null) return (note: null, failure: invalid);
+    return _repository.addNote(title: title.trim(), body: body.trim());
   }
 }

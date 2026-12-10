@@ -25,7 +25,7 @@ void main() {
   test('AddNote menolak judul kosong sebelum menyentuh repository', () async {
     final repo = FakeNoteRepository();
     final result = await AddNote(repo)(title: '   ');
-    expect(result.failure, isA<LocalFailure>());
+    expect(result.failure, isA<ValidationFailure>());
     expect(repo.items, isEmpty);
   });
 }
