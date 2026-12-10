@@ -1,0 +1,240 @@
+diff --git a/07-week-7-clean-architecture/lib/features/notes/domain/usecases/search_notes.dart b/07-week-7-clean-architecture/lib/features/notes/domain/usecases/search_notes.dart
+new file mode 100644
+index 0000000..3968b33
+--- /dev/null
++++ b/07-week-7-clean-architecture/lib/features/notes/domain/usecases/search_notes.dart
+@@ -0,0 +1,9 @@
++import '../entities/note.dart';
++
++/// Menyaring catatan berdasarkan judul, tidak peka huruf besar/kecil.
++/// Query kosong (atau hanya spasi) mengembalikan semua catatan.
++List<Note> filterNotesByTitle(List<Note> notes, String query) {
++  final q = query.trim().toLowerCase();
++  if (q.isEmpty) return notes;
++  return notes.where((n) => n.title.toLowerCase().contains(q)).toList();
++}
+diff --git a/07-week-7-clean-architecture/lib/features/notes/presentation/pages/notes_page.dart b/07-week-7-clean-architecture/lib/features/notes/presentation/pages/notes_page.dart
+index 9141d3d..1049216 100644
+--- a/07-week-7-clean-architecture/lib/features/notes/presentation/pages/notes_page.dart
++++ b/07-week-7-clean-architecture/lib/features/notes/presentation/pages/notes_page.dart
+@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+ import '../../../../app_providers.dart';
+ import '../../../../core/failures.dart';
++import '../../domain/usecases/search_notes.dart';
+ import '../providers/notes_providers.dart';
+ import '../widgets/add_note_dialog.dart';
+ import '../widgets/note_tile.dart';
+@@ -13,6 +14,7 @@ class NotesPage extends ConsumerWidget {
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+     final notesAsync = ref.watch(notesProvider);
++    final query = ref.watch(notesQueryProvider);
+     final dirtyCount = ref.watch(notesSyncProvider).value ?? 0;
+     final forceOffline = ref.watch(forceOfflineProvider);
+     return Scaffold(
+@@ -30,46 +32,70 @@ class NotesPage extends ConsumerWidget {
+           ),
+         ],
+       ),
+-      body: notesAsync.when(
+-        loading: () => const Center(child: CircularProgressIndicator()),
+-        error: (error, stack) => Center(
+-          child: Column(
+-            mainAxisSize: MainAxisSize.min,
+-            children: [
+-              Text(failureMessage(error)),
+-              const SizedBox(height: 12),
+-              FilledButton(
+-                onPressed: () => ref.invalidate(notesProvider),
+-                child: const Text('Coba lagi'),
++      body: Column(
++        children: [
++          Padding(
++            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
++            child: TextField(
++              decoration: const InputDecoration(
++                prefixIcon: Icon(Icons.search),
++                hintText: 'Cari judul catatan',
++                border: OutlineInputBorder(),
+               ),
+-            ],
++              onChanged: (value) =>
++                  ref.read(notesQueryProvider.notifier).set(value),
++            ),
+           ),
+-        ),
+-        data: (notes) {
+-          if (notes.isEmpty) {
+-            return const Center(child: Text('Belum ada catatan.'));
+-          }
+-          return RefreshIndicator(
+-            onRefresh: () => ref.read(notesProvider.notifier).refresh(),
+-            child: ListView.builder(
+-              itemCount: notes.length,
+-              itemBuilder: (context, index) {
+-                final note = notes[index];
+-                return NoteTile(
+-                  note: note,
+-                  onDelete: note.id == null
+-                      ? () {}
+-                      : () async {
+-                          await ref
+-                              .read(notesProvider.notifier)
+-                              .delete(note.id!);
+-                          ref.invalidate(notesSyncProvider);
+-                        },
++          Expanded(
++            child: notesAsync.when(
++              loading: () => const Center(child: CircularProgressIndicator()),
++              error: (error, stack) => Center(
++                child: Column(
++                  mainAxisSize: MainAxisSize.min,
++                  children: [
++                    Text(failureMessage(error)),
++                    const SizedBox(height: 12),
++                    FilledButton(
++                      onPressed: () => ref.invalidate(notesProvider),
++                      child: const Text('Coba lagi'),
++                    ),
++                  ],
++                ),
++              ),
++              data: (notes) {
++                if (notes.isEmpty) {
++                  return const Center(child: Text('Belum ada catatan.'));
++                }
++                final shown = filterNotesByTitle(notes, query);
++                if (shown.isEmpty) {
++                  return Center(
++                    child: Text('Tidak ada hasil untuk "${query.trim()}".'),
++                  );
++                }
++                return RefreshIndicator(
++                  onRefresh: () => ref.read(notesProvider.notifier).refresh(),
++                  child: ListView.builder(
++                    itemCount: shown.length,
++                    itemBuilder: (context, index) {
++                      final note = shown[index];
++                      return NoteTile(
++                        note: note,
++                        onDelete: note.id == null
++                            ? () {}
++                            : () async {
++                                await ref
++                                    .read(notesProvider.notifier)
++                                    .delete(note.id!);
++                                ref.invalidate(notesSyncProvider);
++                              },
++                      );
++                    },
++                  ),
+                 );
+               },
+             ),
+-          );
+-        },
++          ),
++        ],
+       ),
+       floatingActionButton: FloatingActionButton(
+         onPressed: () => _showAddDialog(context),
+diff --git a/07-week-7-clean-architecture/lib/features/notes/presentation/providers/notes_providers.dart b/07-week-7-clean-architecture/lib/features/notes/presentation/providers/notes_providers.dart
+index 77300de..a67e7f1 100644
+--- a/07-week-7-clean-architecture/lib/features/notes/presentation/providers/notes_providers.dart
++++ b/07-week-7-clean-architecture/lib/features/notes/presentation/providers/notes_providers.dart
+@@ -121,3 +121,14 @@ final notesSyncProvider = AsyncNotifierProvider<NotesSyncNotifier, int>(
+   NotesSyncNotifier.new,
+   retry: (retryCount, error) => null,
+ );
++
++class NotesQueryNotifier extends Notifier<String> {
++  @override
++  String build() => '';
++
++  void set(String value) => state = value;
++}
++
++final notesQueryProvider = NotifierProvider<NotesQueryNotifier, String>(
++  NotesQueryNotifier.new,
++);
+diff --git a/test/features/notes/search_notes_test.dart b/test/features/notes/search_notes_test.dart
+new file mode 100644
+index 0000000..1ce5fba
+--- /dev/null
++++ b/test/features/notes/search_notes_test.dart
+@@ -0,0 +1,74 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++// Ganti week5_offline_notes dengan nama di pubspec.yaml.
++import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
++import 'package:week5_offline_notes/features/notes/domain/usecases/search_notes.dart';
++import 'package:week5_offline_notes/features/notes/presentation/pages/notes_page.dart';
++import 'package:week5_offline_notes/features/notes/presentation/providers/notes_providers.dart';
++
++import '../../fakes/fake_note_repository.dart';
++
++Note _note(int id, String title) =>
++    Note(id: id, title: title, updatedAt: DateTime(2026, 1, 1));
++
++Future<void> _pump(WidgetTester tester, List<Note> items) async {
++  await tester.pumpWidget(
++    ProviderScope(
++      overrides: [
++        noteRepositoryProvider.overrideWithValue(
++          FakeNoteRepository(items: items),
++        ),
++      ],
++      child: const MaterialApp(home: NotesPage()),
++    ),
++  );
++  await tester.pumpAndSettle();
++}
++
++void main() {
++  // Test 1 (unit): tidak peka huruf besar/kecil, query kosong = semua.
++  test('filterNotesByTitle: case-insensitive dan query kosong tampilkan semua',
++      () {
++    final notes = [_note(1, 'Belanja Mingguan'), _note(2, 'Rapat Tim')];
++
++    expect(filterNotesByTitle(notes, 'bELAnja').map((n) => n.id), [1]);
++    expect(filterNotesByTitle(notes, ''), notes);
++    expect(filterNotesByTitle(notes, '   '), notes);
++    expect(filterNotesByTitle(notes, 'xyz'), isEmpty);
++  });
++
++  // Test 2 (widget): mengetik menyaring daftar, mengosongkan memulihkannya.
++  testWidgets('mengetik di kolom cari menyaring daftar lalu pulih saat dikosongkan',
++      (tester) async {
++    await _pump(tester, [_note(1, 'Belanja Mingguan'), _note(2, 'Rapat Tim')]);
++    expect(find.text('Belanja Mingguan'), findsOneWidget);
++    expect(find.text('Rapat Tim'), findsOneWidget);
++
++    await tester.enterText(find.byType(TextField), 'RAPAT');
++    await tester.pump();
++    expect(find.text('Rapat Tim'), findsOneWidget);
++    expect(find.text('Belanja Mingguan'), findsNothing);
++
++    await tester.enterText(find.byType(TextField), '');
++    await tester.pump();
++    expect(find.text('Belanja Mingguan'), findsOneWidget);
++    expect(find.text('Rapat Tim'), findsOneWidget);
++  });
++
++  // Test 3 (widget): empty state "tidak ada hasil" berbeda dari "belum ada".
++  testWidgets('empty state tidak ada hasil berbeda dari belum ada catatan',
++      (tester) async {
++    await _pump(tester, [_note(1, 'Belanja Mingguan')]);
++    await tester.enterText(find.byType(TextField), 'zzz');
++    await tester.pump();
++    expect(find.textContaining('Tidak ada hasil'), findsOneWidget);
++    expect(find.text('Belum ada catatan.'), findsNothing);
++
++    // Repository kosong tetap menampilkan pesan lama.
++    await _pump(tester, const []);
++    expect(find.text('Belum ada catatan.'), findsOneWidget);
++    expect(find.textContaining('Tidak ada hasil'), findsNothing);
++  });
++}

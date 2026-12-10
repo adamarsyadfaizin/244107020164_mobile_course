@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app_providers.dart';
 import '../../../../core/failures.dart';
+import '../../domain/entities/note.dart';
 import '../providers/notes_providers.dart';
 import '../widgets/add_note_dialog.dart';
+import '../widgets/note_search_field.dart';
 import '../widgets/note_tile.dart';
 
 class NotesPage extends ConsumerWidget {
@@ -12,7 +14,6 @@ class NotesPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final notesAsync = ref.watch(notesProvider);
     final dirtyCount = ref.watch(notesSyncProvider).value ?? 0;
     final forceOffline = ref.watch(forceOfflineProvider);
     return Scaffold(
@@ -30,46 +31,11 @@ class NotesPage extends ConsumerWidget {
           ),
         ],
       ),
-      body: notesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(failureMessage(error)),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: () => ref.invalidate(notesProvider),
-                child: const Text('Coba lagi'),
-              ),
-            ],
-          ),
-        ),
-        data: (notes) {
-          if (notes.isEmpty) {
-            return const Center(child: Text('Belum ada catatan.'));
-          }
-          return RefreshIndicator(
-            onRefresh: () => ref.read(notesProvider.notifier).refresh(),
-            child: ListView.builder(
-              itemCount: notes.length,
-              itemBuilder: (context, index) {
-                final note = notes[index];
-                return NoteTile(
-                  note: note,
-                  onDelete: note.id == null
-                      ? () {}
-                      : () async {
-                          await ref
-                              .read(notesProvider.notifier)
-                              .delete(note.id!);
-                          ref.invalidate(notesSyncProvider);
-                        },
-                );
-              },
-            ),
-          );
-        },
+      body: const Column(
+        children: [
+          NoteSearchField(),
+          Expanded(child: _NotesBody()),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddDialog(context),
@@ -108,4 +74,67 @@ class NotesPage extends ConsumerWidget {
       SnackBar(content: Text('$count catatan berhasil disinkronkan.')),
     );
   }
+}
+
+class _NotesBody extends ConsumerWidget {
+  const _NotesBody();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ref
+        .watch(visibleNotesProvider)
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stack) => Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(failureMessage(error)),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => ref.invalidate(notesProvider),
+                  child: const Text('Coba lagi'),
+                ),
+              ],
+            ),
+          ),
+          data: (view) {
+            if (view.total == 0) {
+              return const Center(child: Text('Belum ada catatan.'));
+            }
+            if (view.notes.isEmpty) {
+              return Center(
+                child: Text('Tidak ada hasil untuk "${view.query}".'),
+              );
+            }
+            return _NotesList(notes: view.notes);
+          },
+        );
+  }
+}
+
+class _NotesList extends ConsumerWidget {
+  const _NotesList({required this.notes});
+
+  final List<Note> notes;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => RefreshIndicator(
+    onRefresh: () => ref.read(notesProvider.notifier).refresh(),
+    child: ListView.builder(
+      itemCount: notes.length,
+      itemBuilder: (context, index) {
+        final note = notes[index];
+        return NoteTile(
+          note: note,
+          onDelete: note.id == null
+              ? () {}
+              : () async {
+                  await ref.read(notesProvider.notifier).delete(note.id!);
+                  ref.invalidate(notesSyncProvider);
+                },
+        );
+      },
+    ),
+  );
 }
