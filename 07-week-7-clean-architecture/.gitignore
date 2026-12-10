@@ -6,3 +6,9 @@
 !/test/
 !/screenshots/
 !/docs/
+# Week 8: manifest + aturan lint di-track agar CI dan reviewer bisa
+# menjalankan flutter analyze/test tanpa salinan lokal.
+!/pubspec.yaml
+!/pubspec.lock
+!/analysis_options.yaml
+!/dart_test.yaml
