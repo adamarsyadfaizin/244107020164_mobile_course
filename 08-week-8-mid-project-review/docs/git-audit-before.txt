@@ -1,0 +1,20 @@
+$ git log --oneline -15 main (sebelum Week 8)
+d416572 docs: mark week 1 through 7 completed
+30099af docs: update mobile course portfolio through week 7
+615d546 refactor: week7 clean architecture
+6c6b423 chore: snapshot before clean architecture
+3bf9c5d lab 1
+c2a34eb feat: week2
+f13d7f7 refactor: move screenshots into week 1
+fa4f59c feat: push
+f3c5f02 feat: create week 1 Flutter profile app
+4ca637d feat: create week 1 Flutter profile app
+a8c2d06 Initial commit
+
+$ git branch -a (sebelum Week 8)
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+$ git status
+nothing to commit, working tree clean
