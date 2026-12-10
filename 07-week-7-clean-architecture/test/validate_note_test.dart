@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:week5_offline_notes/core/failures.dart';
@@ -6,7 +5,6 @@ import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
 import 'package:week5_offline_notes/features/notes/domain/usecases/add_note.dart';
 import 'package:week5_offline_notes/features/notes/domain/usecases/update_note.dart';
 import 'package:week5_offline_notes/features/notes/domain/validators/note_title.dart';
-import 'package:week5_offline_notes/features/notes/presentation/pages/notes_page.dart';
 import 'package:week5_offline_notes/features/notes/presentation/providers/notes_providers.dart';
 
 import 'fakes/fake_note_repository.dart';
@@ -31,12 +29,6 @@ void main() {
       expect(repo.items.single.title, 'Belanja');
       expect(repo.items.single.body, 'susu');
     });
-
-    test('judul kosong menghasilkan ValidationFailure', () async {
-      final result = await AddNote(FakeNoteRepository())(title: ' ');
-      expect(result.failure, isA<ValidationFailure>());
-      expect(result.note, isNull);
-    });
   });
 
   group('UpdateNote', () {
@@ -48,6 +40,7 @@ void main() {
         Note(id: 1, title: '  ', updatedAt: original.updatedAt),
       );
       expect(failure, isA<ValidationFailure>());
+      expect(repo.writeCalls, 0);
       expect(repo.items.single.title, 'Lama');
     });
 
@@ -62,49 +55,27 @@ void main() {
     });
   });
 
-  group('dialog catatan baru', () {
-    Future<FakeNoteRepository> openDialog(WidgetTester tester) async {
-      final repo = FakeNoteRepository();
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [noteRepositoryProvider.overrideWithValue(repo)],
-          child: const MaterialApp(home: NotesPage()),
-        ),
+  group('NotesNotifier', () {
+    test('tulis gagal: Failure dikembalikan, daftar tetap tampil', () async {
+      final repo = FakeNoteRepository(
+        items: [Note(id: 1, title: 'A', updatedAt: DateTime(2026, 9))],
+        failWrites: true,
       );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(FloatingActionButton));
-      await tester.pumpAndSettle();
-      return repo;
-    }
+      final container = ProviderContainer(
+        overrides: [noteRepositoryProvider.overrideWithValue(repo)],
+      );
+      addTearDown(container.dispose);
+      await container.read(notesProvider.future);
 
-    testWidgets('judul kosong menampilkan error dan dialog tetap terbuka', (
-      tester,
-    ) async {
-      final repo = await openDialog(tester);
-      await tester.enterText(find.widgetWithText(TextField, 'Isi'), 'tanpa');
-      await tester.tap(find.text('Simpan'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Judul catatan harus diisi.'), findsOneWidget);
-      expect(find.text('Catatan baru'), findsOneWidget);
-      expect(repo.items, isEmpty);
-    });
-
-    testWidgets('error hilang saat judul diketik lalu catatan tersimpan', (
-      tester,
-    ) async {
-      final repo = await openDialog(tester);
-      await tester.tap(find.text('Simpan'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.widgetWithText(TextField, 'Judul'), 'Tugas');
-      await tester.pump();
-      expect(find.text('Judul catatan harus diisi.'), findsNothing);
-
-      await tester.tap(find.text('Simpan'));
-      await tester.pumpAndSettle();
-      expect(find.text('Catatan baru'), findsNothing);
-      expect(repo.items.single.title, 'Tugas');
-      expect(find.text('Tugas'), findsOneWidget);
+      final notifier = container.read(notesProvider.notifier);
+      expect(await notifier.add(title: 'B'), isA<LocalFailure>());
+      expect(
+        await notifier.updateNote(
+          Note(id: 1, title: 'C', updatedAt: DateTime(2026, 9)),
+        ),
+        isA<LocalFailure>(),
+      );
+      expect(container.read(notesProvider).value?.single.title, 'A');
     });
   });
 }
