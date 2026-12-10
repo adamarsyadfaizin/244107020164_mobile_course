@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app_providers.dart';
 import '../../../../core/failures.dart';
 import '../providers/notes_providers.dart';
+import '../widgets/add_note_dialog.dart';
 import '../widgets/note_tile.dart';
 
 class NotesPage extends ConsumerWidget {
@@ -71,56 +72,14 @@ class NotesPage extends ConsumerWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _showAddDialog(context, ref),
+        onPressed: () => _showAddDialog(context),
         child: const Icon(Icons.add),
       ),
     );
   }
 
-  Future<void> _showAddDialog(BuildContext context, WidgetRef ref) async {
-    final titleController = TextEditingController();
-    final bodyController = TextEditingController();
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Catatan baru'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleController,
-              autofocus: true,
-              decoration: const InputDecoration(labelText: 'Judul'),
-            ),
-            TextField(
-              controller: bodyController,
-              decoration: const InputDecoration(labelText: 'Isi'),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () async {
-              final title = titleController.text.trim();
-              if (title.isEmpty) return;
-              Navigator.pop(dialogContext);
-              await ref
-                  .read(notesProvider.notifier)
-                  .add(title: title, body: bodyController.text.trim());
-              ref.invalidate(notesSyncProvider);
-            },
-            child: const Text('Simpan'),
-          ),
-        ],
-      ),
-    );
-    titleController.dispose();
-    bodyController.dispose();
-  }
+  Future<void> _showAddDialog(BuildContext context) =>
+      showDialog<void>(context: context, builder: (_) => const AddNoteDialog());
 
   Future<void> _synchronize(
     BuildContext context,

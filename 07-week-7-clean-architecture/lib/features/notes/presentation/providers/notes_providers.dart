@@ -9,6 +9,7 @@ import '../../domain/repositories/note_repository.dart';
 import '../../domain/usecases/add_note.dart';
 import '../../domain/usecases/get_notes.dart';
 import '../../domain/usecases/sync_notes.dart';
+import '../../domain/usecases/update_note.dart';
 
 final noteRepositoryProvider = Provider<NoteRepository>(
   (ref) => NoteRepositoryImpl(openNotesDb),
@@ -20,6 +21,10 @@ final getNotesProvider = Provider<GetNotes>(
 
 final addNoteProvider = Provider<AddNote>(
   (ref) => AddNote(ref.watch(noteRepositoryProvider)),
+);
+
+final updateNoteProvider = Provider<UpdateNote>(
+  (ref) => UpdateNote(ref.watch(noteRepositoryProvider)),
 );
 
 final syncNotesProvider = Provider<SyncNotes>(
@@ -34,21 +39,18 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
     return result.notes;
   }
 
-  Future<void> add({required String title, String body = ''}) async {
+  /// Kegagalan tulis dikembalikan ke pemanggil agar UI bisa menampilkannya
+  /// di form. Daftar catatan yang sudah tampil tidak diganti menjadi error.
+  Future<Failure?> add({required String title, String body = ''}) async {
     final result = await ref.read(addNoteProvider)(title: title, body: body);
-    if (result.failure != null) {
-      state = AsyncError(result.failure!, StackTrace.current);
-      return;
-    }
+    if (result.failure != null) return result.failure;
     await refresh();
+    return null;
   }
 
   Future<Failure?> updateNote(Note note) async {
-    final failure = await ref.read(noteRepositoryProvider).updateNote(note);
-    if (failure != null) {
-      state = AsyncError(failure, StackTrace.current);
-      return failure;
-    }
+    final failure = await ref.read(updateNoteProvider)(note);
+    if (failure != null) return failure;
     await refresh();
     return null;
   }

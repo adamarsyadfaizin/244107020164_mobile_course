@@ -39,6 +39,7 @@ class _NoteDetailForm extends ConsumerStatefulWidget {
 class _NoteDetailFormState extends ConsumerState<_NoteDetailForm> {
   late final TextEditingController _titleController;
   late final TextEditingController _bodyController;
+  String? _titleError;
 
   @override
   void initState() {
@@ -60,7 +61,10 @@ class _NoteDetailFormState extends ConsumerState<_NoteDetailForm> {
     children: [
       TextField(
         controller: _titleController,
-        decoration: const InputDecoration(labelText: 'Judul'),
+        decoration: InputDecoration(labelText: 'Judul', errorText: _titleError),
+        onChanged: (_) {
+          if (_titleError != null) setState(() => _titleError = null);
+        },
       ),
       const SizedBox(height: 16),
       TextField(
@@ -75,21 +79,23 @@ class _NoteDetailFormState extends ConsumerState<_NoteDetailForm> {
   );
 
   Future<void> _save() async {
-    final title = _titleController.text.trim();
-    if (title.isEmpty) return;
     final failure = await ref
         .read(notesProvider.notifier)
         .updateNote(
           Note(
             id: widget.note.id,
-            title: title,
-            body: _bodyController.text.trim(),
+            title: _titleController.text,
+            body: _bodyController.text,
             updatedAt: widget.note.updatedAt,
             dirty: true,
           ),
         );
+    if (!mounted) return;
+    if (failure is ValidationFailure) {
+      setState(() => _titleError = failure.message);
+      return;
+    }
     if (failure != null) {
-      if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(failure.message)));
       return;
@@ -97,7 +103,6 @@ class _NoteDetailFormState extends ConsumerState<_NoteDetailForm> {
     ref
       ..invalidate(noteDetailProvider(widget.note.id!))
       ..invalidate(notesSyncProvider);
-    if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Catatan diperbarui.')));
   }
