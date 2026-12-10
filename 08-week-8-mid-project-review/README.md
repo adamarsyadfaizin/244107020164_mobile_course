@@ -30,6 +30,7 @@ chore/ci-format-analyze          → PR #4 (squash)  Closes #1
 feature/2-notes-title-validation → PR #5 (squash)  Closes #2
 docs/3-review-evidence           → PR #7 (squash)  Refs #3
 docs/3-week8-readme              → PR #8 (squash)  Closes #3
+docs/10-emulator-screenshots     → PR #11 (squash) Closes #10
 ```
 
 Branch dihapus setelah merge agar daftar branch tetap pendek. Audit riwayat lama dan tulis ulang pesan commit ada di [`docs/review-checklist.md`](docs/review-checklist.md).
@@ -43,6 +44,7 @@ Branch dihapus setelah merge agar daftar branch tetap pendek. Audit riwayat lama
 | [#1](https://github.com/adamarsyadfaizin/244107020164_mobile_course/issues/1) | CI belum ada; pubspec tidak di-track | [#4](https://github.com/adamarsyadfaizin/244107020164_mobile_course/pull/4) `ci: wajibkan format, analyze, dan test pada PR` | CI hijau | squash-merged ke `develop` |
 | [#2](https://github.com/adamarsyadfaizin/244107020164_mobile_course/issues/2) | Judul kosong diabaikan tanpa pesan error | [#5](https://github.com/adamarsyadfaizin/244107020164_mobile_course/pull/5) `feat(notes): validasi judul kosong + test` | Peer: **Request changes** → perbaikan → **Approve**; AI review (Sonnet) diverifikasi | squash-merged ke `develop` |
 | [#3](https://github.com/adamarsyadfaizin/244107020164_mobile_course/issues/3) | Dokumentasi Week 8 | [#7](https://github.com/adamarsyadfaizin/244107020164_mobile_course/pull/7) docs + [#8](https://github.com/adamarsyadfaizin/244107020164_mobile_course/pull/8) README | dipecah 2 PR kecil | squash-merged ke `develop` |
+| [#10](https://github.com/adamarsyadfaizin/244107020164_mobile_course/issues/10) | Screenshot emulator BlueStacks (ADB baru diaktifkan) | [#11](https://github.com/adamarsyadfaizin/244107020164_mobile_course/pull/11) | CI hijau | squash-merged ke `develop` |
 | [#6](https://github.com/adamarsyadfaizin/244107020164_mobile_course/issues/6) | `delete`/`refresh` masih menghapus daftar saat gagal; N1, N2 dari re-review | — | ditunda (di luar scope #2) | terbuka |
 
 ## Fitur utama PR #5
@@ -58,11 +60,24 @@ Dependency rule tetap terjaga. Grep `package:flutter|dio|sqflite|firebase` di `l
 
 ## Screenshot
 
-**Alur aplikasi (simulasi).** Layar dirender dari widget asli (`NotesPage`, `AddNoteDialog`, `NoteDetailPage`) dengan `flutter_test` pada ukuran 390 × 844 dan repository palsu, sama seperti metode Week 7. APK debug berhasil dipasang di BlueStacks, tetapi opsi *Android Debug Bridge* di BlueStacks nonaktif, sehingga ketukan otomatis lewat ADB ditolak. Karena itu screenshot emulator belum diambil (lihat *Hal yang belum*).
+**Alur aplikasi di emulator BlueStacks** (APK debug, SQLite asli, 1600 × 900). Alur dijalankan lewat `adb shell input`, dan screenshot diambil dengan `adb exec-out screencap`.
 
-| 1. Judul kosong → error, dialog tetap terbuka | 2. Judul diisi → tersimpan, badge `1 dirty` | 3. Detail: judul dikosongkan → error | 4. Detail: simpan → snackbar |
+| 1. Judul kosong → error, dialog tetap terbuka | 2. Judul diisi → tersimpan, badge `1 dirty` |
+| --- | --- |
+| ![](screenshots/emulator-1-dialog-judul-kosong.png) | ![](screenshots/emulator-2-catatan-tersimpan.png) |
+| **3. Detail: judul dikosongkan → error** | **4. Detail: simpan → snackbar** |
+| ![](screenshots/emulator-3-detail-judul-kosong.png) | ![](screenshots/emulator-4-detail-diperbarui.png) |
+| **5. Aplikasi ditutup paksa lalu dibuka lagi → data tetap ada (SQLite)** | |
+| ![](screenshots/emulator-5-setelah-restart.png) | |
+
+<details>
+<summary>Pembanding: layar yang sama dirender dengan widget test (390 × 844, repository palsu)</summary>
+
+| 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- |
 | ![](screenshots/01-dialog-judul-kosong-simulated.png) | ![](screenshots/02-catatan-tersimpan-simulated.png) | ![](screenshots/03-detail-judul-kosong-simulated.png) | ![](screenshots/04-detail-diperbarui-simulated.png) |
+
+</details>
 
 **Bukti kolaborasi di GitHub** (screenshot halaman publik repository):
 
@@ -123,14 +138,14 @@ Tidak ada pasangan sejawat yang tersedia saat praktikum, sehingga review sejawat
 ## Hasil yang dicapai
 
 - Branch `develop` dibuat; `main` tidak lagi menerima commit langsung.
-- 4 issue dan 4 PR kecil, semuanya squash-merge dengan pesan Conventional Commits dan branch dihapus setelah merge.
+- 5 issue dan 5 PR kecil (ditambah PR rilis ke `main`), semuanya squash-merge dengan pesan Conventional Commits dan branch dihapus setelah merge.
 - CI menolak PR yang belum diformat, belum bersih analyze, atau test-nya gagal.
 - Test bertambah dari 14 menjadi 27; 3 bug ditemukan lewat review dan dibuktikan dengan test yang awalnya gagal.
 
 ## Hal yang belum / pelajaran
 
 - **Ukuran PR #5 melewati 300 baris** setelah perbaikan review (+459/−87, sekitar separuhnya test). Seharusnya dipecah dari awal: (a) domain + unit test, (b) UI + widget test. Pelajaran ini diterapkan pada dokumentasi Week 8 yang dipecah menjadi PR #7 dan #8.
-- Screenshot di emulator BlueStacks belum diambil karena ADB BlueStacks nonaktif. Untuk menambahkannya: aktifkan ADB, jalankan `flutter run`, lalu ulangi alur 1–4 dan simpan sebagai `screenshots/emulator-*.png`.
+- Screenshot emulator awalnya tertunda karena ADB BlueStacks nonaktif. Setelah ADB diaktifkan, alur 1–4 ditambah uji restart dijalankan di BlueStacks dan semuanya lulus (PR #11).
 - Peer review sebaiknya diulang oleh teman sekelas langsung di GitHub (fitur *Approve* tidak tersedia untuk PR milik sendiri).
 
 ## Refleksi
