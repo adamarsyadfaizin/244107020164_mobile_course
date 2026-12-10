@@ -37,6 +37,7 @@ void main() {
         ],
       );
       expect(prompt.system, startsWith(assistantSystemPrompt));
+      expect(assistantSystemPrompt, contains('[TELEPON], [NIK], dan [EMAIL]'));
       expect(prompt.system, contains('- Kontak Budi: HP [TELEPON]'));
       expect(prompt.system, isNot(contains('081298765432')));
       expect(
