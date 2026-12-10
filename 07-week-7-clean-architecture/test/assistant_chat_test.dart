@@ -112,6 +112,27 @@ void main() {
       expect(ai.prompts, isEmpty);
     });
 
+    test(
+      'request yang gagal (tanpa key / error) tidak memakai kuota',
+      () async {
+        for (final failure in const <Failure>[
+          MissingApiKeyFailure(),
+          AiFailure('sibuk'),
+        ]) {
+          final usage = FakeUsageRepository();
+          await expectLater(
+            AskAssistant(FakeAiRepository(failure: failure), usage)(
+              question: 'halo',
+              history: const [],
+              notes: const [],
+            ),
+            emitsError(failure),
+          );
+          expect(usage.count, 0, reason: failure.runtimeType.toString());
+        }
+      },
+    );
+
     test('jawaban kosong dari AI jadi AiFailure dan tidak di-cache', () async {
       final usage = FakeUsageRepository();
       await expectLater(

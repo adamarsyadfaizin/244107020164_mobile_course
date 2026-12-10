@@ -46,12 +46,22 @@ class AskAssistant {
         'Batas $dailyLimit pertanyaan hari ini tercapai. Coba lagi besok.',
       );
     }
-    await _usage.recordRequest();
+    // Kuota dihitung saat AI benar-benar menjawab: request yang gagal
+    // (tanpa key, key salah, jaringan putus) tidak memakan jatah harian.
+    var recorded = false;
+    Future<void> record() async {
+      if (recorded) return;
+      recorded = true;
+      await _usage.recordRequest();
+    }
+
     final answer = StringBuffer();
     await for (final chunk in _ai.streamReply(prompt)) {
+      await record();
       answer.write(chunk);
       yield (text: chunk, fromCache: false);
     }
+    await record();
     final text = answer.toString().trim();
     if (text.isEmpty) throw const AiFailure('AI tidak memberi jawaban.');
     await _usage.cacheAnswer(key, text);
