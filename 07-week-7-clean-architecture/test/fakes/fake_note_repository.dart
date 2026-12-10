@@ -1,13 +1,34 @@
+import 'dart:async';
+
 import 'package:week5_offline_notes/core/failures.dart';
 import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
 import 'package:week5_offline_notes/features/notes/domain/repositories/note_repository.dart';
 
 class FakeNoteRepository implements NoteRepository {
-  FakeNoteRepository({List<Note> items = const [], this.fail = false})
-    : items = [...items];
+  FakeNoteRepository({
+    List<Note> items = const [],
+    this.fail = false,
+    this.failWrites = false,
+    this.writeGate,
+  }) : items = [...items];
 
   final List<Note> items;
   final bool fail;
+
+  /// `addNote`/`updateNote` mengembalikan [LocalFailure] (simulasi DB error).
+  final bool failWrites;
+
+  /// Bila diisi, operasi tulis menunggu completer ini (simulasi DB lambat).
+  final Completer<void>? writeGate;
+
+  /// Jumlah pemanggilan `addNote` + `updateNote`.
+  int writeCalls = 0;
+
+  Future<Failure?> _beginWrite(String message) async {
+    writeCalls++;
+    if (writeGate != null) await writeGate!.future;
+    return failWrites ? LocalFailure(message) : null;
+  }
 
   @override
   Future<({List<Note> notes, Failure? failure})> fetchNotes() async {
@@ -33,6 +54,8 @@ class FakeNoteRepository implements NoteRepository {
     required String title,
     String body = '',
   }) async {
+    final failure = await _beginWrite('Gagal menyimpan catatan.');
+    if (failure != null) return (note: null, failure: failure);
     final note = Note(
       id: items.length + 1,
       title: title,
@@ -46,6 +69,8 @@ class FakeNoteRepository implements NoteRepository {
 
   @override
   Future<Failure?> updateNote(Note note) async {
+    final failure = await _beginWrite('Gagal memperbarui catatan.');
+    if (failure != null) return failure;
     final index = items.indexWhere((item) => item.id == note.id);
     if (index >= 0) items[index] = note;
     return null;

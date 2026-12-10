@@ -39,6 +39,8 @@ class _NoteDetailForm extends ConsumerStatefulWidget {
 class _NoteDetailFormState extends ConsumerState<_NoteDetailForm> {
   late final TextEditingController _titleController;
   late final TextEditingController _bodyController;
+  String? _titleError;
+  bool _saving = false;
 
   @override
   void initState() {
@@ -60,7 +62,10 @@ class _NoteDetailFormState extends ConsumerState<_NoteDetailForm> {
     children: [
       TextField(
         controller: _titleController,
-        decoration: const InputDecoration(labelText: 'Judul'),
+        decoration: InputDecoration(labelText: 'Judul', errorText: _titleError),
+        onChanged: (_) {
+          if (_titleError != null) setState(() => _titleError = null);
+        },
       ),
       const SizedBox(height: 16),
       TextField(
@@ -70,35 +75,34 @@ class _NoteDetailFormState extends ConsumerState<_NoteDetailForm> {
         decoration: const InputDecoration(labelText: 'Isi'),
       ),
       const SizedBox(height: 24),
-      FilledButton(onPressed: _save, child: const Text('Simpan perubahan')),
+      FilledButton(
+        onPressed: _saving ? null : _save,
+        child: const Text('Simpan perubahan'),
+      ),
     ],
   );
 
   Future<void> _save() async {
-    final title = _titleController.text.trim();
-    if (title.isEmpty) return;
+    setState(() => _saving = true);
+    // dirty & updatedAt final ditentukan UpdateNote/repository, bukan UI.
     final failure = await ref
         .read(notesProvider.notifier)
         .updateNote(
           Note(
             id: widget.note.id,
-            title: title,
-            body: _bodyController.text.trim(),
+            title: _titleController.text,
+            body: _bodyController.text,
             updatedAt: widget.note.updatedAt,
-            dirty: true,
           ),
         );
-    if (failure != null) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure.message)));
-      return;
-    }
-    ref
-      ..invalidate(noteDetailProvider(widget.note.id!))
-      ..invalidate(notesSyncProvider);
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Catatan diperbarui.')));
+    setState(() {
+      _saving = false;
+      if (failure is ValidationFailure) _titleError = failure.message;
+    });
+    if (failure is ValidationFailure) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(failure?.message ?? 'Catatan diperbarui.')),
+    );
   }
 }
