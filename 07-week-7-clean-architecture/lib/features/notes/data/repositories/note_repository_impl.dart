@@ -90,13 +90,16 @@ class NoteRepositoryImpl implements NoteRepository {
         updatedAt: DateTime.now(),
         dirty: true,
       );
-      await db.update(
+      final changed = await db.update(
         'notes',
         model.toMap(),
         where: 'id = ?',
         whereArgs: [note.id],
       );
-      return null;
+      // 0 baris = catatan sudah terhapus; jangan laporkan sebagai sukses.
+      return changed == 0
+          ? const LocalFailure('Catatan tidak ditemukan.')
+          : null;
     } catch (_) {
       return const LocalFailure('Gagal memperbarui catatan.');
     }
