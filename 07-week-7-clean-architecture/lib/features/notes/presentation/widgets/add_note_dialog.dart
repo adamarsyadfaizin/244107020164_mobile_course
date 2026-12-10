@@ -40,9 +40,7 @@ class _AddNoteDialogState extends ConsumerState<AddNoteDialog> {
             labelText: 'Judul',
             errorText: _titleError,
           ),
-          onChanged: (_) {
-            if (_titleError != null) setState(() => _titleError = null);
-          },
+          onChanged: (_) => _clearErrors(),
         ),
         TextField(
           controller: _bodyController,
@@ -70,6 +68,14 @@ class _AddNoteDialogState extends ConsumerState<AddNoteDialog> {
     ],
   );
 
+  void _clearErrors() {
+    if (_titleError == null && _saveError == null) return;
+    setState(() {
+      _titleError = null;
+      _saveError = null;
+    });
+  }
+
   Future<void> _save() async {
     setState(() {
       _saving = true;
@@ -81,7 +87,6 @@ class _AddNoteDialogState extends ConsumerState<AddNoteDialog> {
         .add(title: _titleController.text, body: _bodyController.text);
     if (!mounted) return;
     if (failure == null) {
-      ref.invalidate(notesSyncProvider);
       Navigator.pop(context);
       return;
     }

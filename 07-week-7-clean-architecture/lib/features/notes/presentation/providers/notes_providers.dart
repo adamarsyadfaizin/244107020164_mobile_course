@@ -41,9 +41,12 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
 
   /// Kegagalan tulis dikembalikan ke pemanggil agar UI bisa menampilkannya
   /// di form. Daftar catatan yang sudah tampil tidak diganti menjadi error.
+  /// Invalidasi provider terkait dilakukan di sini, bukan di widget, agar
+  /// tetap terjadi walau dialog/halaman sudah ditutup sebelum simpan selesai.
   Future<Failure?> add({required String title, String body = ''}) async {
     final result = await ref.read(addNoteProvider)(title: title, body: body);
     if (result.failure != null) return result.failure;
+    ref.invalidate(notesSyncProvider);
     await refresh();
     return null;
   }
@@ -51,6 +54,8 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
   Future<Failure?> updateNote(Note note) async {
     final failure = await ref.read(updateNoteProvider)(note);
     if (failure != null) return failure;
+    ref.invalidate(notesSyncProvider);
+    if (note.id != null) ref.invalidate(noteDetailProvider(note.id!));
     await refresh();
     return null;
   }
