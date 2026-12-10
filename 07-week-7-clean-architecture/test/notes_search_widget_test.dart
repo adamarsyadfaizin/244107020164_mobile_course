@@ -81,4 +81,43 @@ void main() {
     expect(find.text('Belanja Mingguan'), findsNothing);
     expect(find.widgetWithText(TextField, 'rapat'), findsOneWidget);
   });
+
+  testWidgets('hapus hasil filter terakhir tidak error dan badge dirty '
+      'diperbarui', (tester) async {
+    final repo = FakeNoteRepository(
+      items: [
+        Note(id: 1, title: 'Rapat Tim', updatedAt: DateTime(2026), dirty: true),
+        _note(2, 'Belanja Mingguan'),
+      ],
+    );
+    await tester.pumpWidget(_app(repo));
+    await tester.pumpAndSettle();
+    expect(find.text('1 dirty'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'rapat');
+    await tester.pump();
+
+    await tester.tap(find.byIcon(Icons.delete_outline));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Tidak ada hasil untuk "rapat".'), findsOneWidget);
+    expect(find.text('0 dirty'), findsOneWidget);
+  });
+
+  testWidgets('query diubah dari luar kolom ikut tampil di kolom cari', (
+    tester,
+  ) async {
+    await _pump(tester, [_note(1, 'Rapat Tim'), _note(2, 'Belanja Mingguan')]);
+    await tester.enterText(find.byType(TextField), 'rapat');
+    await tester.pump();
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(NotesPage)),
+    );
+    container.read(notesQueryProvider.notifier).set('belanja');
+    await tester.pump();
+
+    expect(find.text('Rapat Tim'), findsNothing);
+    expect(find.widgetWithText(TextField, 'belanja'), findsOneWidget);
+  });
 }

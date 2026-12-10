@@ -30,6 +30,12 @@ void main() {
       expect(filterNotesByTitle(_list, '   '), hasLength(3));
     });
 
+    test('daftar kosong dan judul non-ASCII', () {
+      expect(filterNotesByTitle(const [], 'apa saja'), isEmpty);
+      final cafe = [_note(9, 'ÉCOLE Café')];
+      expect(filterNotesByTitle(cafe, 'école café'), hasLength(1));
+    });
+
     test('query tak cocok mengembalikan kosong', () {
       expect(filterNotesByTitle(_list, 'zzz-tak-ada'), isEmpty);
     });
