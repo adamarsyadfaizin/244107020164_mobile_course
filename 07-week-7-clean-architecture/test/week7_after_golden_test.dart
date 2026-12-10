@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:week5_offline_notes/app_providers.dart';
 import 'package:week5_offline_notes/core/failures.dart';
+import 'package:week5_offline_notes/features/assistant/presentation/providers/assistant_providers.dart';
 import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
 import 'package:week5_offline_notes/features/notes/presentation/pages/notes_page.dart';
 import 'package:week5_offline_notes/features/notes/presentation/providers/notes_providers.dart';
@@ -20,6 +21,7 @@ import 'package:week5_offline_notes/features/settings/domain/repositories/prefs_
 import 'package:week5_offline_notes/features/settings/presentation/pages/settings_page.dart';
 import 'package:week5_offline_notes/features/settings/presentation/providers/settings_providers.dart';
 
+import 'fakes/fake_assistant.dart';
 import 'fakes/fake_note_repository.dart';
 
 class _Posts implements PostRepository {
@@ -112,6 +114,12 @@ void main() {
             postRepositoryProvider.overrideWithValue(_Posts()),
             prefsRepositoryProvider.overrideWithValue(_Prefs()),
             forceOfflineProvider.overrideWith(_Offline.new),
+            apiKeyRepositoryProvider.overrideWithValue(
+              FakeApiKeyRepository('k'),
+            ),
+            assistantUsageRepositoryProvider.overrideWithValue(
+              FakeUsageRepository(count: 3),
+            ),
           ],
           child: MaterialApp(home: page),
         ),

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app_providers.dart';
 import '../../../../core/failures.dart';
 import '../../../../core/format.dart';
+import '../../../assistant/presentation/widgets/assistant_settings_section.dart';
 import '../providers/settings_providers.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -48,6 +49,7 @@ class SettingsPage extends ConsumerWidget {
               ),
             ),
           ),
+          const AssistantSettingsSection(),
         ],
       ),
     );

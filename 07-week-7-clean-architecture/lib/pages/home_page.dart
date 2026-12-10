@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/assistant/presentation/pages/assistant_page.dart';
 import '../features/notes/presentation/pages/notes_page.dart';
 import '../features/posts/presentation/pages/cached_posts_page.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
@@ -14,7 +15,12 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   var _index = 0;
 
-  static const _pages = [NotesPage(), CachedPostsPage(), SettingsPage()];
+  static const _pages = [
+    NotesPage(),
+    AssistantPage(),
+    CachedPostsPage(),
+    SettingsPage(),
+  ];
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -27,6 +33,11 @@ class _HomePageState extends State<HomePage> {
           icon: Icon(Icons.note_alt_outlined),
           selectedIcon: Icon(Icons.note_alt),
           label: 'Catatan',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.auto_awesome_outlined),
+          selectedIcon: Icon(Icons.auto_awesome),
+          label: 'Asisten',
         ),
         NavigationDestination(
           icon: Icon(Icons.article_outlined),

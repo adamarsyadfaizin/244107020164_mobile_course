@@ -1,0 +1,28 @@
+# Bukti merah → hijau bug yang ditemukan saat membangun & menguji (Week 10)
+
+## Bug 3: request yang gagal (tanpa key) tetap memakan kuota harian
+Ditemukan di BlueStacks: Pengaturan menampilkan "1 dari 20 pertanyaan" padahal key belum ada.
+$ flutter test test/assistant_chat_test.dart --plain-name "tidak memakai kuota"   (sebelum fix)
+  Expected: <0>
+    Actual: <1>
+  MissingApiKeyFailure
+00:00 +0 -1: Some tests failed.
+
+Sesudah fix (pemakaian dicatat saat AI benar-benar menjawab):
+00:01 +11: All tests passed!
+
+## Bug 5: crash saat menyimpan API key (layar merah di BlueStacks)
+$ flutter test test/assistant_settings_test.dart   (sebelum fix)
+══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+A TextEditingController was used after being disposed.
+══╡ EXCEPTION CAUGHT BY SCHEDULER LIBRARY ╞═════════════════════════════════════════════════════════
+'package:flutter/src/rendering/object.dart': Failed assertion: line 3687 pos 12: 'attached': is not
+══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+'package:flutter/src/widgets/framework.dart': Failed assertion: line 6281 pos 12:
+'_dependents.isEmpty': is not true.
+══╡ EXCEPTION CAUGHT BY SCHEDULER LIBRARY ╞═════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+Expected: null
+
+Sesudah fix (dialog StatefulWidget memiliki controller):
+00:01 +1: All tests passed!

@@ -1,0 +1,74 @@
+# Bukti mesin hijau (Week 10, branch feature/16-ai-assistant, commit a0d8291)
+Tanggal: 2026-12-10 · Flutter 3.47.1 · dijalankan di 07-week-7-clean-architecture/
+
+$ dart format --output=none --set-exit-if-changed lib test
+Formatted 67 files (0 changed) in 0.28 seconds.
+exit=0
+
+$ flutter analyze
+Analyzing 07-week-7-clean-architecture...                       
+No issues found! (ran in 4.9s)
+
+$ grep -rn "^import" lib/features/*/domain lib/core | grep -E "package:flutter|dio|secure_storage|shared_pref|sqflite|/data/|/presentation/"
+(kosong: domain & core murni)
+
+$ grep -rnE "AIza[0-9A-Za-z_-]{10,}|[?&]key=" lib test android/app/src
+lib/features/assistant/data/repositories/gemini_ai_repository.dart:62:          // Key lewat header, bukan `?key=` (URL mudah tercatat di log).
+  ^ satu-satunya hasil adalah komentar yang menjelaskan kenapa key TIDAK di URL
+
+$ grep -rn "redactPii(" lib   # semua teks ke AI lewat buildAssistantPrompt
+  lib/features/assistant/domain/privacy/pii_redactor.dart:13:Redaction redactPii(String input) {
+  lib/features/assistant/domain/usecases/assistant_prompt.dart:40:    return '- ${redactPii(_clip(n.title, maxNoteChars)).text}${redactPii(body).text}';
+  lib/features/assistant/domain/usecases/assistant_prompt.dart:51:        ChatMessage(role: m.role, text: redactPii(m.text).text),
+  lib/features/assistant/domain/usecases/assistant_prompt.dart:52:      ChatMessage(role: ChatRole.user, text: redactPii(question).text),
+  lib/features/assistant/presentation/providers/assistant_providers.dart:103:      redacted: redactPii(q).count,
+
+$ flutter test test/assistant_*
+00:00 +0: assistant_privacy_prompt_test.dart: redactPii menyamarkan NIK, nomor ponsel, dan email
+00:00 +1: assistant_privacy_prompt_test.dart: redactPii tidak menyamarkan angka biasa (tanggal, harga, NIM pendek)
+00:00 +2: assistant_privacy_prompt_test.dart: buildAssistantPrompt konteks catatan disamarkan, terbaru dulu, dan dipotong
+00:00 +3: assistant_privacy_prompt_test.dart: buildAssistantPrompt hanya 20 catatan dan 6 pesan riwayat terakhir yang dikirim
+00:00 +4: assistant_privacy_prompt_test.dart: buildAssistantPrompt kunci cache stabil dan berubah bila catatan berubah
+00:00 +5: assistant_privacy_prompt_test.dart: localFallbackAnswer menyebut catatan yang memuat kata dari pertanyaan
+00:00 +6: assistant_privacy_prompt_test.dart: localFallbackAnswer kata dasar mirip ikut cocok, kata umum diabaikan
+00:00 +7: assistant_gemini_data_test.dart: parseGeminiSse menggabungkan teks dari tiap baris data dan melewati baris lain
+00:00 +8: assistant_gemini_data_test.dart: parseGeminiSse menggabungkan teks dari tiap baris data dan melewati baris lain
+00:00 +9: assistant_gemini_data_test.dart: parseGeminiSse promptFeedback.blockReason dan finishReason SAFETY jadi AiFailure
+00:00 +10: assistant_gemini_data_test.dart: parseGeminiSse JSON rusak jadi AiFailure, bukan crash
+00:00 +11: assistant_gemini_data_test.dart: GeminiAiRepository streaming SSE; key lewat header, bukan query; body benar
+00:00 +12: assistant_gemini_data_test.dart: GeminiAiRepository tanpa key: MissingApiKeyFailure tanpa request jaringan
+00:00 +13: assistant_gemini_data_test.dart: GeminiAiRepository status HTTP dipetakan ke Failure yang ramah
+00:00 +14: assistant_gemini_data_test.dart: GeminiAiRepository membatalkan langganan memutus request HTTP (CancelToken)
+00:00 +15: assistant_gemini_data_test.dart: GeminiAiRepository tanpa koneksi: NetworkFailure
+00:00 +16: assistant_gemini_data_test.dart: PrefsAssistantUsageRepository hitungan harian kembali ke 0 di hari berikutnya
+00:00 +17: assistant_gemini_data_test.dart: PrefsAssistantUsageRepository cache jawaban dibatasi dan entri tertua dibuang
+00:00 +18: assistant_chat_test.dart: AskAssistant pertanyaan kosong ditolak sebelum memanggil AI
+00:00 +19: assistant_chat_test.dart: AskAssistant data pribadi di pertanyaan & catatan tidak ikut terkirim
+00:00 +20: assistant_chat_test.dart: AskAssistant jawaban identik diambil dari cache tanpa panggilan kedua
+00:00 +21: assistant_chat_test.dart: AskAssistant batas harian: QuotaFailure tanpa memanggil AI
+00:00 +22: assistant_chat_test.dart: AskAssistant request yang gagal (tanpa key / error) tidak memakai kuota
+00:00 +23: assistant_chat_test.dart: AskAssistant jawaban kosong dari AI jadi AiFailure dan tidak di-cache
+00:00 +24: assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:01 +25: assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:01 +26: assistant_chat_test.dart: AssistantPage layanan AI error: banner + jawaban lokal, lalu coba lagi
+00:02 +27: assistant_chat_test.dart: AssistantPage tanpa API key: arahan ke Pengaturan, tanpa tombol coba lagi
+00:02 +28: assistant_chat_test.dart: AssistantPage mode offline: tidak memanggil AI, langsung jawaban lokal
+00:02 +29: assistant_chat_test.dart: AssistantPage tombol hentikan menutup stream dan kolom aktif lagi
+00:02 +30: All tests passed!
+
+$ flutter test (seluruh suite)
+exit=0
+  assistant_chat_test.dart: 11/11
+  assistant_gemini_data_test.dart: 10/10
+  assistant_privacy_prompt_test.dart: 8/8
+  assistant_settings_test.dart: 1/1
+  cached_post_test.dart: 2/2
+  format_test.dart: 2/2
+  get_notes_test.dart: 3/3
+  note_test.dart: 4/4
+  notes_search_widget_test.dart: 6/6
+  notes_validation_widget_test.dart: 7/7
+  search_filter_test.dart: 6/6
+  validate_note_test.dart: 6/6
+  week7_after_golden_test.dart: 3/3
+  TOTAL: 69/69 pass
