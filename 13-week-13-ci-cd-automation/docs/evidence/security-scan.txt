@@ -1,0 +1,18 @@
+# Pemindaian APK release run #33 (48765772515) dan uji logika cek tag
+
+$ unzip app-release.apk; grep -raEo <pola> | wc -l
+file di dalam APK: 359
+  AIza[0-9A-Za-z_-]{35}: 0
+  ghp_[0-9A-Za-z]{36}: 0
+  github_pat_: 0
+  BEGIN [A-Z ]*PRIVATE KEY: 0
+  storePassword: 0
+  keyPassword: 0
+
+$ grep allowBackup android/app/src/main/AndroidManifest.xml
+(tidak ada - default Android: allowBackup=true)
+
+$ logika step "Tag rilis harus sama dengan versi di pubspec.yaml" dengan pubspec 1.1.0+2
+  tag=v1.1.0 -> lolos
+  tag=v1.0.0 -> GAGAL (pubspec v1.1.0)
+  tag=1.1.0 -> GAGAL (pubspec v1.1.0)

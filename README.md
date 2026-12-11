@@ -11,7 +11,7 @@ Repository portofolio praktikum Mobile Development milik:
 | Email | adamkull36@gmail.com |
 | Repository | [adamarsyadfaizin/244107020164_mobile_course](https://github.com/adamarsyadfaizin/244107020164_mobile_course) |
 
-## Checklist Week 1–12
+## Checklist Week 1–13
 
 Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentasi, dan screenshot yang tersedia di repository lokal per 11 Desember 2026.
 
@@ -29,12 +29,13 @@ Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentas
 | 10 | AI Feature Integration | ✅ | Asisten catatan Gemini (streaming, tombol hentikan), API key di secure storage lewat header, redaksi NIK/HP/email di perangkat, kuota harian + cache, fallback jawaban lokal, tabel risiko & mitigasi, 6 bug dibuktikan merah→hijau, 69 test, `docs/ai-log.md` dengan output Gemini asli, dan screenshot BlueStacks tersedia. |
 | 11 | Performance Optimization | ✅ | Profiling mode profile di BlueStacks (2000 catatan, harness `integration_test` 3 run × before/after, median), 5 temuan + 3 hipotesis ditolak, 4 optimasi (`select` di Asisten −81 % build/frame, hapus tanpa spinner + perbaikan crash `ref`, tab *lazy*, `autoDispose` dari diff heap), test merah→hijau, leak test dengan kontrol negatif, flame chart before/after, screenshot DevTools, 74 test, `docs/performance-report.md`. |
 | 12 | Testing & Quality Assurance | ✅ | 8 skenario (sukses, kasus tepi, kegagalan), test unit repository terhadap SQLite in-memory, `SyncNotes` dengan fake, test widget halaman catatan, test integrasi alur utama di BlueStacks dengan screenshot, 2 bug nyata (lost update saat sinkron, hapus gagal menghapus daftar) + indikator sinkron/cegah sinkron ganda merah→hijau, coverage 77,3 % → 85,5 % (fitur catatan 96,9 %), uji mutasi 12/12 tertangkap, 109 test, temuan yang belum selesai, dan refleksi. |
+| 13 | CI/CD & Automation | ✅ | GitHub Actions: `checks` (format, `analyze --fatal-infos`, test + coverage) → `build-android` (APK + AAB release, cek izin/versi dengan `aapt2`, `build-info.txt` berisi commit + sha256, artefak 7 hari), `permissions: contents: read`, cek tag = versi pubspec, versi `1.1.0+2` dan tag `v1.1.0`. Bukti: demo regresi membuat test merah dan build dilewati, artefak diunduh lalu checksum/versi/penanda tangan diverifikasi, 1 bug nyata (APK release tanpa izin INTERNET) merah→hijau, tabel risiko keamanan, dan screenshot run. |
 
-Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–12 sudah selesai.
+Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–13 sudah selesai.
 
 ## Alur kerja
 
-Sejak Week 8 repository memakai Git Flow: `main` hanya menerima rilis dari `develop`, setiap perubahan dimulai dari issue dan masuk lewat PR kecil ke `develop`, dan workflow `.github/workflows/flutter-ci.yml` menolak PR yang belum lolos `dart format`, `flutter analyze`, atau `flutter test`.
+Sejak Week 8 repository memakai Git Flow: `main` hanya menerima rilis dari `develop`, setiap perubahan dimulai dari issue dan masuk lewat PR kecil ke `develop`, dan workflow `.github/workflows/flutter-ci.yml` menolak PR yang belum lolos `dart format`, `flutter analyze`, atau `flutter test`. Sejak Week 13 workflow juga membangun APK + AAB release (hanya bila pemeriksaan lulus) dan menyimpannya sebagai artefak.
 
 ## Struktur repository
 

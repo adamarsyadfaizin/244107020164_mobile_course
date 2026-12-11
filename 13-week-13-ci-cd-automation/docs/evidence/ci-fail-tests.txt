@@ -1,0 +1,30 @@
+# Run #30 (48761808566) - DEMO regresi: validasi judul tanpa trim()
+# Sumber: log job 'format + analyze + test', commit 9e5ff7b
+
+##[group]❌ test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan (failed)
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Judul catatan harus diisi.": []>
+   Which: means none were found but one was expected
+##[group]❌ test/validate_note_test.dart: validateNoteTitle menolak judul kosong dan hanya spasi (failed)
+Expected: <Instance of 'ValidationFailure'>
+  Actual: <null>
+   Which: is not an instance of 'ValidationFailure'
+test/validate_note_test.dart 16:7                   main.<fn>.<fn>
+##[group]❌ test/validate_note_test.dart: validateNoteTitle kasus tepi: tab, baris baru, dan spasi tak terputus ditolak (failed)
+Expected: <Instance of 'ValidationFailure'>
+  Actual: <null>
+   Which: is not an instance of 'ValidationFailure'
+test/validate_note_test.dart 24:7                   main.<fn>.<fn>
+##[group]❌ test/validate_note_test.dart: validateNoteTitle pesan error sama dengan yang ditampilkan di form (failed)
+test/validate_note_test.dart 36:36  main.<fn>.<fn>
+##[group]❌ test/validate_note_test.dart: UpdateNote judul kosong ditolak sebelum repository disentuh (failed)
+Expected: <Instance of 'ValidationFailure'>
+  Actual: <null>
+   Which: is not an instance of 'ValidationFailure'
+test/validate_note_test.dart 58:7                   main.<fn>.<fn>
+##[group]❌ test/get_notes_test.dart: AddNote menolak judul kosong sebelum menyentuh repository (failed)
+Expected: <Instance of 'ValidationFailure'>
+  Actual: <null>
+   Which: is not an instance of 'ValidationFailure'
+##[error]100 tests passed, 6 failed.
+##[error]Process completed with exit code 1.

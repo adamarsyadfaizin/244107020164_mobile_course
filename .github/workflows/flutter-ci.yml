@@ -126,12 +126,17 @@ jobs:
             || { echo "::error::APK release tidak punya izin INTERNET"; exit 1; }
           "$aapt2" dump badging "$apk" | grep -E "^package:" | tee build/badging.txt
 
+      # Pada event PR, GITHUB_SHA adalah merge commit sementara
+      # (refs/pull/N/merge); commit branch yang dibangun ada di head.sha.
       - name: Catat asal artefak (commit, versi, checksum)
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           apk=build/app/outputs/flutter-apk/app-release.apk
           aab=build/app/outputs/bundle/release/app-release.aab
           {
-            echo "commit: ${GITHUB_SHA}"
+            echo "commit: ${HEAD_SHA}"
+            echo "built-sha: ${GITHUB_SHA}"
             echo "ref: ${GITHUB_REF}"
             echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT})"
             echo "pubspec $(grep -E '^version:' pubspec.yaml)"
