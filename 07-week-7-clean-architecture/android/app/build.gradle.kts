@@ -14,6 +14,16 @@ if (file("google-services.json").exists()) {
     logger.lifecycle("google-services.json tidak ada: build tanpa Firebase")
 }
 
+// Week 15 (SEC-007): release ditandatangani upload keystore milik pemilik
+// repo. Lokasi dan password hanya datang dari environment (di CI dari
+// secret), tidak pernah dari file yang di-commit. Tanpa environment itu
+// (PR dari fork, build lokal) release jatuh ke debug key, dan CI menolak
+// tag rilis yang masih memakai debug key.
+val uploadStoreFile: String? = System.getenv("UPLOAD_STORE_FILE")?.takeIf { it.isNotBlank() }
+if (uploadStoreFile == null) {
+    logger.lifecycle("UPLOAD_STORE_FILE tidak diset: release ditandatangani debug key")
+}
+
 android {
     namespace = "com.example.week5_offline_notes"
     compileSdk = flutter.compileSdkVersion
@@ -39,11 +49,26 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (uploadStoreFile != null) {
+            create("upload") {
+                storeFile = file(uploadStoreFile)
+                storePassword = System.getenv("UPLOAD_STORE_PASSWORD")
+                keyAlias = System.getenv("UPLOAD_KEY_ALIAS") ?: "upload"
+                // Keystore PKCS12: password kunci sama dengan password store.
+                keyPassword = System.getenv("UPLOAD_STORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig =
+                if (uploadStoreFile != null) {
+                    signingConfigs.getByName("upload")
+                } else {
+                    signingConfigs.getByName("debug")
+                }
             // Kandidat beta (-Pbeta=true) dipasang sebagai aplikasi terpisah
             // (.beta) sehingga tidak menimpa aplikasi dan data catatan asli.
             if (project.hasProperty("beta")) {
