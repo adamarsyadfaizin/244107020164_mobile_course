@@ -122,9 +122,25 @@ jobs:
             echo "::notice::Secret GOOGLE_SERVICES_JSON_B64 tidak tersedia: build tanpa Firebase"
           fi
 
-      # Release masih ditandatangani debug key bawaan template (lihat
-      # README Week 13): cukup untuk uji internal, BUKAN untuk Play Store.
-      # Tidak ada keystore atau secret di workflow PR.
+      # Week 15 (SEC-007): release ditandatangani upload keystore dari secret
+      # UPLOAD_KEYSTORE_B64 (+ UPLOAD_KEYSTORE_PASSWORD). File hanya ditulis ke
+      # RUNNER_TEMP dan dihapus di akhir job; password hanya diberikan ke
+      # langkah build. PR dari fork tidak menerima secret, sehingga build-nya
+      # jatuh ke debug key (lihat langkah "Periksa penanda tangan").
+      - name: Upload keystore dari secret (bila ada)
+        env:
+          UPLOAD_KEYSTORE_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+        run: |
+          if [ -n "${UPLOAD_KEYSTORE_B64}" ]; then
+            printf '%s' "${UPLOAD_KEYSTORE_B64}" | base64 -d > "${RUNNER_TEMP}/upload.jks"
+            echo "UPLOAD_STORE_FILE=${RUNNER_TEMP}/upload.jks" >> "$GITHUB_ENV"
+            echo "SIGNING=upload" >> "$GITHUB_ENV"
+            echo "Signing: upload keystore"
+          else
+            echo "SIGNING=debug" >> "$GITHUB_ENV"
+            echo "::notice::Secret UPLOAD_KEYSTORE_B64 tidak tersedia: release ditandatangani debug key"
+          fi
+
       # Week 14: tag v*-beta* (mis. v1.2.0-beta.1) membangun kandidat beta:
       # applicationId .beta (tidak menimpa aplikasi asli di perangkat tester),
       # menu uji beta, dan commit asal sebagai custom key Crashlytics.
@@ -147,9 +163,13 @@ jobs:
       # (artefak symbols-*, tidak ikut APK/AAB); baca dengan
       # `flutter symbolize -i <trace> -d <file .symbols sesuai ABI>`.
       - name: flutter build apk --release
+        env:
+          UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
         run: flutter build apk --release ${BUILD_FLAGS} --obfuscate --split-debug-info=build/symbols/apk
 
       - name: flutter build appbundle --release
+        env:
+          UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
         run: flutter build appbundle --release ${BUILD_FLAGS} --obfuscate --split-debug-info=build/symbols/aab
 
       # Build hijau belum tentu benar: template Flutter hanya memberi izin
@@ -195,6 +215,29 @@ jobs:
 
       # Pada event PR, GITHUB_SHA adalah merge commit sementara
       # (refs/pull/N/merge); commit branch yang dibangun ada di head.sha.
+      # Week 15 (SEC-007): catat sertifikat penanda tangan APK dan AAB.
+      # Tag rilis (v*) wajib memakai upload keystore; build lain hanya
+      # diberi peringatan bila masih debug key.
+      - name: Periksa penanda tangan APK dan AAB
+        run: |
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          aab=build/app/outputs/bundle/release/app-release.aab
+          "$apksigner" verify --print-certs "$apk" | grep -E "Signer #1 certificate (DN|SHA-256)" | tee build/signer.txt
+          apk_sha="$(sed -n 's/.*SHA-256 digest: //p' build/signer.txt)"
+          aab_sha="$(keytool -printcert -jarfile "$aab" | sed -n 's/^[[:space:]]*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')"
+          echo "AAB SHA-256: ${aab_sha}" | tee -a build/signer.txt
+          [ "$apk_sha" = "$aab_sha" ] \
+            || { echo "::error::APK dan AAB ditandatangani kunci berbeda"; exit 1; }
+          if grep -q "CN=Android Debug" build/signer.txt; then
+            if [ "${GITHUB_REF_TYPE}" = tag ]; then
+              echo "::error::Tag rilis ditandatangani debug key; set secret UPLOAD_KEYSTORE_B64"; exit 1
+            fi
+            echo "::warning::Release ditandatangani debug key (SIGNING=${SIGNING})"
+          elif [ "${SIGNING}" != upload ]; then
+            echo "::error::Sertifikat bukan debug, tetapi upload keystore tidak dipakai"; exit 1
+          fi
+
       - name: Catat asal artefak (commit, versi, checksum)
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -214,6 +257,9 @@ jobs:
             sha256sum "$apk" "$aab"
             echo
             ls -l "$apk" "$aab"
+            echo
+            echo "signing ${SIGNING}"
+            cat build/signer.txt
             echo
             cat build/badging.txt build/permissions.txt
           } | tee build/build-info.txt
@@ -237,3 +283,7 @@ jobs:
           path: ${{ env.APP_DIR }}/build/symbols/
           if-no-files-found: error
           retention-days: 7
+
+      - name: Hapus upload keystore dari runner
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/upload.jks"
