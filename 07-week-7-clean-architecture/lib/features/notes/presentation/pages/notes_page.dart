@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../app_providers.dart';
 import '../../../../core/failures.dart';
 import '../../domain/entities/note.dart';
 import '../providers/notes_providers.dart';
@@ -50,9 +49,7 @@ class _SyncButton extends ConsumerWidget {
       key: const Key('sync-button'),
       tooltip: syncing ? 'Menyinkronkan…' : 'Sinkronkan',
       // Nonaktif selama berjalan: mencegah ketukan ganda memicu dua upload.
-      onPressed: syncing
-          ? null
-          : () => _synchronize(context, ref, ref.read(forceOfflineProvider)),
+      onPressed: syncing ? null : () => _synchronize(context, ref),
       icon: syncing
           ? const SizedBox.square(
               dimension: 20,
@@ -62,19 +59,9 @@ class _SyncButton extends ConsumerWidget {
     );
   }
 
-  Future<void> _synchronize(
-    BuildContext context,
-    WidgetRef ref,
-    bool forceOffline,
-  ) async {
-    if (forceOffline) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Mode offline aktif. Sinkronisasi ditunda.'),
-        ),
-      );
-      return;
-    }
+  Future<void> _synchronize(BuildContext context, WidgetRef ref) async {
+    // Mode offline ditangani notifier (satu jalur, sehingga event Analytics
+    // juga tercatat); pesannya tampil lewat catch di bawah.
     int count;
     try {
       count = await ref.read(notesSyncProvider.notifier).synchronize();
