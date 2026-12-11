@@ -11,6 +11,7 @@ import 'package:week5_offline_notes/core/failures.dart';
 import 'package:week5_offline_notes/core/telemetry/telemetry.dart';
 import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
 import 'package:week5_offline_notes/features/notes/domain/usecases/sync_notes.dart';
+import 'package:week5_offline_notes/features/notes/presentation/pages/notes_page.dart';
 import 'package:week5_offline_notes/features/notes/presentation/providers/notes_providers.dart';
 import 'package:week5_offline_notes/features/settings/presentation/pages/settings_page.dart';
 
@@ -191,6 +192,66 @@ void main() {
           expect('$value', isNot(contains('isi pribadi')));
         }
       }
+    });
+  });
+
+  group('jalur UI (tombol sinkron), seperti di perangkat', () {
+    Future<FakeTelemetry> pumpNotes(
+      WidgetTester tester, {
+      required bool forceOffline,
+    }) async {
+      final telemetry = FakeTelemetry();
+      final repo = FakeNoteRepository(items: [_dirty(1)]);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            telemetryProvider.overrideWithValue(telemetry),
+            noteRepositoryProvider.overrideWithValue(repo),
+            syncNotesProvider.overrideWithValue(
+              SyncNotes(repo, upload: _instant),
+            ),
+          ],
+          child: const MaterialApp(home: NotesPage()),
+        ),
+      );
+      if (forceOffline) {
+        ProviderScope.containerOf(tester.element(find.byType(NotesPage)))
+            .read(forceOfflineProvider.notifier)
+            .setValue(true);
+      }
+      await tester.pumpAndSettle();
+      return telemetry;
+    }
+
+    // Regresi beta 1.2.0-beta.1: di BlueStacks event offline tidak pernah
+    // terkirim karena tombol berhenti sebelum memanggil notifier. Test
+    // notifier di atas tetap hijau karena tidak melewati tombol.
+    testWidgets('mode offline: tap sinkron mengirim result=offline', (
+      tester,
+    ) async {
+      final telemetry = await pumpNotes(tester, forceOffline: true);
+
+      await tester.tap(find.byKey(const Key('sync-button')));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Mode offline aktif. Sinkronisasi ditunda.'),
+        findsOneWidget,
+      );
+      expect(telemetry.events.map((e) => e.parameters['result']), ['offline']);
+      expect(find.text('1 dirty'), findsOneWidget, reason: 'chip tidak error');
+    });
+
+    testWidgets('online: tap sinkron mengirim result=success', (tester) async {
+      final telemetry = await pumpNotes(tester, forceOffline: false);
+
+      await tester.tap(find.byKey(const Key('sync-button')));
+      await tester.pumpAndSettle();
+
+      expect(telemetry.events.single.parameters, {
+        'result': 'success',
+        'synced_count': 1,
+      });
     });
   });
 

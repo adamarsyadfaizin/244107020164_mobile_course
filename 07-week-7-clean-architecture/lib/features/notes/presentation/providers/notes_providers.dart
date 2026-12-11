@@ -124,6 +124,15 @@ class NotesSyncNotifier extends AsyncNotifier<int> {
       );
       throw const LocalFailure('Sinkronisasi sedang berjalan.');
     }
+    if (ref.read(forceOfflineProvider)) {
+      // Ditolak sebelum menyentuh state: chip jumlah dirty tetap tampil.
+      // Dulu tombol di UI berhenti sendiri sehingga event offline tidak
+      // pernah terkirim (temuan beta 1.2.0-beta.1).
+      unawaited(
+        telemetry.logNotesSync(const NotesSyncEvent(NotesSyncResult.offline)),
+      );
+      throw const LocalFailure('Mode offline aktif. Sinkronisasi ditunda.');
+    }
     syncing.set(true);
     try {
       final count = await _synchronize();
@@ -134,8 +143,8 @@ class NotesSyncNotifier extends AsyncNotifier<int> {
       );
       return count;
     } on Failure catch (failure) {
-      final offline =
-          failure is NetworkFailure || ref.read(forceOfflineProvider);
+      // Mode offline sudah ditolak di atas; di sini hanya gagal jaringan.
+      final offline = failure is NetworkFailure;
       unawaited(
         telemetry.logNotesSync(
           NotesSyncEvent(
