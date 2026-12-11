@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release juga butuh jaringan: fitur Posts (REST) dan Asisten (Gemini).
+         Template Flutter hanya menaruh INTERNET di manifest debug/profile,
+         sehingga APK release tanpa baris ini tidak bisa mengakses jaringan. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="week5_offline_notes"
         android:name="${applicationName}"
