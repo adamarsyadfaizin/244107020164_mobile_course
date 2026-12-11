@@ -13,7 +13,7 @@ Repository portofolio praktikum Mobile Development milik:
 
 ## Checklist Week 1–12
 
-Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentasi, dan screenshot yang tersedia di repository lokal per 10 Desember 2026.
+Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentasi, dan screenshot yang tersedia di repository lokal per 11 Desember 2026.
 
 | Week | Materi | Status | Catatan |
 | ---: | --- | :---: | --- |
@@ -27,10 +27,10 @@ Status berikut berdasarkan isi `README.md`, source pada `lib/`, test, dokumentas
 | 8 | Mid Project Review | ✅ | Git Flow (`develop`, issue → PR → review → squash merge), CI format/analyze/test, validasi judul + 13 test, peer review & AI review terverifikasi, dan screenshot tersedia. |
 | 9 | AI-Assisted Development | ✅ | Fitur cari judul catatan + empty state dibuat dengan AI (Sonnet), diverifikasi 6 langkah, 4 bug/halusinasi dibuktikan, refactor ke provider, review AI dengan tabel terima/tolak, 39 test, `docs/ai-log.md`, dan screenshot BlueStacks tersedia. |
 | 10 | AI Feature Integration | ✅ | Asisten catatan Gemini (streaming, tombol hentikan), API key di secure storage lewat header, redaksi NIK/HP/email di perangkat, kuota harian + cache, fallback jawaban lokal, tabel risiko & mitigasi, 6 bug dibuktikan merah→hijau, 69 test, `docs/ai-log.md` dengan output Gemini asli, dan screenshot BlueStacks tersedia. |
-| 11 | Performance Optimization | ⬜ | Baru tersedia struktur folder dan README placeholder. |
+| 11 | Performance Optimization | ✅ | Profiling mode profile di BlueStacks (2000 catatan, harness `integration_test` 3 run × before/after, median), 5 temuan + 3 hipotesis ditolak, 4 optimasi (`select` di Asisten −81 % build/frame, hapus tanpa spinner + perbaikan crash `ref`, tab *lazy*, `autoDispose` dari diff heap), test merah→hijau, leak test dengan kontrol negatif, flame chart before/after, screenshot DevTools, 74 test, `docs/performance-report.md`. |
 | 12 | Testing & Quality Assurance | ⬜ | Baru tersedia struktur folder dan README placeholder. |
 
-Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–10 sudah selesai; Week 11–12 belum dikerjakan.
+Keterangan: ✅ selesai dan ⬜ belum dikerjakan. Week 1–11 sudah selesai; Week 12 belum dikerjakan.
 
 ## Alur kerja
 

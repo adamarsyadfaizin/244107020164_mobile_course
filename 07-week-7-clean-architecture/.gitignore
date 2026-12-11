@@ -12,3 +12,7 @@
 !/pubspec.lock
 !/analysis_options.yaml
 !/dart_test.yaml
+# Week 11: harness profiling (flutter drive --profile) agar pengukuran
+# before/after bisa diulang orang lain.
+!/integration_test/
+!/test_driver/

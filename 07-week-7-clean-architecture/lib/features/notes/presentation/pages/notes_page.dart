@@ -13,21 +13,19 @@ class NotesPage extends ConsumerWidget {
   const NotesPage({super.key});
 
   @override
+  // Halaman ini tidak me-watch provider apa pun: perubahan jumlah dirty
+  // hanya me-rebuild _DirtyChip, bukan seluruh Scaffold.
   Widget build(BuildContext context, WidgetRef ref) {
-    final dirtyCount = ref.watch(notesSyncProvider).value ?? 0;
-    final forceOffline = ref.watch(forceOfflineProvider);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Offline Notes'),
         actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Chip(label: Text('$dirtyCount dirty')),
-          ),
+          const _DirtyChip(),
           IconButton(
             tooltip: 'Sinkronkan',
             icon: const Icon(Icons.sync),
-            onPressed: () => _synchronize(context, ref, forceOffline),
+            onPressed: () =>
+                _synchronize(context, ref, ref.read(forceOfflineProvider)),
           ),
         ],
       ),
@@ -72,6 +70,19 @@ class NotesPage extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('$count catatan berhasil disinkronkan.')),
+    );
+  }
+}
+
+class _DirtyChip extends ConsumerWidget {
+  const _DirtyChip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dirtyCount = ref.watch(notesSyncProvider).value ?? 0;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Chip(label: Text('$dirtyCount dirty')),
     );
   }
 }
@@ -127,12 +138,11 @@ class _NotesList extends ConsumerWidget {
         final note = notes[index];
         return NoteTile(
           note: note,
+          // Tidak memakai `ref` setelah await: widget bisa sudah di-unmount.
+          // Invalidasi jumlah dirty dilakukan di NotesNotifier.delete.
           onDelete: note.id == null
               ? () {}
-              : () async {
-                  await ref.read(notesProvider.notifier).delete(note.id!);
-                  ref.invalidate(notesSyncProvider);
-                },
+              : () => ref.read(notesProvider.notifier).delete(note.id!),
         );
       },
     ),

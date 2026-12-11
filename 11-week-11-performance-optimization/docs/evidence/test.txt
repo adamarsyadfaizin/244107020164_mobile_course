@@ -1,0 +1,109 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  cupertino_ui 1.1.2 (1.1.8 available)
+  flutter_riverpod 3.4.3 (3.5.0 available)
+  go_router 18.0.2 (18.2.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.6.0 (1.13.0 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  record_use 0.6.0 (1.1.1 available)
+  riverpod 3.4.3 (3.5.0 available)
+  shared_preferences_android 2.4.28 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  sqflite 2.4.4+1 (2.4.6 available)
+  sqflite_android 2.4.4 (2.4.6 available)
+  sqflite_common 2.5.13+1 (2.5.17 available)
+  sqflite_darwin 2.4.4 (2.4.6 available)
+  sqflite_platform_interface 2.4.2 (2.4.4 available)
+  synchronized 3.4.2 (3.6.1+2 available)
+  test_api 0.7.12 (0.7.16 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.4.0 (2.4.4 available)
+  vm_service 15.3.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+26 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading test/assistant_chat_test.dart
+00:00 +0: test/assistant_gemini_data_test.dart: parseGeminiSse menggabungkan teks dari tiap baris data dan melewati baris lain
+00:00 +1: test/assistant_gemini_data_test.dart: parseGeminiSse promptFeedback.blockReason dan finishReason SAFETY jadi AiFailure
+00:00 +2: test/assistant_gemini_data_test.dart: parseGeminiSse JSON rusak jadi AiFailure, bukan crash
+00:00 +3: test/assistant_gemini_data_test.dart: GeminiAiRepository streaming SSE; key lewat header, bukan query; body benar
+00:00 +4: test/assistant_gemini_data_test.dart: GeminiAiRepository tanpa key: MissingApiKeyFailure tanpa request jaringan
+00:00 +5: test/assistant_gemini_data_test.dart: GeminiAiRepository status HTTP dipetakan ke Failure yang ramah
+00:00 +6: test/assistant_gemini_data_test.dart: GeminiAiRepository membatalkan langganan memutus request HTTP (CancelToken)
+00:00 +7: test/assistant_gemini_data_test.dart: GeminiAiRepository tanpa koneksi: NetworkFailure
+00:00 +8: test/assistant_gemini_data_test.dart: PrefsAssistantUsageRepository hitungan harian kembali ke 0 di hari berikutnya
+00:00 +9: test/assistant_gemini_data_test.dart: PrefsAssistantUsageRepository cache jawaban dibatasi dan entri tertua dibuang
+00:01 +10: test/assistant_privacy_prompt_test.dart: redactPii menyamarkan NIK, nomor ponsel, dan email
+00:01 +11: test/assistant_privacy_prompt_test.dart: redactPii tidak menyamarkan angka biasa (tanggal, harga, NIM pendek)
+00:01 +12: test/assistant_privacy_prompt_test.dart: buildAssistantPrompt konteks catatan disamarkan, terbaru dulu, dan dipotong
+00:01 +13: test/assistant_privacy_prompt_test.dart: buildAssistantPrompt hanya 20 catatan dan 6 pesan riwayat terakhir yang dikirim
+00:01 +14: test/assistant_privacy_prompt_test.dart: buildAssistantPrompt kunci cache stabil dan berubah bila catatan berubah
+00:01 +15: test/assistant_privacy_prompt_test.dart: localFallbackAnswer menyebut catatan yang memuat kata dari pertanyaan
+00:01 +16: test/assistant_privacy_prompt_test.dart: localFallbackAnswer kata dasar mirip ikut cocok, kata umum diabaikan
+00:01 +17: test/assistant_privacy_prompt_test.dart: localFallbackAnswer memberi tahu bila tidak ada catatan yang cocok
+00:04 +18: test/assistant_chat_test.dart: AskAssistant pertanyaan kosong ditolak sebelum memanggil AI
+00:04 +19: test/assistant_chat_test.dart: AskAssistant data pribadi di pertanyaan & catatan tidak ikut terkirim
+00:04 +20: test/assistant_chat_test.dart: AskAssistant jawaban identik diambil dari cache tanpa panggilan kedua
+00:04 +21: test/assistant_chat_test.dart: AskAssistant batas harian: QuotaFailure tanpa memanggil AI
+00:04 +22: test/assistant_chat_test.dart: AskAssistant request yang gagal (tanpa key / error) tidak memakai kuota
+00:04 +23: test/assistant_chat_test.dart: AskAssistant jawaban kosong dari AI jadi AiFailure dan tidak di-cache
+00:04 +24: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:07 +25: test/assistant_settings_test.dart: simpan API key dari dialog: tidak crash, status tersimpan
+00:07 +26: test/assistant_chat_test.dart: AssistantPage layanan AI error: banner + jawaban lokal, lalu coba lagi
+00:07 +27: test/assistant_chat_test.dart: AssistantPage tanpa API key: arahan ke Pengaturan, tanpa tombol coba lagi
+00:07 +28: test/assistant_chat_test.dart: AssistantPage tanpa API key: arahan ke Pengaturan, tanpa tombol coba lagi
+00:07 +29: test/assistant_chat_test.dart: AssistantPage tanpa API key: arahan ke Pengaturan, tanpa tombol coba lagi
+00:07 +30: test/assistant_chat_test.dart: AssistantPage mode offline: tidak memanggil AI, langsung jawaban lokal
+00:07 +31: test/assistant_chat_test.dart: AssistantPage tombol hentikan menutup stream dan kolom aktif lagi
+00:07 +32: test/assistant_chat_test.dart: AssistantPage tombol hentikan menutup stream dan kolom aktif lagi
+00:07 +33: test/assistant_chat_test.dart: AssistantPage tombol hentikan menutup stream dan kolom aktif lagi
+00:08 +34: test/get_notes_test.dart: GetNotes meneruskan daftar dari repository palsu
+00:08 +35: test/get_notes_test.dart: GetNotes meneruskan Failure tanpa melempar
+00:08 +36: test/get_notes_test.dart: AddNote menolak judul kosong sebelum menyentuh repository
+00:08 +37: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:09 +38: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:09 +39: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:09 +40: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:09 +41: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:10 +42: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:10 +43: test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+00:10 +44: test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+00:11 +45: test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+00:11 +46: test/notes_validation_widget_test.dart: dialog catatan baru error hilang saat judul diketik lalu catatan tersimpan
+00:11 +47: test/notes_validation_widget_test.dart: dialog catatan baru pesan gagal simpan hilang saat pengguna mengetik lagi
+00:11 +48: test/notes_validation_widget_test.dart: dialog catatan baru dialog ditutup saat menyimpan: badge dirty tetap diperbarui
+00:11 +49: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:12 +50: test/notes_validation_widget_test.dart: halaman detail update gagal menampilkan snackbar
+00:12 +51: test/notes_validation_widget_test.dart: halaman detail ketukan ganda hanya menyimpan sekali
+00:13 +52: test/note_test.dart: NoteModel.fromMap aman terhadap field yang hilang
+00:13 +53: test/note_test.dart: flag dirty bertahan pada mapping model
+00:13 +54: test/note_test.dart: provider sukses dengan repository palsu
+00:13 +55: test/note_test.dart: provider menerima Failure dari repository palsu
+00:15 +56: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:16 +57: test/performance_widget_test.dart: streaming asisten hanya me-rebuild gelembung yang berubah
+00:16 +58: test/performance_widget_test.dart: tab Bacaan baru memuat data saat pertama dibuka, lalu state-nya dipertahankan
+00:18 +59: test/search_filter_test.dart: filterNotesByTitle filter abaikan huruf besar/kecil
+00:18 +60: test/search_filter_test.dart: filterNotesByTitle spasi di awal/akhir query diabaikan
+00:18 +61: test/search_filter_test.dart: filterNotesByTitle query kosong atau hanya spasi mengembalikan semua
+00:18 +62: test/search_filter_test.dart: filterNotesByTitle daftar kosong dan judul non-ASCII
+00:18 +63: test/search_filter_test.dart: filterNotesByTitle query tak cocok mengembalikan kosong
+00:18 +64: test/search_filter_test.dart: visibleNotesProvider memisahkan total catatan dan hasil filter
+00:20 +65: test/validate_note_test.dart: validateNoteTitle menolak judul kosong dan hanya spasi
+00:20 +66: test/validate_note_test.dart: validateNoteTitle menerima judul berisi teks
+00:20 +67: test/validate_note_test.dart: AddNote menyimpan judul dan isi yang sudah di-trim
+00:20 +68: test/validate_note_test.dart: UpdateNote judul kosong ditolak sebelum repository disentuh
+00:20 +69: test/validate_note_test.dart: UpdateNote judul valid di-trim dan ditandai dirty
+00:20 +70: test/validate_note_test.dart: NotesNotifier tulis gagal: Failure dikembalikan, daftar tetap tampil
+00:22 +71: test/week7_after_golden_test.dart: (setUpAll)
+00:22 +71: test/week7_after_golden_test.dart: after notes pada layar ponsel
+00:23 +72: test/week7_after_golden_test.dart: after posts pada layar ponsel
+00:23 +73: test/week7_after_golden_test.dart: after settings pada layar ponsel
+00:23 +74: test/week7_after_golden_test.dart: (tearDownAll)
+00:23 +74: All tests passed!

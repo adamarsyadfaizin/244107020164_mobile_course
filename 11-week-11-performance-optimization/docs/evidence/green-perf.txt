@@ -1,0 +1,5 @@
+00:00 +0: loading test/performance_widget_test.dart
+00:00 +0: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:01 +1: streaming asisten hanya me-rebuild gelembung yang berubah
+00:01 +2: tab Bacaan baru memuat data saat pertama dibuka, lalu state-nya dipertahankan
+00:01 +3: All tests passed!
