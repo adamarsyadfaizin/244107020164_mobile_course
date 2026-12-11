@@ -1,10 +1,10 @@
-Total: **835/978 baris = 85.4 %**
+Total: **846/989 baris = 85.5 %**
 
 | Bagian | Baris tercakup | Cakupan |
 | --- | ---: | ---: |
 | assistant | 397/434 | 91.5 % |
 | lain-lain (core, data, pages, router, main) | 47/53 | 88.7 % |
-| notes | 333/344 | 96.8 % |
+| notes | 344/355 | 96.9 % |
 | posts | 45/90 | 50.0 % |
 | settings | 13/57 | 22.8 % |
 
@@ -23,8 +23,8 @@ Fitur catatan per file:
 | `features/notes/domain/usecases/update_note.dart` | 100.0 % (9/9) |
 | `features/notes/domain/validators/note_title.dart` | 100.0 % (2/2) |
 | `features/notes/presentation/pages/note_detail_page.dart` | 98.0 % (49/50) |
-| `features/notes/presentation/pages/notes_page.dart` | 96.6 % (57/59) |
-| `features/notes/presentation/providers/notes_providers.dart` | 89.8 % (53/59) |
+| `features/notes/presentation/pages/notes_page.dart` | 96.7 % (59/61) |
+| `features/notes/presentation/providers/notes_providers.dart` | 91.2 % (62/68) |
 | `features/notes/presentation/widgets/add_note_dialog.dart` | 100.0 % (48/48) |
 | `features/notes/presentation/widgets/note_search_field.dart` | 100.0 % (15/15) |
 | `features/notes/presentation/widgets/note_tile.dart` | 100.0 % (13/13) |

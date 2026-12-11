@@ -11,6 +11,9 @@ M=[
  ('validasi tanpa trim', 'lib/features/notes/domain/validators/note_title.dart', 'title.trim().isEmpty', 'title.isEmpty', 'test/validate_note_test.dart'),
  ('chip jadi 0 saat sync gagal', 'lib/features/notes/presentation/pages/notes_page.dart', 'final dirtyCount = ref.watch(notesSyncProvider).value ?? 0;', 'final s = ref.watch(notesSyncProvider);\n    final dirtyCount = s.hasError ? 0 : (s.value ?? 0);', 'test/notes_page_widget_test.dart'),
  ('hapus gagal tanpa pesan', 'lib/features/notes/presentation/pages/notes_page.dart', 'messenger.showSnackBar(SnackBar(content: Text(failure.message)));', '', 'test/notes_page_widget_test.dart'),
+ ('sinkron ganda tidak ditolak notifier', 'lib/features/notes/presentation/providers/notes_providers.dart', "if (ref.read(notesSyncingProvider)) {", 'if (false) {', 'test/notes_page_widget_test.dart'),
+ ('tombol sinkron tidak dinonaktifkan', 'lib/features/notes/presentation/pages/notes_page.dart', 'onPressed: syncing\n          ? null\n          :', 'onPressed:', 'test/notes_page_widget_test.dart'),
+ ('status sinkron tidak di-reset saat gagal', 'lib/features/notes/presentation/providers/notes_providers.dart', '    } finally {\n      syncing.set(false);\n    }', '    } finally {}', 'test/notes_page_widget_test.dart'),
  ('sync tidak me-refresh chip', 'lib/features/notes/presentation/providers/notes_providers.dart', 'state = AsyncData(pending.count);', '', 'test/notes_page_widget_test.dart'),
 ]
 ok=True

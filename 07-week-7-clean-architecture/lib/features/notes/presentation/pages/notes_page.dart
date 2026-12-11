@@ -19,16 +19,7 @@ class NotesPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Offline Notes'),
-        actions: [
-          const _DirtyChip(),
-          IconButton(
-            key: const Key('sync-button'),
-            tooltip: 'Sinkronkan',
-            icon: const Icon(Icons.sync),
-            onPressed: () =>
-                _synchronize(context, ref, ref.read(forceOfflineProvider)),
-          ),
-        ],
+        actions: [const _DirtyChip(), const _SyncButton()],
       ),
       body: const Column(
         children: [
@@ -47,6 +38,29 @@ class NotesPage extends ConsumerWidget {
 
   Future<void> _showAddDialog(BuildContext context) =>
       showDialog<void>(context: context, builder: (_) => const AddNoteDialog());
+}
+
+class _SyncButton extends ConsumerWidget {
+  const _SyncButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final syncing = ref.watch(notesSyncingProvider);
+    return IconButton(
+      key: const Key('sync-button'),
+      tooltip: syncing ? 'Menyinkronkan…' : 'Sinkronkan',
+      // Nonaktif selama berjalan: mencegah ketukan ganda memicu dua upload.
+      onPressed: syncing
+          ? null
+          : () => _synchronize(context, ref, ref.read(forceOfflineProvider)),
+      icon: syncing
+          ? const SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Icon(Icons.sync),
+    );
+  }
 
   Future<void> _synchronize(
     BuildContext context,
