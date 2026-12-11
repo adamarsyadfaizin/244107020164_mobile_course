@@ -1,40 +1,143 @@
-name: flutter-ci
+name: Flutter CI
 
-# PR kotor (format/analyze/test gagal) ditolak sebelum reviewer membaca kode.
+# Alur: PR/push → checks (format, analyze, test) → build APK + AAB → artefak.
+# Build hanya berjalan bila checks lulus (needs). PR yang kotor sudah merah
+# sebelum reviewer membaca kodenya.
 on:
   pull_request:
     branches: [develop, main]
   push:
-    branches: [develop]
+    branches: [develop, main]
+    # Tag rilis (v1.2.3) membangun artefak rilis dari commit yang ditandai.
+    tags: ['v*']
+  workflow_dispatch:
+
+# Minimum: job hanya membaca kode. Tidak ada izin tulis, tidak ada secret.
+permissions:
+  contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  FLUTTER_VERSION: 3.47.1
+  APP_DIR: 07-week-7-clean-architecture
+
 jobs:
-  notes-app:
+  checks:
     name: format + analyze + test (week 7 notes)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
-        working-directory: 07-week-7-clean-architecture
+        working-directory: ${{ env.APP_DIR }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.47.1
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
       - name: flutter pub get
         run: flutter pub get
 
+      - name: Tag rilis harus sama dengan versi di pubspec.yaml
+        if: github.ref_type == 'tag'
+        run: |
+          version="$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([^+]+).*/\1/')"
+          echo "tag=${GITHUB_REF_NAME} pubspec=${version}"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} tidak cocok dengan versi pubspec v${version}"
+            exit 1
+          fi
+
+      # Folder eksplisit, bukan ".": di mesin lokal "." ikut menjelajah build/.
       - name: dart format (gagal bila ada file belum rapi)
-        run: dart format --output=none --set-exit-if-changed lib test
+        run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver
 
-      - name: flutter analyze
-        run: flutter analyze
+      - name: flutter analyze --fatal-infos
+        run: flutter analyze --fatal-infos
 
-      - name: flutter test (golden hanya dijalankan lokal)
-        run: flutter test --exclude-tags golden
+      # Golden dibandingkan dengan render font Windows; di Linux pikselnya
+      # berbeda, jadi golden hanya dijalankan lokal.
+      - name: flutter test --coverage
+        run: flutter test --coverage --exclude-tags golden
+
+      - name: Simpan laporan coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: ${{ env.APP_DIR }}/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+
+  build-android:
+    name: build APK + AAB (release)
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ${{ env.APP_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # AGP 9 / Gradle 9 butuh JDK 17+. Versi dikunci agar build bisa diulang.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            ${{ env.APP_DIR }}/android/*.gradle*
+            ${{ env.APP_DIR }}/android/app/*.gradle*
+            ${{ env.APP_DIR }}/android/gradle/wrapper/gradle-wrapper.properties
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: flutter pub get
+        run: flutter pub get
+
+      # Release masih ditandatangani debug key bawaan template (lihat
+      # README Week 13): cukup untuk uji internal, BUKAN untuk Play Store.
+      # Tidak ada keystore atau secret di workflow PR.
+      - name: flutter build apk --release
+        run: flutter build apk --release
+
+      - name: flutter build appbundle --release
+        run: flutter build appbundle --release
+
+      - name: Catat asal artefak (commit, versi, checksum)
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          aab=build/app/outputs/bundle/release/app-release.aab
+          {
+            echo "commit: ${GITHUB_SHA}"
+            echo "ref: ${GITHUB_REF}"
+            echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT})"
+            echo "pubspec $(grep -E '^version:' pubspec.yaml)"
+            echo "flutter ${FLUTTER_VERSION}"
+            echo
+            sha256sum "$apk" "$aab"
+            echo
+            ls -l "$apk" "$aab"
+          } | tee build/build-info.txt
+          echo "VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *//')" >> "$GITHUB_ENV"
+
+      - name: Simpan APK + AAB sebagai artefak
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-builds-${{ env.VERSION }}-run${{ github.run_number }}
+          path: |
+            ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+            ${{ env.APP_DIR }}/build/app/outputs/bundle/release/app-release.aab
+            ${{ env.APP_DIR }}/build/build-info.txt
+          if-no-files-found: error
+          retention-days: 7
