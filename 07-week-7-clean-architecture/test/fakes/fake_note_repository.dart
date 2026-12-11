@@ -9,11 +9,28 @@ class FakeNoteRepository implements NoteRepository {
     List<Note> items = const [],
     this.fail = false,
     this.failWrites = false,
+    this.failDelete = false,
+    this.failCount = false,
+    this.failMarkSynced = false,
     this.writeGate,
   }) : items = [...items];
 
+  /// `deleteNote` mengembalikan [LocalFailure].
+  final bool failDelete;
+
+  /// `countDirty` mengembalikan [LocalFailure].
+  final bool failCount;
+
+  /// `markSyncedUpTo` mengembalikan [LocalFailure] (upload gagal di akhir).
+  final bool failMarkSynced;
+
+  /// Jumlah pemanggilan `markSyncedUpTo`.
+  int markSyncedCalls = 0;
+
   final List<Note> items;
-  final bool fail;
+
+  /// `fetchNotes` gagal. Bisa diubah di tengah test (simulasi "Coba lagi").
+  bool fail;
 
   /// `addNote`/`updateNote` mengembalikan [LocalFailure] (simulasi DB error).
   final bool failWrites;
@@ -78,14 +95,34 @@ class FakeNoteRepository implements NoteRepository {
 
   @override
   Future<Failure?> deleteNote(int id) async {
+    if (failDelete) return const LocalFailure('Gagal menghapus catatan.');
     items.removeWhere((note) => note.id == id);
     return null;
   }
 
   @override
-  Future<({int count, Failure? failure})> countDirty() async =>
-      (count: items.where((note) => note.dirty).length, failure: null);
+  Future<({int count, Failure? failure})> countDirty() async => failCount
+      ? (count: 0, failure: const LocalFailure('Gagal menghitung (simulasi).'))
+      : (count: items.where((note) => note.dirty).length, failure: null);
 
+  /// Seperti repository asli: catatan dirty yang diubah paling lambat
+  /// [cutoff] menjadi tersinkron.
   @override
-  Future<Failure?> markAllSynced() async => null;
+  Future<Failure?> markSyncedUpTo(DateTime cutoff) async {
+    markSyncedCalls++;
+    if (failMarkSynced) {
+      return const LocalFailure('Gagal menyelesaikan sinkronisasi.');
+    }
+    for (var i = 0; i < items.length; i++) {
+      final n = items[i];
+      if (n.updatedAt.isAfter(cutoff)) continue;
+      items[i] = Note(
+        id: n.id,
+        title: n.title,
+        body: n.body,
+        updatedAt: n.updatedAt,
+      );
+    }
+    return null;
+  }
 }

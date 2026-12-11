@@ -1,0 +1,22 @@
+- urutan daftar terbalik: TERTANGKAP oleh test/note_repository_impl_test.dart
+    gagal: NoteRepositoryImpl menulis dan membaca fetchNotes mengurutkan catatan yang terakhir diubah di atas
+- countDirty menghitung yang salah: TERTANGKAP oleh test/note_repository_impl_test.dart
+    gagal: NoteRepositoryImpl menulis dan membaca deleteNote menghapus catatan dan jumlah dirty ikut turun
+    gagal: NoteRepositoryImpl sinkronisasi countDirty hanya menghitung catatan yang belum tersinkron
+- error DB ditelan jadi daftar kosong: TERTANGKAP oleh test/note_repository_impl_test.dart
+    gagal: NoteRepositoryImpl saat database gagal dibuka fetchNotes: daftar kosong DENGAN LocalFailure
+- sync menandai semua (bug lost update): TERTANGKAP oleh test/sync_notes_test.dart
+    gagal: SyncNotes dengan SQLite (regresi) catatan yang diedit SELAMA upload tetap dirty untuk sync berikutnya
+- mode offline diabaikan: TERTANGKAP oleh test/sync_notes_test.dart
+    gagal: SyncNotes dengan fake repository mode offline: ditunda, repository tidak disentuh
+- validasi tanpa trim: TERTANGKAP oleh test/validate_note_test.dart
+    gagal: UpdateNote judul kosong ditolak sebelum repository disentuh
+    gagal: validateNoteTitle kasus tepi: tab, baris baru, dan spasi tak terputus ditolak
+    gagal: validateNoteTitle menolak judul kosong dan hanya spasi
+- chip jadi 0 saat sync gagal: TERTANGKAP oleh test/notes_page_widget_test.dart
+    gagal: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+- hapus gagal tanpa pesan: TERTANGKAP oleh test/notes_page_widget_test.dart
+    gagal: NotesPage hapus gagal: daftar tetap tampil dan pengguna diberi tahu
+- sync tidak me-refresh chip: TERTANGKAP oleh test/notes_page_widget_test.dart
+    gagal: NotesPage sinkronisasi sukses: snackbar jumlah terkirim dan chip menjadi 0
+SEMUA MUTASI TERTANGKAP

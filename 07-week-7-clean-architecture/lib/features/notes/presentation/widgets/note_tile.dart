@@ -29,6 +29,7 @@ class NoteTile extends StatelessWidget {
       ],
     ),
     trailing: IconButton(
+      tooltip: 'Hapus catatan',
       icon: const Icon(Icons.delete_outline),
       onPressed: onDelete,
     ),
