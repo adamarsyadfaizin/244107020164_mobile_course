@@ -1,0 +1,108 @@
+$ flutter test -r expanded
+00:00 +0: loading test/assistant_chat_test.dart
+00:00 +0: test/assistant_chat_test.dart: AskAssistant pertanyaan kosong ditolak sebelum memanggil AI
+00:00 +1: test/assistant_gemini_data_test.dart: parseGeminiSse menggabungkan teks dari tiap baris data dan melewati baris lain
+00:00 +2: test/assistant_chat_test.dart: AskAssistant data pribadi di pertanyaan & catatan tidak ikut terkirim
+00:00 +3: test/assistant_chat_test.dart: AskAssistant data pribadi di pertanyaan & catatan tidak ikut terkirim
+00:00 +4: test/assistant_chat_test.dart: AskAssistant jawaban identik diambil dari cache tanpa panggilan kedua
+00:00 +5: test/assistant_chat_test.dart: AskAssistant jawaban identik diambil dari cache tanpa panggilan kedua
+00:00 +6: test/assistant_gemini_data_test.dart: GeminiAiRepository streaming SSE; key lewat header, bukan query; body benar
+00:00 +7: test/assistant_gemini_data_test.dart: GeminiAiRepository streaming SSE; key lewat header, bukan query; body benar
+00:00 +8: test/assistant_gemini_data_test.dart: GeminiAiRepository streaming SSE; key lewat header, bukan query; body benar
+00:00 +9: test/assistant_gemini_data_test.dart: GeminiAiRepository streaming SSE; key lewat header, bukan query; body benar
+00:00 +10: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +11: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +12: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +13: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +14: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +15: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +16: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +17: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +18: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +19: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +20: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +21: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +22: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +23: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +24: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +25: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +26: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +27: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:00 +28: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:01 +29: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:01 +30: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:01 +31: test/assistant_chat_test.dart: AssistantPage jawaban mengalir: indikator mengetik lalu teks utuh
+00:02 +32: test/assistant_settings_test.dart: simpan API key dari dialog: tidak crash, status tersimpan
+00:02 +33: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:02 +34: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:02 +35: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:02 +36: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:02 +37: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +38: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +39: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +40: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +41: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +42: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +43: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +44: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +45: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +46: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +47: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +48: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +49: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +50: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +51: test/memory_leak_test.dart: buka detail lalu kembali 5x tidak meninggalkan objek yang lupa di-dispose
+00:05 +52: test/notes_search_widget_test.dart: mengetik menyaring daftar lalu pulih saat dikosongkan
+00:05 +53: test/notes_search_widget_test.dart: mengetik menyaring daftar lalu pulih saat dikosongkan
+00:06 +54: test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+00:06 +55: test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+00:06 +56: test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+00:06 +57: test/notes_validation_widget_test.dart: dialog catatan baru judul kosong menampilkan error dan dialog tetap terbuka
+00:07 +58: test/notes_page_widget_test.dart: NotesPage tampilan awal menampilkan spinner saat memuat lalu daftar catatan
+00:07 +59: test/notes_page_widget_test.dart: NotesPage tampilan awal menampilkan spinner saat memuat lalu daftar catatan
+00:07 +60: test/notes_page_widget_test.dart: NotesPage tampilan awal menampilkan spinner saat memuat lalu daftar catatan
+00:07 +61: test/notes_page_widget_test.dart: NotesPage tampilan awal menampilkan spinner saat memuat lalu daftar catatan
+00:07 +62: test/notes_validation_widget_test.dart: dialog catatan baru pesan gagal simpan hilang saat pengguna mengetik lagi
+00:07 +63: test/notes_page_widget_test.dart: NotesPage tampilan awal gagal memuat: pesan error, lalu "Coba lagi" memulihkan
+00:07 +64: test/notes_validation_widget_test.dart: dialog catatan baru dialog ditutup saat menyimpan: badge dirty tetap diperbarui
+00:08 +65: test/notes_validation_widget_test.dart: dialog catatan baru dialog ditutup saat menyimpan: badge dirty tetap diperbarui
+00:08 +66: test/notes_page_widget_test.dart: NotesPage sinkronisasi mode offline: ditunda, tidak ada yang ditandai terkirim
+00:08 +67: test/notes_page_widget_test.dart: NotesPage sinkronisasi mode offline: ditunda, tidak ada yang ditandai terkirim
+00:08 +68: test/notes_page_widget_test.dart: NotesPage sinkronisasi mode offline: ditunda, tidak ada yang ditandai terkirim
+00:08 +69: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +70: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +71: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +72: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +73: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +74: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +75: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +76: test/notes_validation_widget_test.dart: halaman detail judul dikosongkan menampilkan error tanpa menyimpan
+00:08 +77: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +78: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +79: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +80: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +81: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +82: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +83: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +84: test/notes_page_widget_test.dart: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:08 +85: test/notes_validation_widget_test.dart: halaman detail update gagal menampilkan snackbar
+00:08 +86: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:08 +87: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:08 +88: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:08 +89: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:08 +90: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +91: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +92: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +93: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +94: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +95: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +96: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +97: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +98: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +99: test/performance_widget_test.dart: hapus catatan: daftar tetap tampil, scroll bertahan, chip dirty ikut berubah
+00:09 +100: test/week7_after_golden_test.dart: after notes pada layar ponsel
+00:10 +101: test/performance_widget_test.dart: streaming asisten hanya me-rebuild gelembung yang berubah
+00:10 +102: test/performance_widget_test.dart: streaming asisten hanya me-rebuild gelembung yang berubah
+00:10 +103: test/week7_after_golden_test.dart: after settings pada layar ponsel
+00:10 +104: test/performance_widget_test.dart: tab Bacaan baru memuat data saat pertama dibuka, lalu state-nya dipertahankan
+00:10 +105: All tests passed!

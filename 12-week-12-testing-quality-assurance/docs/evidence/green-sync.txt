@@ -1,0 +1,24 @@
+00:00 +0: loading test/sync_notes_test.dart
+00:00 +0: test/sync_notes_test.dart: SyncNotes dengan fake repository mengirim semua catatan dirty dan melaporkan jumlahnya
+00:00 +1: test/sync_notes_test.dart: SyncNotes dengan fake repository mode offline: ditunda, repository tidak disentuh
+00:00 +2: test/sync_notes_test.dart: SyncNotes dengan fake repository kasus tepi: tidak ada yang dirty → tidak upload sama sekali
+00:00 +3: test/sync_notes_test.dart: SyncNotes dengan fake repository gagal menghitung dirty: failure diteruskan, tidak upload
+00:00 +4: test/sync_notes_test.dart: SyncNotes dengan fake repository gagal di akhir: jumlah 0 dan failure, BUKAN sukses diam-diam
+00:00 +5: test/sync_notes_test.dart: SyncNotes dengan fake repository upload melempar exception: tidak ada catatan yang ditandai terkirim
+00:00 +6: test/sync_notes_test.dart: SyncNotes dengan SQLite (regresi) (setUpAll)
+00:00 +6: test/sync_notes_test.dart: SyncNotes dengan SQLite (regresi) catatan yang diedit SELAMA upload tetap dirty untuk sync berikutnya
+00:00 +7: test/note_repository_impl_test.dart: NoteRepositoryImpl menulis dan membaca addNote menyimpan catatan baru sebagai dirty dengan id dari DB
+00:00 +8: test/note_repository_impl_test.dart: NoteRepositoryImpl menulis dan membaca fetchNotes mengurutkan catatan yang terakhir diubah di atas
+00:00 +9: test/note_repository_impl_test.dart: NoteRepositoryImpl menulis dan membaca fetchNotes pada DB kosong: daftar kosong tanpa failure
+00:00 +10: test/note_repository_impl_test.dart: NoteRepositoryImpl menulis dan membaca fetchNote id yang tidak ada: null tanpa failure
+00:00 +11: test/note_repository_impl_test.dart: NoteRepositoryImpl menulis dan membaca updateNote mengganti isi dan menandai dirty
+00:00 +12: test/note_repository_impl_test.dart: NoteRepositoryImpl menulis dan membaca deleteNote menghapus catatan dan jumlah dirty ikut turun
+00:00 +13: test/note_repository_impl_test.dart: NoteRepositoryImpl kasus tepi updateNote tanpa id ditolak tanpa menyentuh DB
+00:00 +14: test/note_repository_impl_test.dart: NoteRepositoryImpl kasus tepi updateNote catatan yang sudah dihapus tidak dilaporkan sukses
+00:00 +15: test/note_repository_impl_test.dart: NoteRepositoryImpl kasus tepi judul dengan tanda kutip dan karakter SQL disimpan apa adanya
+00:00 +16: test/note_repository_impl_test.dart: NoteRepositoryImpl kasus tepi baris dengan updated_at rusak tetap terbaca (fallback epoch)
+00:00 +17: test/note_repository_impl_test.dart: NoteRepositoryImpl sinkronisasi countDirty hanya menghitung catatan yang belum tersinkron
+00:00 +18: test/note_repository_impl_test.dart: NoteRepositoryImpl sinkronisasi markSyncedUpTo tidak menyentuh catatan yang diubah setelah cutoff
+00:00 +19: test/note_repository_impl_test.dart: NoteRepositoryImpl saat database gagal dibuka fetchNotes: daftar kosong DENGAN LocalFailure
+00:00 +20: test/note_repository_impl_test.dart: NoteRepositoryImpl saat database gagal dibuka setiap operasi mengembalikan pesan yang sesuai
+00:00 +21: All tests passed!
