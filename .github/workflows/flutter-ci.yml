@@ -125,11 +125,28 @@ jobs:
       # Release masih ditandatangani debug key bawaan template (lihat
       # README Week 13): cukup untuk uji internal, BUKAN untuk Play Store.
       # Tidak ada keystore atau secret di workflow PR.
+      # Week 14: tag v*-beta* (mis. v1.2.0-beta.1) membangun kandidat beta:
+      # applicationId .beta (tidak menimpa aplikasi asli di perangkat tester),
+      # menu uji beta, dan commit asal sebagai custom key Crashlytics.
+      - name: Tentukan kanal build (release / beta)
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          flags="--dart-define=GIT_SHA=${HEAD_SHA:0:12}"
+          channel=release
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [[ "${GITHUB_REF_NAME}" == *-beta* ]]; then
+            flags="${flags} -Pbeta=true --dart-define=BETA=true"
+            channel=beta
+          fi
+          echo "BUILD_FLAGS=${flags}" >> "$GITHUB_ENV"
+          echo "CHANNEL=${channel}" >> "$GITHUB_ENV"
+          echo "kanal=${channel} flags=${flags}"
+
       - name: flutter build apk --release
-        run: flutter build apk --release
+        run: flutter build apk --release ${BUILD_FLAGS}
 
       - name: flutter build appbundle --release
-        run: flutter build appbundle --release
+        run: flutter build appbundle --release ${BUILD_FLAGS}
 
       # Build hijau belum tentu benar: template Flutter hanya memberi izin
       # INTERNET pada debug/profile, sehingga APK release sempat lolos CI
@@ -164,6 +181,7 @@ jobs:
             echo "pubspec $(grep -E '^version:' pubspec.yaml)"
             echo "flutter ${FLUTTER_VERSION}"
             echo "firebase ${FIREBASE}"
+            echo "channel ${CHANNEL} (${BUILD_FLAGS})"
             echo
             sha256sum "$apk" "$aab"
             echo
@@ -176,7 +194,7 @@ jobs:
       - name: Simpan APK + AAB sebagai artefak
         uses: actions/upload-artifact@v7
         with:
-          name: android-builds-${{ env.VERSION }}-run${{ github.run_number }}
+          name: android-${{ env.CHANNEL }}-${{ env.VERSION }}-run${{ github.run_number }}
           path: |
             ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release.apk
             ${{ env.APP_DIR }}/build/app/outputs/bundle/release/app-release.aab
