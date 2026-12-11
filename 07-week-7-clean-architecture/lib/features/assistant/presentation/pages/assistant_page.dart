@@ -10,8 +10,11 @@ class AssistantPage extends ConsumerWidget {
   const AssistantPage({super.key});
 
   @override
+  // Hanya me-watch bagian state yang dipakai di sini. Potongan streaming
+  // mengubah teks pesan terakhir saja, jadi halaman ini tidak ikut rebuild.
   Widget build(BuildContext context, WidgetRef ref) {
-    final chat = ref.watch(chatProvider);
+    final isEmpty = ref.watch(chatProvider.select((s) => s.messages.isEmpty));
+    final failure = ref.watch(chatProvider.select((s) => s.failure));
     return Scaffold(
       appBar: AppBar(
         title: const Text('Asisten Catatan'),
@@ -19,7 +22,7 @@ class AssistantPage extends ConsumerWidget {
           IconButton(
             tooltip: 'Bersihkan percakapan',
             icon: const Icon(Icons.delete_sweep_outlined),
-            onPressed: chat.messages.isEmpty
+            onPressed: isEmpty
                 ? null
                 : () => ref.read(chatProvider.notifier).clear(),
           ),
@@ -27,43 +30,54 @@ class AssistantPage extends ConsumerWidget {
       ),
       body: Column(
         children: [
-          if (chat.failure != null) _FailureBanner(failure: chat.failure!),
-          Expanded(
-            child: chat.messages.isEmpty
-                ? const _Intro()
-                : _MessageList(chat: chat),
-          ),
-          _Composer(streaming: chat.streaming),
+          if (failure != null) _FailureBanner(failure: failure),
+          Expanded(child: isEmpty ? const _Intro() : const _MessageList()),
+          const _Composer(),
         ],
       ),
     );
   }
 }
 
-class _MessageList extends StatelessWidget {
-  const _MessageList({required this.chat});
-
-  final ChatState chat;
+class _MessageList extends ConsumerWidget {
+  const _MessageList();
 
   @override
-  Widget build(BuildContext context) {
-    final messages = chat.messages.reversed.toList();
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Rebuild hanya saat jumlah pesan berubah, bukan per potongan teks.
+    final count = ref.watch(chatProvider.select((s) => s.messages.length));
     return ListView.builder(
       reverse: true,
       padding: const EdgeInsets.symmetric(vertical: 8),
-      itemCount: messages.length,
-      itemBuilder: (context, index) {
-        final message = messages[index];
-        return ChatBubble(
-          message: message,
-          typing:
-              index == 0 &&
-              chat.streaming &&
-              message.role == ChatRole.model &&
-              message.text.isEmpty,
-        );
-      },
+      itemCount: count,
+      itemBuilder: (context, index) => _MessageItem(index: count - 1 - index),
     );
+  }
+}
+
+/// Satu gelembung yang me-watch pesannya sendiri. Pesan lama tetap instance
+/// yang sama saat streaming, sehingga `select` tidak memicu rebuild-nya.
+class _MessageItem extends ConsumerWidget {
+  const _MessageItem({required this.index});
+
+  final int index;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final item = ref.watch(
+      chatProvider.select((s) {
+        if (index >= s.messages.length) return null;
+        final message = s.messages[index];
+        final typing =
+            s.streaming &&
+            index == s.messages.length - 1 &&
+            message.role == ChatRole.model &&
+            message.text.isEmpty;
+        return (message: message, typing: typing);
+      }),
+    );
+    if (item == null) return const SizedBox.shrink();
+    return ChatBubble(message: item.message, typing: item.typing);
   }
 }
 
@@ -151,9 +165,7 @@ class _FailureBanner extends ConsumerWidget {
 }
 
 class _Composer extends ConsumerStatefulWidget {
-  const _Composer({required this.streaming});
-
-  final bool streaming;
+  const _Composer();
 
   @override
   ConsumerState<_Composer> createState() => _ComposerState();
@@ -176,42 +188,45 @@ class _ComposerState extends ConsumerState<_Composer> {
   }
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    top: false,
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 8, 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextField(
-              controller: _controller,
-              enabled: !widget.streaming,
-              maxLength: 500,
-              minLines: 1,
-              maxLines: 3,
-              textInputAction: TextInputAction.send,
-              onSubmitted: (_) => _send(),
-              decoration: const InputDecoration(
-                hintText: 'Tulis pertanyaan…',
-                counterText: '',
-                border: OutlineInputBorder(),
+  Widget build(BuildContext context) {
+    final streaming = ref.watch(chatProvider.select((s) => s.streaming));
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 8, 8),
+        child: Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                enabled: !streaming,
+                maxLength: 500,
+                minLines: 1,
+                maxLines: 3,
+                textInputAction: TextInputAction.send,
+                onSubmitted: (_) => _send(),
+                decoration: const InputDecoration(
+                  hintText: 'Tulis pertanyaan…',
+                  counterText: '',
+                  border: OutlineInputBorder(),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 4),
-          widget.streaming
-              ? IconButton.filledTonal(
-                  tooltip: 'Hentikan',
-                  icon: const Icon(Icons.stop),
-                  onPressed: () => ref.read(chatProvider.notifier).stop(),
-                )
-              : IconButton.filled(
-                  tooltip: 'Kirim',
-                  icon: const Icon(Icons.send),
-                  onPressed: _send,
-                ),
-        ],
+            const SizedBox(width: 4),
+            streaming
+                ? IconButton.filledTonal(
+                    tooltip: 'Hentikan',
+                    icon: const Icon(Icons.stop),
+                    onPressed: () => ref.read(chatProvider.notifier).stop(),
+                  )
+                : IconButton.filled(
+                    tooltip: 'Kirim',
+                    icon: const Icon(Icons.send),
+                    onPressed: _send,
+                  ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
