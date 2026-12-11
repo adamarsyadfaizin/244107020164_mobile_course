@@ -22,6 +22,7 @@ class NotesPage extends ConsumerWidget {
         actions: [
           const _DirtyChip(),
           IconButton(
+            key: const Key('sync-button'),
             tooltip: 'Sinkronkan',
             icon: const Icon(Icons.sync),
             onPressed: () =>
@@ -36,6 +37,8 @@ class NotesPage extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        key: const Key('add-note-button'),
+        tooltip: 'Tambah catatan',
         onPressed: () => _showAddDialog(context),
         child: const Icon(Icons.add),
       ),
@@ -129,6 +132,16 @@ class _NotesList extends ConsumerWidget {
 
   final List<Note> notes;
 
+  Future<void> _delete(BuildContext context, WidgetRef ref, int id) async {
+    // Messenger diambil sebelum await: milik Scaffold, tetap hidup walau
+    // tile/daftar ini sudah di-unmount saat hapus selesai.
+    final messenger = ScaffoldMessenger.of(context);
+    final failure = await ref.read(notesProvider.notifier).delete(id);
+    if (failure != null) {
+      messenger.showSnackBar(SnackBar(content: Text(failure.message)));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) => RefreshIndicator(
     onRefresh: () => ref.read(notesProvider.notifier).refresh(),
@@ -142,7 +155,7 @@ class _NotesList extends ConsumerWidget {
           // Invalidasi jumlah dirty dilakukan di NotesNotifier.delete.
           onDelete: note.id == null
               ? () {}
-              : () => ref.read(notesProvider.notifier).delete(note.id!),
+              : () => _delete(context, ref, note.id!),
         );
       },
     ),

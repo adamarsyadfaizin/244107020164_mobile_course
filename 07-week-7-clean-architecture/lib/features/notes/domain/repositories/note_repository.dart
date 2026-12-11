@@ -11,5 +11,9 @@ abstract class NoteRepository {
   Future<Failure?> updateNote(Note note);
   Future<Failure?> deleteNote(int id);
   Future<({int count, Failure? failure})> countDirty();
-  Future<Failure?> markAllSynced();
+
+  /// Menandai tersinkron catatan dirty yang terakhir diubah paling lambat
+  /// [cutoff]. Catatan yang diedit setelah [cutoff] (misalnya selama upload)
+  /// tetap dirty agar ikut sinkronisasi berikutnya.
+  Future<Failure?> markSyncedUpTo(DateTime cutoff);
 }
