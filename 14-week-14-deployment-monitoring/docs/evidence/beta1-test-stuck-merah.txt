@@ -1,0 +1,15 @@
+00:00 +0: loading <app>/test/telemetry_test.dart
+00:00 +0: event notes_sync error tak terduga: non-fatal ke Crashlytics, status tidak macet
+00:00 +0 -1: event notes_sync error tak terduga: non-fatal ke Crashlytics, status tidak macet [E]
+  Expected: false
+    Actual: <true>
+  chip dirty tidak boleh berputar selamanya
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\telemetry_test.dart 168:9                      main.<fn>.<fn>
+  
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  <app>/test/telemetry_test.dart: event notes_sync error tak terduga: non-fatal ke Crashlytics, status tidak macet

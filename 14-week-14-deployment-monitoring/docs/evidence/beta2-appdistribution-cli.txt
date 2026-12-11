@@ -1,0 +1,12 @@
+# Percobaan 1 dan 2 (gagal, jaringan):
+i  uploading binary...
+Error: Failed to upload release. Failed to make request to <url>
+
+# Percobaan 3 (--debug), ringkasan respons API:
+"buildVersion":"4"
+"createTime":"2026-12-11T14:04:43.917131Z"
+"displayVersion":"1.2.0-beta.2"
+"result":"RELEASE_CREATED"
+<<< [apiv2][status] POST <url> 200
+<<< [apiv2][status] PATCH <url> 200
+<<< [apiv2][status] POST <url> 200

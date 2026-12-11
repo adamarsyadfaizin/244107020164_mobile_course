@@ -4,6 +4,16 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Week 14: google-services.json berisi API key Firebase sehingga tidak
+// di-commit. Tanpa file itu (CI fork, clone baru) aplikasi tetap dibangun
+// tanpa Firebase dan telemetri menjadi no-op.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+} else {
+    logger.lifecycle("google-services.json tidak ada: build tanpa Firebase")
+}
+
 android {
     namespace = "com.example.week5_offline_notes"
     compileSdk = flutter.compileSdkVersion
@@ -34,6 +44,11 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // Kandidat beta (-Pbeta=true) dipasang sebagai aplikasi terpisah
+            // (.beta) sehingga tidak menimpa aplikasi dan data catatan asli.
+            if (project.hasProperty("beta")) {
+                applicationIdSuffix = ".beta"
+            }
         }
     }
 }

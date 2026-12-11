@@ -12,3 +12,7 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Week 14: konfigurasi Firebase berisi API key -> tidak di-commit.
+# CI menulisnya dari secret GOOGLE_SERVICES_JSON_B64.
+/app/google-services.json

@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app_providers.dart';
 import '../../../../core/failures.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../../data/local/db.dart';
 import '../../data/repositories/note_repository_impl.dart';
 import '../../domain/entities/note.dart';
@@ -114,12 +117,53 @@ class NotesSyncNotifier extends AsyncNotifier<int> {
   /// tambah/hapus catatan.
   Future<int> synchronize() async {
     final syncing = ref.read(notesSyncingProvider.notifier);
+    final telemetry = ref.read(telemetryProvider);
     if (ref.read(notesSyncingProvider)) {
+      unawaited(
+        telemetry.logNotesSync(const NotesSyncEvent(NotesSyncResult.busy)),
+      );
       throw const LocalFailure('Sinkronisasi sedang berjalan.');
+    }
+    if (ref.read(forceOfflineProvider)) {
+      // Ditolak sebelum menyentuh state: chip jumlah dirty tetap tampil.
+      // Dulu tombol di UI berhenti sendiri sehingga event offline tidak
+      // pernah terkirim (temuan beta 1.2.0-beta.1).
+      unawaited(
+        telemetry.logNotesSync(const NotesSyncEvent(NotesSyncResult.offline)),
+      );
+      throw const LocalFailure('Mode offline aktif. Sinkronisasi ditunda.');
     }
     syncing.set(true);
     try {
-      return await _synchronize();
+      final count = await _synchronize();
+      unawaited(
+        telemetry.logNotesSync(
+          NotesSyncEvent(NotesSyncResult.success, syncedCount: count),
+        ),
+      );
+      return count;
+    } on Failure catch (failure) {
+      // Mode offline sudah ditolak di atas; di sini hanya gagal jaringan.
+      final offline = failure is NetworkFailure;
+      unawaited(
+        telemetry.logNotesSync(
+          NotesSyncEvent(
+            offline ? NotesSyncResult.offline : NotesSyncResult.error,
+          ),
+        ),
+      );
+      rethrow;
+    } catch (error, stack) {
+      // Bukan Failure yang diharapkan: catat sebagai non-fatal agar terlihat
+      // di Crashlytics, lalu tetap lempar agar UI menampilkan error.
+      // _synchronize sudah memasang AsyncLoading; tanpa baris ini chip dirty
+      // berputar selamanya (ditemukan test telemetri Week 14).
+      state = AsyncError(error, stack);
+      unawaited(
+        telemetry.logNotesSync(const NotesSyncEvent(NotesSyncResult.error)),
+      );
+      unawaited(telemetry.recordError(error, stack, reason: 'notes_sync'));
+      rethrow;
     } finally {
       syncing.set(false);
     }

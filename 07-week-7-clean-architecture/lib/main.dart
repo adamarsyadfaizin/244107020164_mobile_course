@@ -1,10 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/telemetry/firebase_telemetry.dart';
+import 'core/telemetry/telemetry.dart';
 import 'features/settings/presentation/providers/settings_providers.dart';
 import 'router.dart';
 
-void main() => runApp(const ProviderScope(child: MyApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final telemetry = await initTelemetry();
+  runApp(
+    ProviderScope(
+      overrides: [telemetryProvider.overrideWithValue(telemetry)],
+      child: const MyApp(),
+    ),
+  );
+}
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});
