@@ -15,6 +15,11 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   var _index = 0;
 
+  /// Tab yang pernah dibuka. Tab lain belum dibangun, sehingga Bacaan tidak
+  /// membaca DB dan memanggil API saat start. Setelah dibuka, IndexedStack
+  /// tetap menyimpan state-nya (posisi scroll, percakapan).
+  final _visited = <int>{0};
+
   static const _pages = [
     NotesPage(),
     AssistantPage(),
@@ -24,10 +29,19 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: IndexedStack(index: _index, children: _pages),
+    body: IndexedStack(
+      index: _index,
+      children: [
+        for (var i = 0; i < _pages.length; i++)
+          _visited.contains(i) ? _pages[i] : const SizedBox.shrink(),
+      ],
+    ),
     bottomNavigationBar: NavigationBar(
       selectedIndex: _index,
-      onDestinationSelected: (value) => setState(() => _index = value),
+      onDestinationSelected: (value) => setState(() {
+        _index = value;
+        _visited.add(value);
+      }),
       destinations: const [
         NavigationDestination(
           icon: Icon(Icons.note_alt_outlined),

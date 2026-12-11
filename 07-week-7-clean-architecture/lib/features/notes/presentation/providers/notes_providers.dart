@@ -67,11 +67,14 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
       state = AsyncError(failure, StackTrace.current);
       return;
     }
+    ref.invalidate(notesSyncProvider);
     await refresh();
   }
 
+  /// Memuat ulang tanpa memasang [AsyncLoading]: daftar lama tetap tampil
+  /// (tanpa spinner, posisi scroll bertahan) sampai data baru siap. Baca
+  /// SQLite hanya puluhan ms; pull-to-refresh punya indikatornya sendiri.
   Future<void> refresh() async {
-    state = const AsyncLoading();
     final result = await ref.read(getNotesProvider)();
     state = result.failure == null
         ? AsyncData(result.notes)
