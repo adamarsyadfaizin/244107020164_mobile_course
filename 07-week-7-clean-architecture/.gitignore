@@ -16,3 +16,7 @@
 # before/after bisa diulang orang lain.
 !/integration_test/
 !/test_driver/
+# Week 13: konfigurasi Android di-track agar runner CI bisa membangun
+# APK/AAB. Keystore, key.properties, dan local.properties tetap diabaikan
+# oleh android/.gitignore.
+!/android/

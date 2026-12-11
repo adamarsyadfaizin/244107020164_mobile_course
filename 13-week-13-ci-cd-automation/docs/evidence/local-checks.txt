@@ -1,0 +1,12 @@
+$ dart format --output=none --set-exit-if-changed lib test integration_test test_driver
+Formatted 77 files (0 changed) in 0.26 seconds.
+exit=0
+
+$ flutter analyze --fatal-infos
+Resolving dependencies...
+Got dependencies!
+Analyzing 07-week-7-clean-architecture...                       
+No issues found! (ran in 9.1s)
+
+$ flutter test --coverage --exclude-tags golden
+00:15 +106: All tests passed!

@@ -1,0 +1,16 @@
+# Run #32 (48764581282) - pemeriksaan izin APK release tanpa perbaikan manifest, commit 8dc51a5
+
+##[group]Run aapt2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+aapt2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+apk=build/app/outputs/flutter-apk/app-release.apk
+"$aapt2" dump permissions "$apk" | tee build/permissions.txt
+grep -q "android.permission.INTERNET" build/permissions.txt \
+  || { echo "::error::APK release tidak punya izin INTERNET"; exit 1; }
+"$aapt2" dump badging "$apk" | grep -E "^package:" | tee build/badging.txt
+  JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+##[endgroup]
+package: com.example.week5_offline_notes
+permission: com.example.week5_offline_notes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.example.week5_offline_notes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+##[error]APK release tidak punya izin INTERNET
+##[error]Process completed with exit code 1.
