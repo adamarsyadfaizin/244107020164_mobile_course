@@ -1,0 +1,4 @@
+# adb backup -noapk com.example.week5_offline_notes (build release sesudah hardening, Android 9)
+# ukuran file: 47 byte; header: ANDROID BACKUP | 5 | 1 | none
+# isi terdekompresi: 1024 byte; entri tar: 0 []
+# memuat UJIBACKUP: False | memuat gemini_api_key: False

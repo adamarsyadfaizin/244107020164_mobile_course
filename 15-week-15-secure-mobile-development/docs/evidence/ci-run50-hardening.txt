@@ -1,0 +1,17 @@
+# CI PR #37, run 50 (job build APK + AAB), kutipan log
+##[group]Run flutter build apk --release ${BUILD_FLAGS} --obfuscate --split-debug-info=build/symbols/apk
+Warning: The generated ELF library contains unobfuscated DWARF debugging information.
+Warning: The generated ELF library contains unobfuscated DWARF debugging information.
+Warning: The generated ELF library contains unobfuscated DWARF debugging information.
+✓ Built build/app/outputs/flutter-apk/app-release.apk (52.2MB)
+##[group]Run flutter build appbundle --release ${BUILD_FLAGS} --obfuscate --split-debug-info=build/symbols/aab
+Warning: The generated ELF library contains unobfuscated DWARF debugging information.
+Warning: The generated ELF library contains unobfuscated DWARF debugging information.
+Warning: The generated ELF library contains unobfuscated DWARF debugging information.
+✓ Built build/app/outputs/bundle/release/app-release.aab (51.7MB)
+echo "hardening OK: allowBackup=false, networkSecurityConfig, tidak debuggable, Dart terobfuskasi"
+hardening OK: allowBackup=false, networkSecurityConfig, tidak debuggable, Dart terobfuskasi
+Uploading artifact: android-release-1.2.0-beta.2+4-run50.zip
+Artifact android-release-1.2.0-beta.2+4-run50 successfully finalized. Artifact ID 16537228975
+Uploading artifact: symbols-release-1.2.0-beta.2+4-run50.zip
+Artifact symbols-release-1.2.0-beta.2+4-run50 successfully finalized. Artifact ID 16537898547

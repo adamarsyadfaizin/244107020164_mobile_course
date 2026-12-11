@@ -1,0 +1,6 @@
+## consent ON: sinkron catatan (release + Firebase, build lokal fix/36)
+12-11 22:22:38.303 V/FA-SVC  ( 4661): Logging event: origin=app,name=notes_sync,params=Bundle[{result=success, ga_event_origin(_o)=app, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=<redacted>, synced_count=1}]
+12-11 22:22:38.313 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 3593501
+
+## consent OFF (dicabut lagi): sinkron catatan, semua baris FA/FA-SVC 12 detik:
+(akhir; jumlah 'Logging event' = 0)
