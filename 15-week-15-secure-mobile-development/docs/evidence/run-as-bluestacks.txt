@@ -1,0 +1,14 @@
+$ adb shell run-as com.example.week5_offline_notes ls shared_prefs databases
+run-as: setegid(AID_PACKAGE_INFO) failed: Operation not permitted
+
+$ adb shell run-as com.example.week5_offline_notes cat shared_prefs/FlutterSharedPreferences.xml
+run-as: setegid(AID_PACKAGE_INFO) failed: Operation not permitted
+
+$ adb shell run-as com.example.week5_offline_notes cat shared_prefs/FlutterSecureStorage.xml   (ciphertext dipotong)
+run-as: setegid(AID_PACKAGE_INFO) failed: Operation not permitted
+
+$ adb shell run-as com.example.week5_offline_notes grep -c TESTKEY-palsu shared_prefs/*
+run-as: setegid(AID_PACKAGE_INFO) failed: Operation not permitted
+
+$ adb shell run-as com.example.week5_offline_notes strings databases/offline_notes.db-wal | grep UJIBACKUP
+run-as: setegid(AID_PACKAGE_INFO) failed: Operation not permitted

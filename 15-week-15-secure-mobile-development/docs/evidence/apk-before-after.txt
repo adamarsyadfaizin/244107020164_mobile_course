@@ -1,0 +1,33 @@
+# Perbandingan APK release lokal: before (develop 322abbb) vs after (fix/36), sama-sama tanpa google-services.json
+
+## before  sha256=cb415059f566196e…  ukuran=55513178
+manifest <application>:
+  (tidak ada allowBackup -> default true)
+libapp.so (arm64), jumlah kemunculan string:
+  NotesNotifier                  2
+  SecureApiKeyRepository         1
+  GeminiAiRepository             2
+  PrefsAssistantUsageRepository  1
+  redactPii                      1
+  buildAssistantPrompt           1
+  notes_sync                     1
+  gemini_api_key                 1
+  x-goog-api-key                 1
+
+## after  sha256=b361e2d9e984ee23…  ukuran=52139166
+manifest <application>:
+  android:allowBackup(0x01010280)=false
+  android:fullBackupContent(0x010104eb)=false
+  android:networkSecurityConfig(0x01010527)=@0x7f110001
+  android:dataExtractionRules(0x0101063e)=@0x7f110000
+libapp.so (arm64), jumlah kemunculan string:
+  NotesNotifier                  0
+  SecureApiKeyRepository         0
+  GeminiAiRepository             0
+  PrefsAssistantUsageRepository  0
+  redactPii                      0
+  buildAssistantPrompt           0
+  notes_sync                     1
+  gemini_api_key                 1
+  x-goog-api-key                 1
+
