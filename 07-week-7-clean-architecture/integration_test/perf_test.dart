@@ -183,6 +183,9 @@ void main() {
     await _seed();
     final report = <String, Object?>{'note_count': noteCount};
     binding.reportData = {'metrics': report};
+    // Dipasang sejak awal: run yang terhenti di tengah tetap terlihat errornya.
+    report['uncaught_errors'] = uncaught;
+    report['completed'] = false;
     report['rss_mb_start'] = _rssMb();
 
     // 0. Diagnosis lapisan data (kode produksi, tanpa UI).
@@ -268,7 +271,8 @@ void main() {
     // 5. Buka detail lalu kembali, 5 kali (cek memori dan frame).
     await binding.watchPerformance(() async {
       for (var i = 0; i < 5; i++) {
-        await tester.tap(find.byType(NoteTile).first);
+        // Tile pertama yang benar-benar terlihat (bukan di cache extent).
+        await tester.tap(find.byType(NoteTile).hitTestable().first);
         await _pumpUntil(
           tester,
           () => find.text('Simpan perubahan').evaluate().isNotEmpty,
@@ -303,6 +307,6 @@ void main() {
     debugProfileBuildsEnabled = false;
 
     report['rss_mb_end'] = _rssMb();
-    report['uncaught_errors'] = uncaught;
+    report['completed'] = true;
   });
 }

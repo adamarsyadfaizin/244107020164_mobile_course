@@ -87,7 +87,13 @@ final notesProvider = AsyncNotifierProvider<NotesNotifier, List<Note>>(
   retry: (retryCount, error) => null,
 );
 
-final noteDetailProvider = FutureProvider.family<Note?, int>((ref, id) async {
+/// autoDispose: data detail dilepas saat halaman detail ditutup. Tanpa ini,
+/// setiap catatan yang pernah dibuka tertahan di memori sampai aplikasi
+/// ditutup (ditemukan lewat diff heap snapshot DevTools).
+final noteDetailProvider = FutureProvider.autoDispose.family<Note?, int>((
+  ref,
+  id,
+) async {
   final result = await ref.watch(noteRepositoryProvider).fetchNote(id);
   if (result.failure != null) throw result.failure!;
   return result.note;
