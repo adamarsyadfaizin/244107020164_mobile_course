@@ -4,21 +4,23 @@ import 'package:dio/dio.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/failures.dart';
+import '../../../../core/network/https_only.dart';
 import '../../domain/entities/cached_post.dart';
 import '../../domain/repositories/post_repository.dart';
 import '../models/cached_post_model.dart';
 
 class PostRepositoryImpl implements PostRepository {
   PostRepositoryImpl(this._openDb, {Dio? dio})
-    : _dio =
-          dio ??
-          Dio(
-            BaseOptions(
-              baseUrl: 'https://jsonplaceholder.typicode.com',
-              connectTimeout: const Duration(seconds: 10),
-              receiveTimeout: const Duration(seconds: 10),
+    : _dio = withHttpsOnly(
+        dio ??
+            Dio(
+              BaseOptions(
+                baseUrl: 'https://jsonplaceholder.typicode.com',
+                connectTimeout: const Duration(seconds: 10),
+                receiveTimeout: const Duration(seconds: 10),
+              ),
             ),
-          );
+      );
 
   final Future<Database> Function() _openDb;
   final Dio _dio;

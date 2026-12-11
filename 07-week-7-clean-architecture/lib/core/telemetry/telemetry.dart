@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Kandidat beta dibangun dengan `--dart-define=BETA=true`.
 const bool kBetaBuild = bool.fromEnvironment('BETA');
@@ -51,6 +52,10 @@ abstract interface class Telemetry {
 
   /// Crash native uji dari menu beta (instruksi uji resmi Crashlytics).
   void crashForTest();
+
+  /// Menyalakan/mematikan pengiriman data sesuai persetujuan pengguna.
+  /// Saat dimatikan, laporan yang belum terkirim dibuang.
+  Future<void> setCollectionEnabled(bool enabled);
 }
 
 class NoopTelemetry implements Telemetry {
@@ -69,6 +74,9 @@ class NoopTelemetry implements Telemetry {
   @override
   void crashForTest() =>
       throw StateError('Telemetri nonaktif: crash uji tidak dikirim.');
+
+  @override
+  Future<void> setCollectionEnabled(bool enabled) async {}
 }
 
 /// Diganti di `main()` dengan implementasi Firebase bila tersedia.
@@ -77,3 +85,32 @@ final telemetryProvider = Provider<Telemetry>((ref) => const NoopTelemetry());
 /// Menu uji beta hanya tampil di kandidat beta. Provider agar test bisa
 /// menyalakannya tanpa `--dart-define`.
 final betaToolsEnabledProvider = Provider<bool>((ref) => kBetaBuild);
+
+/// Week 15 (OWASP M6, SEC-004): telemetri bersifat opt-in. Persetujuan
+/// disimpan di SharedPreferences dan defaultnya `false`, sehingga build
+/// release tidak mengirim apa pun sebelum pengguna menyalakannya.
+const telemetryConsentKey = 'telemetry_consent';
+
+Future<bool> readTelemetryConsent() async {
+  final prefs = await SharedPreferences.getInstance();
+  return prefs.getBool(telemetryConsentKey) ?? false;
+}
+
+class TelemetryConsentNotifier extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() => readTelemetryConsent();
+
+  /// Simpan pilihan dulu, baru terapkan ke SDK: bila aplikasi tertutup di
+  /// tengah jalan, pilihan pengguna tetap yang berlaku di start berikutnya.
+  Future<void> set(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(telemetryConsentKey, enabled);
+    await ref.read(telemetryProvider).setCollectionEnabled(enabled);
+    state = AsyncData(enabled);
+  }
+}
+
+final telemetryConsentProvider =
+    AsyncNotifierProvider<TelemetryConsentNotifier, bool>(
+      TelemetryConsentNotifier.new,
+    );

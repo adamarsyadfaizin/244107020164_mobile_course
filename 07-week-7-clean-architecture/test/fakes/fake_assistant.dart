@@ -47,6 +47,9 @@ class FakeUsageRepository implements AssistantUsageRepository {
   @override
   Future<void> cacheAnswer(String key, String answer) async =>
       cache[key] = answer;
+
+  @override
+  Future<void> clearCache() async => cache.clear();
 }
 
 class FakeApiKeyRepository implements ApiKeyRepository {

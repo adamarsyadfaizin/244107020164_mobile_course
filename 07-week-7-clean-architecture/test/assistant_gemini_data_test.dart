@@ -247,5 +247,47 @@ void main() {
       expect(await repo.cachedAnswer('k0'), isNull);
       expect(await repo.cachedAnswer('k1'), 'jawaban 1');
     });
+
+    // Week 15, SEC-003: retensi cache jawaban AI.
+    test('cache jawaban hari kemarin tidak dipakai dan dihapus', () async {
+      var now = DateTime(2026, 12, 10, 23, 59);
+      final repo = PrefsAssistantUsageRepository(now: () => now);
+      await repo.cacheAnswer('k', 'jawaban kemarin');
+      expect(await repo.cachedAnswer('k'), 'jawaban kemarin');
+
+      now = DateTime(2026, 12, 11, 0, 1);
+      expect(await repo.cachedAnswer('k'), isNull);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('ai_answer_cache'), isNull);
+    });
+
+    test('format cache lama tanpa tanggal dibuang (migrasi aman)', () async {
+      SharedPreferences.setMockInitialValues({
+        'flutter.ai_answer_cache': '{"k":"jawaban versi lama"}',
+      });
+      final repo = PrefsAssistantUsageRepository();
+      expect(await repo.cachedAnswer('k'), isNull);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('ai_answer_cache'), isNull);
+    });
+
+    test('cache rusak tidak membuat crash dan dihapus', () async {
+      SharedPreferences.setMockInitialValues({
+        'flutter.ai_answer_cache': 'bukan json',
+      });
+      final repo = PrefsAssistantUsageRepository();
+      expect(await repo.cachedAnswer('k'), isNull);
+      await repo.cacheAnswer('k', 'baru');
+      expect(await repo.cachedAnswer('k'), 'baru');
+    });
+
+    test('clearCache menghapus jawaban tetapi tidak hitungan', () async {
+      final repo = PrefsAssistantUsageRepository();
+      await repo.recordRequest();
+      await repo.cacheAnswer('k', 'jawaban');
+      await repo.clearCache();
+      expect(await repo.cachedAnswer('k'), isNull);
+      expect(await repo.countToday(), 1);
+    });
   });
 }
