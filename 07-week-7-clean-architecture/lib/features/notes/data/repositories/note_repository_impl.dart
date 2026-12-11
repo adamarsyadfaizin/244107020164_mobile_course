@@ -133,10 +133,17 @@ class NoteRepositoryImpl implements NoteRepository {
   }
 
   @override
-  Future<Failure?> markAllSynced() async {
+  Future<Failure?> markSyncedUpTo(DateTime cutoff) async {
     try {
       final db = await _openDb();
-      await db.update('notes', {'dirty': 0}, where: 'dirty = 1');
+      // updated_at disimpan sebagai ISO-8601 waktu lokal dengan format tetap,
+      // sehingga perbandingan teks sama dengan perbandingan waktu.
+      await db.update(
+        'notes',
+        {'dirty': 0},
+        where: 'dirty = 1 AND updated_at <= ?',
+        whereArgs: [cutoff.toIso8601String()],
+      );
       return null;
     } catch (_) {
       return const LocalFailure('Gagal menyelesaikan sinkronisasi.');

@@ -34,6 +34,7 @@ class _AddNoteDialogState extends ConsumerState<AddNoteDialog> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextField(
+          key: const Key('note-title-field'),
           controller: _titleController,
           autofocus: true,
           decoration: InputDecoration(
@@ -43,6 +44,7 @@ class _AddNoteDialogState extends ConsumerState<AddNoteDialog> {
           onChanged: (_) => _clearErrors(),
         ),
         TextField(
+          key: const Key('note-body-field'),
           controller: _bodyController,
           decoration: const InputDecoration(labelText: 'Isi'),
         ),
@@ -62,6 +64,7 @@ class _AddNoteDialogState extends ConsumerState<AddNoteDialog> {
         child: const Text('Batal'),
       ),
       FilledButton(
+        key: const Key('save-note-button'),
         onPressed: _saving ? null : _save,
         child: const Text('Simpan'),
       ),

@@ -1,0 +1,22 @@
+00:00 +0: loading test/sync_notes_test.dart
+00:00 +0: SyncNotes dengan fake repository mengirim semua catatan dirty dan melaporkan jumlahnya
+00:00 +1: SyncNotes dengan fake repository mode offline: ditunda, repository tidak disentuh
+00:00 +2: SyncNotes dengan fake repository kasus tepi: tidak ada yang dirty → tidak upload sama sekali
+00:00 +3: SyncNotes dengan fake repository gagal menghitung dirty: failure diteruskan, tidak upload
+00:00 +4: SyncNotes dengan fake repository gagal di akhir: jumlah 0 dan failure, BUKAN sukses diam-diam
+00:00 +5: SyncNotes dengan fake repository upload melempar exception: tidak ada catatan yang ditandai terkirim
+00:00 +6: SyncNotes dengan SQLite (regresi) (setUpAll)
+00:00 +6: SyncNotes dengan SQLite (regresi) catatan yang diedit SELAMA upload tetap dirty untuk sync berikutnya
+00:00 +6 -1: SyncNotes dengan SQLite (regresi) catatan yang diedit SELAMA upload tetap dirty untuk sync berikutnya [E]
+  Expected: <1>
+    Actual: <0>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\sync_notes_test.dart 154:9                     main.<fn>.<fn>
+  
+00:00 +6 -1: SyncNotes dengan SQLite (regresi) (tearDownAll)
+00:00 +6 -1: Some tests failed.
+
+Failing tests:
+  test/sync_notes_test.dart: SyncNotes dengan SQLite (regresi) catatan yang diedit SELAMA upload tetap dirty untuk sync berikutnya

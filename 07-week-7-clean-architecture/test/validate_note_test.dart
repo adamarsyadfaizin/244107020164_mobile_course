@@ -19,6 +19,22 @@ void main() {
     test('menerima judul berisi teks', () {
       expect(validateNoteTitle('  Belanja '), isNull);
     });
+
+    test('kasus tepi: tab, baris baru, dan spasi tak terputus ditolak', () {
+      expect(validateNoteTitle('\t\t'), isA<ValidationFailure>());
+      expect(validateNoteTitle('\r\n'), isA<ValidationFailure>());
+      // U+00A0 sering ikut saat menempel teks dari web/WhatsApp.
+      expect(validateNoteTitle('\u00A0\u00A0'), isA<ValidationFailure>());
+    });
+
+    test('kasus batas: satu karakter dan emoji saja sudah judul yang sah', () {
+      expect(validateNoteTitle('a'), isNull);
+      expect(validateNoteTitle(' 🛒 '), isNull);
+    });
+
+    test('pesan error sama dengan yang ditampilkan di form', () {
+      expect(validateNoteTitle(' ')!.message, 'Judul catatan harus diisi.');
+    });
   });
 
   group('AddNote', () {

@@ -61,14 +61,15 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
     return null;
   }
 
-  Future<void> delete(int id) async {
+  /// Sama seperti [add]/[updateNote]: kegagalan dikembalikan ke pemanggil,
+  /// daftar yang sudah tampil tidak diganti layar error (test regresi
+  /// "hapus gagal: daftar tetap tampil").
+  Future<Failure?> delete(int id) async {
     final failure = await ref.read(noteRepositoryProvider).deleteNote(id);
-    if (failure != null) {
-      state = AsyncError(failure, StackTrace.current);
-      return;
-    }
+    if (failure != null) return failure;
     ref.invalidate(notesSyncProvider);
     await refresh();
+    return null;
   }
 
   /// Memuat ulang tanpa memasang [AsyncLoading]: daftar lama tetap tampil

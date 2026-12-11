@@ -1,0 +1,9 @@
+00:00 +0: loading test/notes_page_widget_test.dart
+00:00 +0: NotesPage tampilan awal menampilkan spinner saat memuat lalu daftar catatan
+00:00 +1: NotesPage tampilan awal gagal memuat: pesan error, lalu "Coba lagi" memulihkan
+00:00 +2: NotesPage sinkronisasi sukses: snackbar jumlah terkirim dan chip menjadi 0
+00:01 +3: NotesPage sinkronisasi mode offline: ditunda, tidak ada yang ditandai terkirim
+00:01 +4: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+00:01 +5: NotesPage hapus sukses: catatan hilang dari daftar
+00:01 +6: NotesPage hapus gagal: daftar tetap tampil dan pengguna diberi tahu
+00:01 +7: All tests passed!
