@@ -34,6 +34,12 @@ class FakeTelemetry implements Telemetry {
 
   @override
   void crashForTest() => crashes++;
+
+  final collection = <bool>[];
+
+  @override
+  Future<void> setCollectionEnabled(bool enabled) async =>
+      collection.add(enabled);
 }
 
 const _secretTitle = 'Gaji bulan ini rahasia';
@@ -281,10 +287,8 @@ void main() {
       tester,
     ) async {
       final telemetry = await pumpSettings(tester, true);
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('beta-nonfatal')),
-        200,
-      );
+      await tester.ensureVisible(find.byKey(const Key('beta-nonfatal')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('beta-nonfatal')));
       await tester.pumpAndSettle();
 

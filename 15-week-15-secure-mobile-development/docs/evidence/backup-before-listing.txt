@@ -1,0 +1,21 @@
+   1533  apps/com.example.week5_offline_notes/_manifest  
+      0  apps/com.example.week5_offline_notes/r/app_flutter  
+     24  apps/com.example.week5_offline_notes/f/profileInstalled  
+      0  apps/com.example.week5_offline_notes/f/phenotype  
+      0  apps/com.example.week5_offline_notes/f/phenotype/shared  
+   6084  apps/com.example.week5_offline_notes/f/phenotype/shared/com.google.android.gms.measurement#com.example.week5_offline_notes.pb  
+      0  apps/com.example.week5_offline_notes/f/phenotype_storage_info  
+      0  apps/com.example.week5_offline_notes/f/phenotype_storage_info/shared  
+     53  apps/com.example.week5_offline_notes/f/phenotype_storage_info/shared/storage-info.pb  
+      8  apps/com.example.week5_offline_notes/f/profileinstaller_profileWrittenFor_lastUpdateTime.dat  
+      0  apps/com.example.week5_offline_notes/d_f/phenotype_storage_info  
+      0  apps/com.example.week5_offline_notes/d_f/phenotype_storage_info/shared  
+     46  apps/com.example.week5_offline_notes/d_f/phenotype_storage_info/shared/device-encrypted-storage-info.pb  
+  45352  apps/com.example.week5_offline_notes/db/offline_notes.db-wal  MUAT: UJIBACKUP42, UJIBACKUP
+  32768  apps/com.example.week5_offline_notes/db/offline_notes.db-shm  
+   4096  apps/com.example.week5_offline_notes/db/offline_notes.db  
+    240  apps/com.example.week5_offline_notes/sp/FlutterSecureStorageConfiguration:FlutterSecureStorage.xml  
+    536  apps/com.example.week5_offline_notes/sp/FlutterSecureKeyStorage.xml  
+    242  apps/com.example.week5_offline_notes/sp/FlutterSecureStorage.xml  MUAT: gemini_api_key
+    148  apps/com.example.week5_offline_notes/sp/FlutterSharedPreferences.xml  
+    286  apps/com.example.week5_offline_notes/sp/com.google.android.gms.measurement.prefs.xml  

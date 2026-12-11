@@ -1,0 +1,20 @@
+# adb backup -noapk com.example.week5_offline_notes (build release baseline, Android 9)
+# header: ANDROID BACKUP | 5 | 1 | none  (tanpa enkripsi)
+
+## apps/com.example.week5_offline_notes/db/offline_notes.db-wal: string yang terbaca (grep UJIBACKUP)
+  UJIBACKUP judulisi rahasia UJIBACKUP422026-12-11T22:02:53.670702
+
+## apps/com.example.week5_offline_notes/sp/FlutterSecureStorage.xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIHNlY3VyZSBzdG9yYWdlCg_gemini_api_key">PYwTs8/IbDyc…(ciphertext dipotong)    </string>
+</map>
+
+  nilai uji "TESTKEY-palsu" muncul plaintext: TIDAK
+
+## apps/com.example.week5_offline_notes/sp/FlutterSharedPreferences.xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.last_opened_at">2026-12-11T22:02:38.350471</string>
+</map>
+

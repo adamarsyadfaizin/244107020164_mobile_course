@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 
 import '../../../../core/failures.dart';
+import '../../../../core/network/https_only.dart';
 import '../../domain/entities/ai_prompt.dart';
 import '../../domain/repositories/ai_repository.dart';
 import '../../domain/repositories/api_key_repository.dart';
@@ -11,15 +12,16 @@ import '../gemini/gemini_api.dart';
 
 class GeminiAiRepository implements AiRepository {
   GeminiAiRepository(this._keys, {Dio? dio, this.model = geminiModel})
-    : _dio =
-          dio ??
-          Dio(
-            BaseOptions(
-              baseUrl: geminiBaseUrl,
-              connectTimeout: const Duration(seconds: 10),
-              receiveTimeout: const Duration(seconds: 30),
+    : _dio = withHttpsOnly(
+        dio ??
+            Dio(
+              BaseOptions(
+                baseUrl: geminiBaseUrl,
+                connectTimeout: const Duration(seconds: 10),
+                receiveTimeout: const Duration(seconds: 30),
+              ),
             ),
-          );
+      );
 
   final ApiKeyRepository _keys;
   final Dio _dio;

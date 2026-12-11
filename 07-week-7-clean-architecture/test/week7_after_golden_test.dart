@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:week5_offline_notes/app_providers.dart';
 import 'package:week5_offline_notes/core/failures.dart';
 import 'package:week5_offline_notes/features/assistant/presentation/providers/assistant_providers.dart';
@@ -71,6 +72,8 @@ class _Offline extends ForceOfflineNotifier {
 
 void main() {
   setUpAll(_loadFonts);
+  // Persetujuan telemetri (Week 15) dibaca dari SharedPreferences.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   for (final (name, page) in <(String, Widget)>[
     ('notes', const NotesPage()),
     ('posts', const CachedPostsPage()),
