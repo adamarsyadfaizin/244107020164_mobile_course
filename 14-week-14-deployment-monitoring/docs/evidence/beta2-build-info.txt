@@ -1,0 +1,23 @@
+commit: a3b7721e6079f3c8faadb870604feca70daf422d
+built-sha: a3b7721e6079f3c8faadb870604feca70daf422d
+ref: refs/tags/v1.2.0-beta.2
+run: https://github.com/adamarsyadfaizin/244107020164_mobile_course/actions/runs/48794338109 (attempt 1)
+pubspec version: 1.2.0-beta.2+4
+flutter 3.47.1
+firebase enabled
+channel beta (--dart-define=GIT_SHA=a3b7721e6079 -Pbeta=true --dart-define=BETA=true)
+
+ceb8d0db51893710c0ee75f1a243edfe94a5139694ab87c11a4e2ea00dd05a32  build/app/outputs/flutter-apk/app-release.apk
+e0da5fbececfa8a460ac560fd365214a6c3aab7c825d22ccc32809132d47f132  build/app/outputs/bundle/release/app-release.aab
+
+-rw-r--r-- 1 runner runner 54970992 Dec 11 13:49 build/app/outputs/bundle/release/app-release.aab
+-rw-r--r-- 1 runner runner 55516870 Dec 11 13:48 build/app/outputs/flutter-apk/app-release.apk
+
+package: name='com.example.week5_offline_notes.beta' versionCode='4' versionName='1.2.0-beta.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: com.example.week5_offline_notes.beta
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE'
+permission: com.example.week5_offline_notes.beta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.example.week5_offline_notes.beta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

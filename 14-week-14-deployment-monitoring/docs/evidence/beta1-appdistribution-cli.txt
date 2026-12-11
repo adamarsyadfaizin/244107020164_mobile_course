@@ -1,0 +1,9 @@
+i  uploading binary...
++  uploaded new release 1.2.0-beta.1 (3) successfully!
++  View this release in the Firebase console: <url>
++  Share this release with testers who have access: <url>
++  Download the release binary (link expires in 1 hour): <url>
+i  updating release notes...
++  added release notes successfully
+i  distributing to testers/groups...
++  distributed to testers/groups successfully

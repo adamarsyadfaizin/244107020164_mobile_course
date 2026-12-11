@@ -1,0 +1,685 @@
+12-11 20:03:52.781 I/ActivityManager( 1990): START u0 {flg=0x10000000 cmp=com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity} from uid 2000
+12-11 20:03:52.795 D/ActivityManager( 1990): TopActivityInfo, pkgName: com.example.week5_offline_notes.beta activityName: com.example.week5_offline_notes.MainActivity callingPackage: null  bstSpecialAppKeyboardHandlingEnabled = false
+12-11 20:03:53.353 D/ActivityManager( 1990): TopActivityInfo, pkgName: com.example.week5_offline_notes.beta activityName: com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity callingPackage:   bstSpecialAppKeyboardHandlingEnabled = false
+12-11 20:03:53.435 I/ActivityManager( 1990): Start proc 21864:com.example.week5_offline_notes.beta/u0a91 for activity com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity
+12-11 20:03:53.781 D/FirebaseSessions(21864): Dependency to CRASHLYTICS added.
+12-11 20:03:53.786 I/FirebaseApp(21864): Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-11 20:03:53.999 D/FirebaseSessions(21864): Initializing Firebase Sessions 4.0.2.
+12-11 20:03:54.032 I/FirebaseCrashlytics(21864): Initializing Firebase Crashlytics 21.1.0 for com.example.week5_offline_notes.beta
+12-11 20:03:54.089 D/FirebaseSessions(21864): Subscriber CRASHLYTICS registered.
+12-11 20:03:54.090 D/FirebaseSessions(21864): No Sessions subscribers. Not listening to lifecycle events.
+12-11 20:03:54.163 D/FirebaseSessions(21864): Notified CRASHLYTICS of new session <id>
+12-11 20:03:54.185 I/FirebaseInitProvider(21864): FirebaseApp initialization successful
+12-11 20:03:54.389 D/PackageManager( 1990): applyPostServiceResolutionFilter called by UID: 10091, Packages: [com.example.week5_offline_notes.beta], instantAppPkgName: null, resolveInfos count: 1
+12-11 20:03:54.389 D/PackageManager( 1990): applyPostServiceResolutionFilter result count: 1 for UID: 10091, Packages: [com.example.week5_offline_notes.beta]
+12-11 20:03:54.408 I/FirebaseCrashlytics(21864): Saved version control info
+12-11 20:03:54.423 I/FA      (21864): App measurement disabled via the manifest
+12-11 20:03:54.435 I/FA      (21864): App measurement initialized, version: 192000
+12-11 20:03:54.436 I/FA      (21864): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-11 20:03:54.436 I/FA      (21864): Faster debug mode event logging enabled. To disable, run:
+12-11 20:03:54.436 I/FA      (21864):   adb shell setprop debug.firebase.analytics.app .none.
+12-11 20:03:54.712 I/flutter (21864): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+12-11 20:03:54.712 I/flutter (21864):     The application opted out of Impeller by either using the
+12-11 20:03:54.712 I/flutter (21864):     `--no-enable-impeller` flag or the
+12-11 20:03:54.712 I/flutter (21864):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+12-11 20:03:54.712 I/flutter (21864):     These options are going to go away in an upcoming Flutter release. Remove
+12-11 20:03:54.712 I/flutter (21864):     the explicit opt-out. If you need to opt-out, please report a bug describing
+12-11 20:03:54.712 I/flutter (21864):     the issue.
+12-11 20:03:54.712 I/flutter (21864): 
+12-11 20:03:54.712 I/flutter (21864):     https://github.com/flutter/flutter/issues/new?<query>
+12-11 20:03:54.712 I/flutter (21864): 
+12-11 20:03:54.785 I/AGA     (21864): New SOCKET connection: com.example.week5_offline_notes.beta (pid 21864, tid 21864)
+12-11 20:03:55.016 I/AGA     (21864): New SOCKET connection: com.example.week5_offline_notes.beta (pid 21864, tid 21916)
+12-11 20:03:55.240 D/emuglGLESv2_enc(21864): check GLPB with pkg[com.example.week5_offline_notes.beta] with res1[1]
+12-11 20:03:55.256 D/emuglGLESv2_enc(21864): check isUnreal5App with pkg[com.example.week5_offline_notes.beta] with res2[0]
+12-11 20:03:55.256 D/emuglGLESv2_enc(21864): check isUE5PBDisabled with pkg[com.example.week5_offline_notes.beta] with res3[0]
+12-11 20:03:55.258 I/chatty  (21864): uid=10091(com.example.week5_offline_notes.beta) 1.io identical 1 line
+12-11 20:03:55.440 I/line_notes.bet(21864): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.app.UiModeManager$ContrastChangeListener" on path: DexPathList[[zip file "/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk"],nativeLibraryDirectories=[/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/lib/x86_64, /data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk!/lib/x86_64, /system/lib64, /system/vendor/lib64]]
+12-11 20:03:55.441 I/line_notes.bet(21864): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.app.UiModeManager$ContrastChangeListener" on path: DexPathList[[zip file "/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk"],nativeLibraryDirectories=[/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/lib/x86_64, /data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk!/lib/x86_64, /system/lib64, /system/vendor/lib64]]
+12-11 20:03:55.484 D/FirebaseSessions(21864): App foregrounded on com.example.week5_offline_notes.beta
+12-11 20:03:55.484 D/FirebaseSessions(21864): Session <hex> has not backgrounded yet
+12-11 20:03:55.484 D/FirebaseSessions(21864): No process data for com.example.week5_offline_notes.beta
+12-11 20:03:55.486 D/FirebaseSessions(21864): Session <hex> has not backgrounded yet
+12-11 20:03:55.486 D/FirebaseSessions(21864): No process data map
+12-11 20:03:55.486 D/FirebaseSessions(21864): No process data for com.example.week5_offline_notes.beta
+12-11 20:03:55.488 D/FirebaseSessions(21864): Sessions SDK disabled through data collection. Events will not be sent.
+12-11 20:03:55.499 D/FirebaseSessions(21864): Notified CRASHLYTICS of new session <id>
+12-11 20:03:55.581 D/WindowManager( 1990): calling BstHostCallManagerService onActivityDisplayed method, packageName: com.example.week5_offline_notes.beta, activityName: com.example.week5_offline_notes.MainActivity
+12-11 20:03:55.584 I/HCALL   ( 1990): hcallOnActivityDisplayedRpc(com.example.week5_offline_notes.beta, com.example.week5_offline_notes.MainActivity, android)
+12-11 20:03:55.591 D/WindowManager( 1990): calling BstHostCallManagerService setAppConfigDbParams method, packageName: com.example.week5_offline_notes.beta, macrosDisabled: false, showFeedbackPopup: false, mouseCursorStyle: , nativeGamepad: false
+12-11 20:03:55.591 I/HCALL   ( 1990): hcallSetAppConfigDbParamsRpc(com.example.week5_offline_notes.beta, 0, 0, , 0)
+12-11 20:03:55.592 D/WindowManager( 1990): bstSendTopDisplayedOnFocusChange packageName : com.example.week5_offline_notes.beta  activityName : com.example.week5_offline_notes.MainActivity  mouseAction  :   lastSentMouseAction : enableNative
+12-11 20:03:55.594 I/HCALL   ( 1990): hcallSetMouseActionRpc(com.example.week5_offline_notes.beta, com.example.week5_offline_notes.MainActivity, )
+12-11 20:03:55.626 I/AGA     (21864): New SOCKET connection: com.example.week5_offline_notes.beta (pid 21864, tid 21923)
+12-11 20:03:55.726 I/AGA     (21864): New SOCKET connection: com.example.week5_offline_notes.beta (pid 21864, tid 21915)
+12-11 20:03:55.753 E/BstGCallService-JNI( 2262): gcallCommonCommandClbk called: code=1, name=com.example.week5_offline_notes.beta, data=
+12-11 20:03:55.783 I/AGA     (21864): New SOCKET connection: com.example.week5_offline_notes.beta (pid 21864, tid 21915)
+12-11 20:03:55.792 D/emuglGLESv2_enc(21864): check TTCDisabled with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:03:55.879 D/emuglGLESv2_enc(21864): check GLPB with pkg[com.example.week5_offline_notes.beta] with res1[1]
+12-11 20:03:55.880 D/emuglGLESv2_enc(21864): check isUnreal5App with pkg[com.example.week5_offline_notes.beta] with res2[0]
+12-11 20:03:55.880 D/emuglGLESv2_enc(21864): check isUE5PBDisabled with pkg[com.example.week5_offline_notes.beta] with res3[0]
+12-11 20:03:55.898 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:03:56.089 I/PhenotypeResourceReader( 2579): unable to find any Phenotype resource metadata for com.example.week5_offline_notes.beta
+12-11 20:03:56.094 W/GetConfigSnapshotOp( 2579): Succeeded but not registered: com.google.android.gms.measurement#com.example.week5_offline_notes.beta [CONTEXT service_id=51 ]
+12-11 20:03:56.164 W/FlagStore(21864): Failed to commit to updated flags for com.google.android.gms.measurement#com.example.week5_offline_notes.beta
+12-11 20:03:56.164 W/FlagStore(21864): java.lang.SecurityException: GoogleCertificatesRslt: not allowed: pkg=com.example.week5_offline_notes.beta, sha256=[<hex>], atk=false, ver=241017026.true (go/gsrlt)
+12-11 20:03:56.259 D/emuglGLESv2_enc(21864): check GLMBRH with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:03:56.260 D/emuglGLESv2_enc(21864): check GLUBPerf with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:03:56.266 D/emuglGLESv2_enc(21864): check TTCDisabled with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:03:56.278 D/emuglGLESv2_enc(21864): GL com.example.week5_offline_notes.beta ViewportNeedFlush 0
+12-11 20:03:56.343 W/NetworkScheduler( 2579): Error inserting period=2000 preferred_network_type=1 target_class=com.google.android.gms.phenotype.service.sync.PhenotypeConfigurator required_network_type=0 runtime=<num> required_idleness_state=0 extras={"fetchReason":{"6":0},"fetchPackage":{"com.google.android.gms.measurement#com.example.week5_offline_notes.beta":4}} source=16 service_kind=0 target_package=com.google.android.gms persistence_level=1 source_version=241017000 last_runtime=0 user_id=0 job_id=-1 requires_charging=0 tag=PhenotypeSyncImmediately flex_time=1000 task_type=0 retry_strategy={"maximum_backoff_seconds":{"3600":0},"initial_backoff_seconds":{"30":0},"retry_policy":{"0":0}} [CONTEXT service_id=218 ]
+12-11 20:03:56.455 D/emuglGLESv2_enc(21864): GL com.example.week5_offline_notes.beta ViewportNeedFlush 0
+12-11 20:03:56.485 I/FA      (21864): Tag Manager is not found and thus will not be used
+12-11 20:03:56.507 D/ActivityManager( 1990): onWindowsDrawn: packageName = com.example.week5_offline_notes.beta, name = com.example.week5_offline_notes.MainActivity, mCallingPackage = null
+12-11 20:03:56.512 I/ActivityManager( 1990): Displayed com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity: +3s142ms
+12-11 20:03:56.682 W/SurfaceFlinger( 1823): Attempting to set client state on removed layer: Splash Screen com.example.week5_offline_notes.beta#0
+12-11 20:03:56.682 W/SurfaceFlinger( 1823): Attempting to destroy on removed layer: Splash Screen com.example.week5_offline_notes.beta#0
+12-11 20:03:56.844 W/FA-SVC  ( 4661): Service response is missing Install Referrer install timestamp
+12-11 20:03:58.187 W/FA-SVC  ( 4661): Config not found. Using empty config. appId: com.example.week5_offline_notes.beta
+12-11 20:03:58.218 W/FA-SVC  ( 4661): Did not find measurement config or missing version info. appId: com.example.week5_offline_notes.beta
+12-11 20:03:58.244 W/FA-SVC  ( 4661): Did not find measurement config or missing version info. appId: com.example.week5_offline_notes.beta
+12-11 20:04:00.948 D/ProfileInstaller(21864): Installing profile for com.example.week5_offline_notes.beta
+12-11 20:04:09.795 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:09.807 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:17.139 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:17.140 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:19.382 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:19.384 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:22.794 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:22.796 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:04:31.841 D/PackageManager( 1990): applyPostServiceResolutionFilter called by UID: 10091, Packages: [com.example.week5_offline_notes.beta], instantAppPkgName: null, resolveInfos count: 2
+12-11 20:04:31.841 D/PackageManager( 1990): applyPostServiceResolutionFilter result count: 2 for UID: 10091, Packages: [com.example.week5_offline_notes.beta]
+12-11 20:04:32.390 W/FA-SVC  ( 4661): Did not find measurement config or missing version info. appId: com.example.week5_offline_notes.beta
+12-11 20:04:41.512 I/keystore( 1837): del USRPKEY_com.example.week5_offline_notes.beta.FlutterSecureStoragePluginKeyOAEP 10091
+12-11 20:04:41.512 I/keystore( 1837): del USRCERT_com.example.week5_offline_notes.beta.FlutterSecureStoragePluginKeyOAEP 10091
+12-11 20:04:41.513 I/keystore( 1837): del CACERT_com.example.week5_offline_notes.beta.FlutterSecureStoragePluginKeyOAEP 10091
+12-11 20:05:13.866 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:05:13.868 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:05:16.815 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:05:16.816 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:05:20.050 V/FA      (21864): Connecting to remote service
+12-11 20:05:20.052 D/PackageManager( 1990): applyPostServiceResolutionFilter called by UID: 10091, Packages: [com.example.week5_offline_notes.beta], instantAppPkgName: null, resolveInfos count: 2
+12-11 20:05:20.052 D/PackageManager( 1990): applyPostServiceResolutionFilter result count: 2 for UID: 10091, Packages: [com.example.week5_offline_notes.beta]
+12-11 20:05:20.058 D/FA      (21864): Connected to remote service
+12-11 20:05:20.058 V/FA      (21864): Processing queued up service tasks: 1
+12-11 20:05:20.066 V/FA      (21864): Logging telemetry for logEvent from database
+12-11 20:05:20.069 V/FA-SVC  ( 4661): Logging event: origin=app,name=notes_sync,params=Bundle[{result=success, ga_event_origin(_o)=app, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=<id>, synced_count=1}]
+12-11 20:05:20.072 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 500
+12-11 20:05:20.072 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:05:20.074 V/FA-SVC  ( 4661): Scheduling upload, millis: 500
+12-11 20:05:20.075 V/FA-SVC  ( 4661): Background event processing time, ms: 7
+12-11 20:05:20.576 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:05:20.580 V/FA-SVC  ( 4661): Starting upload from DelayedRunnable
+12-11 20:05:20.583 V/FA-SVC  ( 4661): Checking account type status for ad personalization signals
+12-11 20:05:20.589 W/FA-SVC  ( 4661): Did not find measurement config or missing version info. appId: com.example.week5_offline_notes.beta
+12-11 20:05:20.590 V/FA-SVC  ( 4661): Saving bundle, size: 514
+12-11 20:05:20.593 D/FA-SVC  ( 4661): Uploading events. Elapsed time since last upload attempt (ms): 509
+12-11 20:05:20.595 V/FA-SVC  ( 4661): Uploading data. app, uncompressed size, data: com.example.week5_offline_notes.beta, 568, 
+12-11 20:05:20.595 V/FA-SVC  ( 4661): batch {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):   bundle {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     protocol_version: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     platform: android
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     gmp_version: 192000
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     uploading_gmp_version: 241017
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     dynamite_version: 216
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     gmp_app_id: 1:<num>:android:e1c29b154e7b94b9f58649
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     admob_app_id: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     app_id: com.example.week5_offline_notes.beta
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     app_version: 1.2.0-beta.1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     app_version_major: 3
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     firebase_instance_id: <id>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     dev_cert_hash: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     app_store: manual_install
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     upload_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     start_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     end_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     previous_bundle_start_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     previous_bundle_end_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     app_instance_id=<id>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     resettable_device_id: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     ds_id: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     os_version: 9
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     device_model: SM-G998B
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_default_language: en-us
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     time_zone_offset_minutes: 420
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     bundle_sequential_index: 4
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     service_upload: true
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     health_monitor: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     consent_signals: G1--
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     is_dma_region: true
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     core_platform_services: -
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     consent_diagnostics: 19993
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     target_os_version: 36
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_property {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: non_personalized_ads(_npa)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_property {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: first_open_time(_fot)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       int_value: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_property {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: first_open_after_install(_fi)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_property {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: ga_session_number(_sno)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_property {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: ga_session_id(_sid)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       int_value: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_property {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: lifetime_user_engagement(_lte)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     user_property {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: session_user_engagement(_se)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       int_value: 0
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     event {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       name: notes_sync
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       previous_timestamp_millis: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       param {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         name: result
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         string_value: success
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       param {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         name: ga_event_origin(_o)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         string_value: app
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       param {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         name: _r
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       param {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         name: ga_screen_class(_sc)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         string_value: MainActivity
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       param {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         name: ga_screen_id(_si)
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         int_value: <num>
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       param {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         name: _dbg
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       param {
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         name: synced_count
+12-11 20:05:20.595 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:05:20.595 V/FA-SVC  ( 4661):       }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):     }
+12-11 20:05:20.595 V/FA-SVC  ( 4661):   }
+12-11 20:05:20.595 V/FA-SVC  ( 4661): }
+12-11 20:05:20.595 V/FA-SVC  ( 4661): Not stopping services. fetch, network, upload: false, true, false
+12-11 20:05:20.597 V/FA-SVC  ( 4661): Uploading data. size: 502
+12-11 20:05:20.679 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 3599995
+12-11 20:05:20.679 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:05:20.684 V/FA-SVC  ( 4661): Scheduling upload, millis: 3599995
+12-11 20:05:20.686 V/FA-SVC  ( 4661): Successful upload. Got network response. code, size: 204, 0
+12-11 20:05:20.691 V/FA-SVC  ( 4661): Nothing to upload or uploading impossible
+12-11 20:05:20.691 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:05:20.695 V/FA-SVC  ( 4661): Stopping uploading service(s)
+12-11 20:05:25.067 V/FA      (21864): Inactivity, disconnecting from the service
+12-11 20:05:26.798 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:05:26.799 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:05:29.745 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:05:29.746 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:06:09.327 D/AndroidRuntime(21864): Shutting down VM
+12-11 20:06:09.329 E/AndroidRuntime(21864): FATAL EXCEPTION: main
+12-11 20:06:09.329 E/AndroidRuntime(21864): Process: com.example.week5_offline_notes.beta, PID: 21864
+12-11 20:06:09.329 E/AndroidRuntime(21864): io.flutter.plugins.firebase.crashlytics.FirebaseCrashlyticsTestCrash: This is a test crash caused by calling .crash() in Dart.
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at q2.run(r8-map-id-<id>:11)
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at android.os.Handler.handleCallback(Handler.java:873)
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at android.os.Looper.loop(Looper.java:193)
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at android.app.ActivityThread.main(ActivityThread.java:6846)
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:518)
+12-11 20:06:09.329 E/AndroidRuntime(21864): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858)
+12-11 20:06:09.330 D/FirebaseSessions(21864): App backgrounded on com.example.week5_offline_notes.beta
+12-11 20:06:09.364 V/FA      (21864): Connecting to remote service
+12-11 20:06:09.371 D/PackageManager( 1990): applyPostServiceResolutionFilter called by UID: 10091, Packages: [com.example.week5_offline_notes.beta], instantAppPkgName: null, resolveInfos count: 2
+12-11 20:06:09.371 D/PackageManager( 1990): applyPostServiceResolutionFilter result count: 2 for UID: 10091, Packages: [com.example.week5_offline_notes.beta]
+12-11 20:06:09.374 V/FA      (21864): Recording user engagement, ms: 133888
+12-11 20:06:09.382 W/ActivityManager( 1990):   Force finishing activity com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity
+12-11 20:06:09.888 W/ActivityManager( 1990): Activity pause timeout for ActivityRecord{266b9f4 u0 com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity t46 f}
+12-11 20:06:12.490 I/ActivityManager( 1990): START u0 {flg=0x10000000 cmp=com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity} from uid 2000
+12-11 20:06:12.491 D/ActivityManager( 1990): TopActivityInfo, pkgName: com.example.week5_offline_notes.beta activityName: com.example.week5_offline_notes.MainActivity callingPackage: null  bstSpecialAppKeyboardHandlingEnabled = false
+12-11 20:06:12.518 D/ActivityManager( 1990): TopActivityInfo, pkgName: com.example.week5_offline_notes.beta activityName: com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity callingPackage:   bstSpecialAppKeyboardHandlingEnabled = false
+12-11 20:06:12.549 V/FA-SVC  ( 4661): Logging event: origin=auto,name=user_engagement(_e),params=Bundle[{ga_event_origin(_o)=auto, engagement_time_msec(_et)=2566, ga_screen_class(_sc)=HomeActivity, ga_screen_id(_si)=<id>}]
+12-11 20:06:12.577 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 3548097
+12-11 20:06:12.577 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:06:12.579 V/FA-SVC  ( 4661): Scheduling upload, millis: 3548097
+12-11 20:06:12.580 V/FA-SVC  ( 4661): Background event processing time, ms: 31
+12-11 20:06:30.161 W/ActivityManager( 1990): Activity destroy timeout for ActivityRecord{266b9f4 u0 com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity t46 f}
+12-11 20:06:32.383 W/JobServiceContext( 1990): Time-out while trying to bind 2c5eefb #u0a91/<num> com.example.week5_offline_notes.beta/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService, dropping.
+12-11 20:07:09.270 I/ActivityManager( 1990): Force stopping com.example.week5_offline_notes.beta appid=10091 user=0: from pid 22386
+12-11 20:07:09.274 I/ActivityManager( 1990): Killing 21864:com.example.week5_offline_notes.beta/u0a91 (adj 0): stop com.example.week5_offline_notes.beta
+12-11 20:07:09.280 D/ActivityManager( 1990): TopActivityInfo, pkgName: com.example.week5_offline_notes.beta activityName: com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity callingPackage:   bstSpecialAppKeyboardHandlingEnabled = false
+12-11 20:07:09.285 I/ActivityManager( 1990):   Force finishing activity ActivityRecord{afc5b90 u0 com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity t47}
+12-11 20:07:09.338 I/ActivityManager( 1990):   Force finishing activity ActivityRecord{afc5b90 u0 com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity t47 f}
+12-11 20:07:09.338 W/ActivityManager( 1990): Duplicate finish request for ActivityRecord{afc5b90 u0 com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity t47 f}
+12-11 20:07:09.501 I/ActivityManager( 1990): Start proc 22391:com.example.week5_offline_notes.beta/u0a91 for activity com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity
+12-11 20:07:09.544 I/ActivityManager( 1990): START u0 {flg=0x10000000 cmp=com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity} from uid 2000
+12-11 20:07:09.549 D/ActivityManager( 1990): TopActivityInfo, pkgName: com.example.week5_offline_notes.beta activityName: com.example.week5_offline_notes.MainActivity callingPackage: null  bstSpecialAppKeyboardHandlingEnabled = false
+12-11 20:07:09.644 D/SurfaceFlinger( 1823): duplicate layer name: changing Splash Screen com.example.week5_offline_notes.beta to Splash Screen com.example.week5_offline_notes.beta#1
+12-11 20:07:09.705 D/FirebaseSessions(22391): Dependency to CRASHLYTICS added.
+12-11 20:07:09.714 D/ActivityManager( 1990): TopActivityInfo, pkgName: com.example.week5_offline_notes.beta activityName: com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity callingPackage:   bstSpecialAppKeyboardHandlingEnabled = false
+12-11 20:07:09.720 I/FirebaseApp(22391): Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-11 20:07:09.787 D/FirebaseSessions(22391): Initializing Firebase Sessions 4.0.2.
+12-11 20:07:09.807 I/FirebaseCrashlytics(22391): Initializing Firebase Crashlytics 21.1.0 for com.example.week5_offline_notes.beta
+12-11 20:07:09.816 D/FirebaseCrashlytics(22391): Crashlytics automatic data collection ENABLED by API.
+12-11 20:07:09.827 D/FirebaseCrashlytics(22391): AnalyticsConnector now available.
+12-11 20:07:09.829 D/FirebaseCrashlytics(22391): Registered Firebase Analytics listener.
+12-11 20:07:09.829 D/FirebaseSessions(22391): Subscriber CRASHLYTICS registered.
+12-11 20:07:09.830 D/FirebaseCrashlytics(22391): Crashlytics automatic data collection ENABLED by API.
+12-11 20:07:09.830 D/FirebaseCrashlytics(22391): App Quality Sessions session changed: SessionDetails(sessionId=<id>)
+12-11 20:07:09.830 D/FirebaseSessions(22391): Notified CRASHLYTICS of new session <id>
+12-11 20:07:09.832 D/FirebaseCrashlytics(22391): Could not find resources: 0 0 0
+12-11 20:07:09.832 D/FirebaseCrashlytics(22391): Mapping file ID is: <id>
+12-11 20:07:09.838 D/FirebaseCrashlytics(22391): Checking for cached settings...
+12-11 20:07:09.855 D/FirebaseCrashlytics(22391): Loaded cached settings: {"settings_version":3,"cache_duration":188995,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"<org-id>","bundle_id":"com.example.week5_offline_notes.beta"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true,"expires_at":<num>}
+12-11 20:07:09.879 D/FirebaseSessions(22391): Fetching settings from server.
+12-11 20:07:09.885 D/FirebaseCrashlytics(22391): Opening a new session with ID <id>
+12-11 20:07:09.886 D/FirebaseCrashlytics(22391): Successfully configured exception handler.
+12-11 20:07:09.886 D/FirebaseCrashlytics(22391): Crashlytics automatic data collection ENABLED by API.
+12-11 20:07:09.886 D/FirebaseCrashlytics(22391): Initializing Crashlytics blocked main for 81 ms
+12-11 20:07:09.887 I/FirebaseInitProvider(22391): FirebaseApp initialization successful
+12-11 20:07:09.948 D/FirebaseCrashlytics(22391): Registered Firebase Analytics event receiver for breadcrumbs
+12-11 20:07:09.958 D/FirebaseCrashlytics(22391): Read version control info from string resource
+12-11 20:07:09.970 I/FirebaseCrashlytics(22391): Saved version control info
+12-11 20:07:09.996 D/PackageManager( 1990): applyPostServiceResolutionFilter called by UID: 10091, Packages: [com.example.week5_offline_notes.beta], instantAppPkgName: null, resolveInfos count: 1
+12-11 20:07:09.997 D/PackageManager( 1990): applyPostServiceResolutionFilter result count: 1 for UID: 10091, Packages: [com.example.week5_offline_notes.beta]
+12-11 20:07:10.017 V/FA      (22391): onActivityCreated
+12-11 20:07:10.022 V/FA      (22391): sdkVersion bundled with app, dynamiteVersion: 192000, 216
+12-11 20:07:10.036 V/FA      (22391): App measurement collection enabled
+12-11 20:07:10.040 V/FA      (22391): App measurement enabled for app package, google app id: com.example.week5_offline_notes.beta, 1:<num>:android:e1c29b154e7b94b9f58649
+12-11 20:07:10.048 I/FA      (22391): App measurement initialized, version: 192000
+12-11 20:07:10.048 I/FA      (22391): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-11 20:07:10.049 I/FA      (22391): Faster debug mode event logging enabled. To disable, run:
+12-11 20:07:10.049 I/FA      (22391):   adb shell setprop debug.firebase.analytics.app .none.
+12-11 20:07:10.049 D/FA      (22391): Debug-level message logging enabled
+12-11 20:07:10.052 I/flutter (22391): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+12-11 20:07:10.052 I/flutter (22391):     The application opted out of Impeller by either using the
+12-11 20:07:10.052 I/flutter (22391):     `--no-enable-impeller` flag or the
+12-11 20:07:10.052 I/flutter (22391):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+12-11 20:07:10.052 I/flutter (22391):     These options are going to go away in an upcoming Flutter release. Remove
+12-11 20:07:10.052 I/flutter (22391):     the explicit opt-out. If you need to opt-out, please report a bug describing
+12-11 20:07:10.052 I/flutter (22391):     the issue.
+12-11 20:07:10.052 I/flutter (22391): 
+12-11 20:07:10.052 I/flutter (22391):     https://github.com/flutter/flutter/issues/new?<query>
+12-11 20:07:10.052 I/flutter (22391): 
+12-11 20:07:10.056 V/FA      (22391): Default ad personalization consent from Manifest: denied
+12-11 20:07:10.060 D/FA      (22391): TCF client enabled.
+12-11 20:07:10.060 D/FA      (22391): Register tcfPrefChangeListener.
+12-11 20:07:10.060 V/FA      (22391): Default prefs file: com.example.week5_offline_notes.beta_preferences
+12-11 20:07:10.062 D/FA      (22391): Handle tcf update.
+12-11 20:07:10.067 I/AGA     (22391): New SOCKET connection: com.example.week5_offline_notes.beta (pid 22391, tid 22391)
+12-11 20:07:10.069 V/FA      (22391): Tcf preferences read
+12-11 20:07:10.103 D/FA      (22391): Resetting session stitching token to not null
+12-11 20:07:10.127 V/FA      (22391): Connecting to remote service
+12-11 20:07:10.147 V/FA      (22391): Connection attempt already in progress
+12-11 20:07:10.164 V/FA      (22391): Connection attempt already in progress
+12-11 20:07:10.195 I/AGA     (22391): New SOCKET connection: com.example.week5_offline_notes.beta (pid 22391, tid 22441)
+12-11 20:07:10.333 D/emuglGLESv2_enc(22391): check GLPB with pkg[com.example.week5_offline_notes.beta] with res1[1]
+12-11 20:07:10.335 D/emuglGLESv2_enc(22391): check isUnreal5App with pkg[com.example.week5_offline_notes.beta] with res2[0]
+12-11 20:07:10.335 D/emuglGLESv2_enc(22391): check isUE5PBDisabled with pkg[com.example.week5_offline_notes.beta] with res3[0]
+12-11 20:07:10.337 I/chatty  (22391): uid=10091(com.example.week5_offline_notes.beta) 1.io identical 1 line
+12-11 20:07:10.596 I/line_notes.bet(22391): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.app.UiModeManager$ContrastChangeListener" on path: DexPathList[[zip file "/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk"],nativeLibraryDirectories=[/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/lib/x86_64, /data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk!/lib/x86_64, /system/lib64, /system/vendor/lib64]]
+12-11 20:07:10.598 I/line_notes.bet(22391): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.app.UiModeManager$ContrastChangeListener" on path: DexPathList[[zip file "/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk"],nativeLibraryDirectories=[/data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/lib/x86_64, /data/app/com.example.week5_offline_notes.beta-H_HA2ITVgk8ovpJgiRmnfA==/base.apk!/lib/x86_64, /system/lib64, /system/vendor/lib64]]
+12-11 20:07:10.647 D/FirebaseSessions(22391): App foregrounded on com.example.week5_offline_notes.beta
+12-11 20:07:10.647 D/FirebaseSessions(22391): Process com.example.week5_offline_notes.beta is stale
+12-11 20:07:10.651 V/FA      (22391): Activity resumed, time: 70965773
+12-11 20:07:10.652 D/FirebaseSessions(22391): Cold app start detected
+12-11 20:07:10.653 D/FirebaseSessions(22391): Process com.example.week5_offline_notes.beta is stale
+12-11 20:07:10.656 D/FirebaseCrashlytics(22391): Crashlytics automatic data collection ENABLED by API.
+12-11 20:07:10.667 I/FA      (22391): Tag Manager is not found and thus will not be used
+12-11 20:07:10.668 D/FirebaseCrashlytics(22391): App Quality Sessions session changed: SessionDetails(sessionId=<id>)
+12-11 20:07:10.668 D/FirebaseSessions(22391): Notified CRASHLYTICS of new session <id>
+12-11 20:07:10.688 V/FA      (22391): Connection attempt already in progress
+12-11 20:07:10.690 V/FA      (22391): Connection attempt already in progress
+12-11 20:07:10.702 D/WindowManager( 1990): calling BstHostCallManagerService onActivityDisplayed method, packageName: com.example.week5_offline_notes.beta, activityName: com.example.week5_offline_notes.MainActivity
+12-11 20:07:10.705 I/HCALL   ( 1990): hcallOnActivityDisplayedRpc(com.example.week5_offline_notes.beta, com.example.week5_offline_notes.MainActivity, android)
+12-11 20:07:10.712 E/BstGCallService-JNI( 2262): gcallCommonCommandClbk called: code=1, name=com.example.week5_offline_notes.beta, data=
+12-11 20:07:10.715 D/WindowManager( 1990): calling BstHostCallManagerService setAppConfigDbParams method, packageName: com.example.week5_offline_notes.beta, macrosDisabled: false, showFeedbackPopup: false, mouseCursorStyle: , nativeGamepad: false
+12-11 20:07:10.715 D/WindowManager( 1990): bstSendTopDisplayedOnFocusChange packageName : com.example.week5_offline_notes.beta  activityName : com.example.week5_offline_notes.MainActivity  mouseAction  :   lastSentMouseAction : enableNative
+12-11 20:07:10.716 I/HCALL   ( 1990): hcallSetAppConfigDbParamsRpc(com.example.week5_offline_notes.beta, 0, 0, , 0)
+12-11 20:07:10.716 I/HCALL   ( 1990): hcallSetMouseActionRpc(com.example.week5_offline_notes.beta, com.example.week5_offline_notes.MainActivity, )
+12-11 20:07:10.730 I/AGA     (22391): New SOCKET connection: com.example.week5_offline_notes.beta (pid 22391, tid 22453)
+12-11 20:07:10.750 I/AGA     (22391): New SOCKET connection: com.example.week5_offline_notes.beta (pid 22391, tid 22439)
+12-11 20:07:10.778 I/AGA     (22391): New SOCKET connection: com.example.week5_offline_notes.beta (pid 22391, tid 22439)
+12-11 20:07:10.808 D/emuglGLESv2_enc(22391): check TTCDisabled with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:07:10.903 D/emuglGLESv2_enc(22391): check GLPB with pkg[com.example.week5_offline_notes.beta] with res1[1]
+12-11 20:07:10.905 D/emuglGLESv2_enc(22391): check isUnreal5App with pkg[com.example.week5_offline_notes.beta] with res2[0]
+12-11 20:07:10.907 D/emuglGLESv2_enc(22391): check isUE5PBDisabled with pkg[com.example.week5_offline_notes.beta] with res3[0]
+12-11 20:07:10.928 D/InputMethodManagerService( 1990): packageName=com.example.week5_offline_notes.beta, activityName=com.example.week5_offline_notes.MainActivity
+12-11 20:07:10.939 D/FirebaseCrashlytics(22391): Crashlytics automatic data collection ENABLED by API.
+12-11 20:07:10.950 D/FA      (22391): Connected to remote service
+12-11 20:07:10.951 V/FA      (22391): Processing queued up service tasks: 5
+12-11 20:07:10.967 I/PhenotypeResourceReader( 2579): unable to find any Phenotype resource metadata for com.example.week5_offline_notes.beta
+12-11 20:07:11.035 D/emuglGLESv2_enc(22391): check GLMBRH with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:07:11.038 D/emuglGLESv2_enc(22391): check GLUBPerf with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:07:11.038 V/FA      (22391): Logging telemetry for logEvent from database
+12-11 20:07:11.039 D/emuglGLESv2_enc(22391): check TTCDisabled with pkg[com.example.week5_offline_notes.beta] with res[1]
+12-11 20:07:11.049 D/emuglGLESv2_enc(22391): GL com.example.week5_offline_notes.beta ViewportNeedFlush 0
+12-11 20:07:11.049 V/FA      (22391): Logging telemetry for logEvent from database
+12-11 20:07:11.057 V/FA-SVC  ( 4661): Logging event: origin=clx,name=app_exception(_ae),params=Bundle[{ga_event_origin(_o)=clx, _r=1, engagement_time_msec(_et)=133872, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=<id>, timestamp=<num>, fatal=1}]
+12-11 20:07:11.066 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 500
+12-11 20:07:11.066 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:07:11.068 V/FA-SVC  ( 4661): Scheduling upload, millis: 500
+12-11 20:07:11.068 V/FA-SVC  ( 4661): Background event processing time, ms: 13
+12-11 20:07:11.080 V/FA-SVC  ( 4661): Logging event: origin=auto,name=screen_view(_vs),params=Bundle[{ga_event_origin(_o)=auto, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=<id>}]
+12-11 20:07:11.100 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 966
+12-11 20:07:11.100 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:07:11.107 V/FA-SVC  ( 4661): Scheduling upload, millis: 966
+12-11 20:07:11.109 V/FA-SVC  ( 4661): Background event processing time, ms: 33
+12-11 20:07:11.115 V/FA-SVC  ( 4661): Saving default event parameters, appId, data size: com.example.week5_offline_notes.beta, 2
+12-11 20:07:11.129 D/FA      (22391): Setting app measurement enabled (FE): true
+12-11 20:07:11.130 D/FA      (22391): Updating Scion state (FE)
+12-11 20:07:11.140 D/emuglGLESv2_enc(22391): GL com.example.week5_offline_notes.beta ViewportNeedFlush 0
+12-11 20:07:11.182 D/ActivityManager( 1990): onWindowsDrawn: packageName = com.example.week5_offline_notes.beta, name = com.example.week5_offline_notes.MainActivity, mCallingPackage = null
+12-11 20:07:11.182 I/ActivityManager( 1990): Displayed com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity: +1s454ms (total +58s658ms)
+12-11 20:07:11.196 W/SurfaceFlinger( 1823): Attempting to destroy on removed layer: AppWindowToken{592448e token=Token{2b90c89 ActivityRecord{afc5b90 u0 com.example.week5_offline_notes.beta/com.example.week5_offline_notes.MainActivity t47}}}#0
+12-11 20:07:11.221 I/TRuntime.CctTransportBackend(22391): Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-11 20:07:11.352 W/SurfaceFlinger( 1823): Attempting to set client state on removed layer: Splash Screen com.example.week5_offline_notes.beta#1
+12-11 20:07:11.352 W/SurfaceFlinger( 1823): Attempting to destroy on removed layer: Splash Screen com.example.week5_offline_notes.beta#1
+12-11 20:07:11.496 D/FirebaseSessions(22391): Fetched settings: {"settings_version":3,"cache_duration":160871,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"<org-id>","bundle_id":"com.example.week5_offline_notes.beta"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-11 20:07:11.507 D/FirebaseSessions(22391): Remote settings cache not expired. Using cached values.
+12-11 20:07:11.510 D/FirebaseCrashlytics(22391): Crashlytics automatic data collection ENABLED by API.
+12-11 20:07:11.518 D/FirebaseSessions(22391): Session Event Type: SESSION_START
+12-11 20:07:11.519 D/FirebaseSessions(22391): Successfully logged Session Start event.
+12-11 20:07:12.077 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:07:12.079 V/FA-SVC  ( 4661): Starting upload from DelayedRunnable
+12-11 20:07:12.092 V/FA-SVC  ( 4661): Updated engagement user property. scope, value: lifetime, 22311198
+12-11 20:07:12.096 V/FA-SVC  ( 4661): Updated engagement user property. scope, value: session-scoped, 16604684
+12-11 20:07:12.097 V/FA-SVC  ( 4661): Checking account type status for ad personalization signals
+12-11 20:07:12.110 V/FA-SVC  ( 4661): Saving bundle, size: 520
+12-11 20:07:12.122 V/FA-SVC  ( 4661): Updated engagement user property. scope, value: lifetime, 133873
+12-11 20:07:12.124 V/FA-SVC  ( 4661): Updated engagement user property. scope, value: session-scoped, 133872
+12-11 20:07:12.124 V/FA-SVC  ( 4661): Checking account type status for ad personalization signals
+12-11 20:07:12.136 W/FA-SVC  ( 4661): Did not find measurement config or missing version info. appId: com.example.week5_offline_notes.beta
+12-11 20:07:12.137 V/FA-SVC  ( 4661): Saving bundle, size: 534
+12-11 20:07:12.143 D/FA-SVC  ( 4661): Uploading events. Elapsed time since last upload attempt (ms): 1014
+12-11 20:07:12.149 V/FA-SVC  ( 4661): Uploading data. app, uncompressed size, data: com.uncube.launcher3, 565, 
+12-11 20:07:12.149 V/FA-SVC  ( 4661): batch {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):   bundle {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     protocol_version: 1
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     platform: android
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     gmp_version: 114010
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     uploading_gmp_version: 241017
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     dynamite_version: 136
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     config_version: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     gmp_app_id: 1:<num>:android:d5a0825c8d8021d8a56d3b
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     admob_app_id: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     app_id: com.uncube.launcher3
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     app_version: 1078
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     app_version_major: 1078
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     firebase_instance_id: <id>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     dev_cert_hash: -<num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     app_store: manual_install
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     upload_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     start_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     end_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     previous_bundle_start_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     previous_bundle_end_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     app_instance_id=<id>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     resettable_device_id: <ad-id>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     ds_id: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     limited_ad_tracking: false
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     os_version: 9
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     device_model: SM-G998B
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_default_language: en-us
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     time_zone_offset_minutes: 420
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     bundle_sequential_index: 15
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     service_upload: true
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     health_monitor: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     consent_signals: G1--
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     is_dma_region: false
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     consent_diagnostics: 19913
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     target_os_version: 35
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: non_personalized_ads(_npa)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: first_open_time(_fot)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       int_value: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: first_open_after_install(_fi)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: ga_session_number(_sno)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       int_value: 4
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: ga_session_id(_sid)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       int_value: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: lifetime_user_engagement(_lte)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       int_value: 22311198
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: session_user_engagement(_se)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       int_value: 16604684
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     event {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       name: user_engagement(_e)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       previous_timestamp_millis: <num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         name: ga_event_origin(_o)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         string_value: auto
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         name: engagement_time_msec(_et)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         int_value: 2566
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         name: ga_screen_class(_sc)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         string_value: HomeActivity
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         name: ga_screen_id(_si)
+12-11 20:07:12.149 V/FA-SVC  ( 4661):         int_value: -<num>
+12-11 20:07:12.149 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.149 V/FA-SVC  ( 4661):   }
+12-11 20:07:12.149 V/FA-SVC  ( 4661): }
+12-11 20:07:12.150 V/FA-SVC  ( 4661): Not stopping services. fetch, network, upload: false, true, false
+12-11 20:07:12.154 V/FA-SVC  ( 4661): Uploading data. size: 523
+12-11 20:07:12.314 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 3599998
+12-11 20:07:12.314 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:07:12.314 V/FA-SVC  ( 4661): Scheduling upload, millis: 3599998
+12-11 20:07:12.315 V/FA-SVC  ( 4661): Successful upload. Got network response. code, size: 204, 0
+12-11 20:07:12.319 D/FA-SVC  ( 4661): Uploading events. Elapsed time since last upload attempt (ms): 6
+12-11 20:07:12.326 V/FA-SVC  ( 4661): Uploading data. app, uncompressed size, data: com.example.week5_offline_notes.beta, 648, 
+12-11 20:07:12.326 V/FA-SVC  ( 4661): batch {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):   bundle {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     protocol_version: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     platform: android
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     gmp_version: 192000
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     uploading_gmp_version: 241017
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     dynamite_version: 216
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     gmp_app_id: 1:<num>:android:e1c29b154e7b94b9f58649
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     admob_app_id: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     app_id: com.example.week5_offline_notes.beta
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     app_version: 1.2.0-beta.1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     app_version_major: 3
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     firebase_instance_id: <id>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     dev_cert_hash: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     app_store: manual_install
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     upload_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     start_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     end_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     previous_bundle_start_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     previous_bundle_end_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     app_instance_id=<id>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     resettable_device_id: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     ds_id: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     os_version: 9
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     device_model: SM-G998B
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_default_language: en-us
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     time_zone_offset_minutes: 420
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     bundle_sequential_index: 5
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     service_upload: true
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     health_monitor: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     consent_signals: G1--
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     is_dma_region: true
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     core_platform_services: -
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     consent_diagnostics: 19993
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     target_os_version: 36
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: non_personalized_ads(_npa)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: first_open_time(_fot)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       int_value: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: first_open_after_install(_fi)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: ga_session_number(_sno)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: ga_session_id(_sid)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       int_value: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: lifetime_user_engagement(_lte)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       int_value: 133873
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     user_property {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       set_timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: session_user_engagement(_se)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       string_value: 
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       int_value: 133872
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     event {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: app_exception(_ae)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       previous_timestamp_millis: 0
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: ga_event_origin(_o)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         string_value: clx
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: _r
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: engagement_time_msec(_et)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: 133872
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: ga_screen_class(_sc)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         string_value: MainActivity
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: ga_screen_id(_si)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: _dbg
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: timestamp
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: fatal
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     event {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       name: screen_view(_vs)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       timestamp_millis: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       previous_timestamp_millis: 0
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: ga_event_origin(_o)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         string_value: auto
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: _r
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: ga_screen_class(_sc)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         string_value: MainActivity
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: ga_screen_id(_si)
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: <num>
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       param {
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         name: _dbg
+12-11 20:07:12.326 V/FA-SVC  ( 4661):         int_value: 1
+12-11 20:07:12.326 V/FA-SVC  ( 4661):       }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):     }
+12-11 20:07:12.326 V/FA-SVC  ( 4661):   }
+12-11 20:07:12.326 V/FA-SVC  ( 4661): }
+12-11 20:07:12.326 V/FA-SVC  ( 4661): Not stopping services. fetch, network, upload: false, true, false
+12-11 20:07:12.326 V/FA-SVC  ( 4661): Stopping uploading service(s)
+12-11 20:07:12.329 V/FA-SVC  ( 4661): Uploading data. size: 549
+12-11 20:07:12.467 V/FA-SVC  ( 4661): Upload scheduled in approximately ms: 3599997
+12-11 20:07:12.467 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:07:12.470 V/FA-SVC  ( 4661): Scheduling upload, millis: 3599997
+12-11 20:07:12.472 V/FA-SVC  ( 4661): Successful upload. Got network response. code, size: 204, 0
+12-11 20:07:12.481 V/FA-SVC  ( 4661): Nothing to upload or uploading impossible
+12-11 20:07:12.481 V/FA-SVC  ( 4661): Unscheduling upload
+12-11 20:07:12.486 V/FA-SVC  ( 4661): Stopping uploading service(s)
+12-11 20:07:13.022 I/TRuntime.CctTransportBackend(22391): Status Code: 200
+12-11 20:07:15.746 D/ProfileInstaller(22391): Skipping profile installation for com.example.week5_offline_notes.beta
+12-11 20:07:16.143 V/FA      (22391): Inactivity, disconnecting from the service
+12-11 20:07:43.049 I/TRuntime.CctTransportBackend(22391): Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-11 20:07:45.817 I/TRuntime.CctTransportBackend(22391): Status Code: 200
