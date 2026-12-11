@@ -108,7 +108,24 @@ class NotesSyncNotifier extends AsyncNotifier<int> {
     return result.count;
   }
 
+  /// Hanya satu sinkronisasi pada satu waktu. Status "sedang berjalan"
+  /// disimpan di [notesSyncingProvider] (bukan di state ini) supaya tombol
+  /// tidak ikut berputar saat jumlah dirty sekadar dimuat ulang setelah
+  /// tambah/hapus catatan.
   Future<int> synchronize() async {
+    final syncing = ref.read(notesSyncingProvider.notifier);
+    if (ref.read(notesSyncingProvider)) {
+      throw const LocalFailure('Sinkronisasi sedang berjalan.');
+    }
+    syncing.set(true);
+    try {
+      return await _synchronize();
+    } finally {
+      syncing.set(false);
+    }
+  }
+
+  Future<int> _synchronize() async {
     state = const AsyncLoading();
     final result = await ref.read(syncNotesProvider)(
       forceOffline: ref.read(forceOfflineProvider),
@@ -127,6 +144,18 @@ class NotesSyncNotifier extends AsyncNotifier<int> {
     return result.count;
   }
 }
+
+class NotesSyncingNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) => state = value;
+}
+
+/// `true` selama [NotesSyncNotifier.synchronize] berjalan.
+final notesSyncingProvider = NotifierProvider<NotesSyncingNotifier, bool>(
+  NotesSyncingNotifier.new,
+);
 
 final notesSyncProvider = AsyncNotifierProvider<NotesSyncNotifier, int>(
   NotesSyncNotifier.new,
