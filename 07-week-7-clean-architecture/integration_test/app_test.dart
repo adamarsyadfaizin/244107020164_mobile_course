@@ -21,6 +21,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:week5_offline_notes/core/failures.dart';
 import 'package:week5_offline_notes/data/local/db.dart';
 import 'package:week5_offline_notes/features/notes/data/repositories/note_repository_impl.dart';
+import 'package:week5_offline_notes/features/notes/domain/usecases/sync_notes.dart';
 import 'package:week5_offline_notes/features/notes/presentation/providers/notes_providers.dart';
 import 'package:week5_offline_notes/features/settings/domain/repositories/prefs_repository.dart';
 import 'package:week5_offline_notes/features/settings/presentation/providers/settings_providers.dart';
@@ -62,14 +63,27 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   var surfaceConverted = false;
-  Future<void> shot(WidgetTester tester, String name) async {
+  Future<void> shot(
+    WidgetTester tester,
+    String name, {
+    bool settle = true,
+  }) async {
     if (!_screenshots) return;
     // Android: permukaan cukup dikonversi sekali per test.
     if (!surfaceConverted) {
       await binding.convertFlutterSurfaceToImage();
       surfaceConverted = true;
     }
-    await tester.pumpAndSettle();
+    // settle: false untuk memotret keadaan yang sedang beranimasi (spinner).
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      // Binding integrasi hanya merender saat dipompa; beberapa frame
+      // berturut-turut agar busur spinner sudah memanjang.
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+    }
     await binding.takeScreenshot(name);
   }
 
@@ -85,6 +99,15 @@ void main() {
         overrides: [
           noteRepositoryProvider.overrideWithValue(repository),
           prefsRepositoryProvider.overrideWithValue(_MemoryPrefs()),
+          // Hanya saat memotret: upload diperpanjang agar spinner sempat
+          // difoto. Run biasa (flutter test) memakai upload asli 1 detik.
+          if (_screenshots)
+            syncNotesProvider.overrideWithValue(
+              SyncNotes(
+                repository,
+                upload: () => Future<void>.delayed(const Duration(seconds: 3)),
+              ),
+            ),
         ],
         child: const MyApp(),
       ),
@@ -154,9 +177,21 @@ void main() {
     expect(find.text('Belanja mingguan'), findsNothing);
 
     // 6. Sinkronkan. Upload simulasi berjalan 1 detik WAKTU NYATA di
-    //    perangkat. pumpAndSettle tidak menunggunya (tidak ada animasi selama
-    //    upload), jadi tunggu sampai hasilnya terlihat, dengan batas waktu.
-    await tester.tap(find.byKey(const Key('sync-button')));
+    //    perangkat. Selama itu tombol harus menampilkan spinner dan nonaktif
+    //    (issue #25), lalu ditunggu sampai hasilnya terlihat, dengan batas
+    //    waktu, bukan jeda tetap.
+    final syncButton = find.byKey(const Key('sync-button'));
+    await tester.tap(syncButton);
+    await tester.pump();
+    expect(
+      find.descendant(
+        of: syncButton,
+        matching: find.byType(CircularProgressIndicator),
+      ),
+      findsOneWidget,
+    );
+    expect(tester.widget<IconButton>(syncButton).onPressed, isNull);
+    await shot(tester, '03-sedang-sinkron', settle: false);
     await _pumpUntilFound(
       tester,
       find.text('2 catatan berhasil disinkronkan.'),
@@ -164,7 +199,7 @@ void main() {
     expect(find.text('2 catatan berhasil disinkronkan.'), findsOneWidget);
     expect(find.text('0 dirty'), findsOneWidget);
     expect(find.text('Belum tersinkron'), findsNothing);
-    await shot(tester, '03-tersinkron');
+    await shot(tester, '04-tersinkron');
 
     // 7. Hapus "Rapat tim".
     final rapatTile = find.ancestor(
@@ -177,7 +212,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Rapat tim'), findsNothing);
     expect(find.text('Belanja bulanan'), findsOneWidget);
-    await shot(tester, '04-setelah-hapus');
+    await shot(tester, '05-setelah-hapus');
 
     // 8. Data benar-benar tersimpan di SQLite perangkat, bukan hanya di UI.
     final stored = await repository.fetchNotes();

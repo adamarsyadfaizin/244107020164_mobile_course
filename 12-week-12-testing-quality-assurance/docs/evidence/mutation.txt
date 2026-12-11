@@ -17,6 +17,15 @@
     gagal: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
 - hapus gagal tanpa pesan: TERTANGKAP oleh test/notes_page_widget_test.dart
     gagal: NotesPage hapus gagal: daftar tetap tampil dan pengguna diberi tahu
+- sinkron ganda tidak ditolak notifier: TERTANGKAP oleh test/notes_page_widget_test.dart
+    gagal: NotesPage sinkronisasi notifier menolak sinkron kedua selagi yang pertama berjalan
+- tombol sinkron tidak dinonaktifkan: TERTANGKAP oleh test/notes_page_widget_test.dart
+    gagal: NotesPage sinkronisasi selama upload: tombol menampilkan indikator dan nonaktif
+- status sinkron tidak di-reset saat gagal: TERTANGKAP oleh test/notes_page_widget_test.dart
+    gagal: NotesPage sinkronisasi gagal: pesan error dan chip TIDAK menjadi "0 dirty"
+    gagal: NotesPage sinkronisasi ketukan ganda selama upload hanya menjalankan satu sinkron
+    gagal: NotesPage sinkronisasi menambah catatan selama upload: spinner selesai, catatan baru tetap dirty
 - sync tidak me-refresh chip: TERTANGKAP oleh test/notes_page_widget_test.dart
+    gagal: NotesPage sinkronisasi menambah catatan selama upload: spinner selesai, catatan baru tetap dirty
     gagal: NotesPage sinkronisasi sukses: snackbar jumlah terkirim dan chip menjadi 0
 SEMUA MUTASI TERTANGKAP

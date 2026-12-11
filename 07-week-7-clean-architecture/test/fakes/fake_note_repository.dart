@@ -77,7 +77,9 @@ class FakeNoteRepository implements NoteRepository {
       id: items.length + 1,
       title: title,
       body: body,
-      updatedAt: DateTime(2026, 9, 27),
+      // Seperti repository asli: waktu tulis = sekarang (penting untuk
+      // cutoff sinkronisasi).
+      updatedAt: DateTime.now(),
       dirty: true,
     );
     items.add(note);

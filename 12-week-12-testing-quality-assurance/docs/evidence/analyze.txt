@@ -1,6 +1,6 @@
 $ dart format --output=none --set-exit-if-changed lib test integration_test test_driver
-Formatted 77 files (0 changed) in 0.40 seconds.
+Formatted 77 files (0 changed) in 0.24 seconds.
 
 $ flutter analyze
 Analyzing 07-week-7-clean-architecture...                       
-No issues found! (ran in 5.9s)
+No issues found! (ran in 5.6s)
