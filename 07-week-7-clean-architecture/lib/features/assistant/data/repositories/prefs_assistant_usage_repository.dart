@@ -5,7 +5,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/repositories/assistant_usage_repository.dart';
 
 /// Hitungan harian dan cache jawaban (maks [maxCacheEntries], FIFO) di
-/// SharedPreferences. Hanya jawaban yang di-cache, bukan prompt/catatan.
+/// SharedPreferences. Hanya jawaban yang di-cache, bukan prompt/catatan;
+/// kuncinya hash FNV-1a dari prompt yang sudah diredaksi.
+///
+/// Week 15 (OWASP M9/M6, SEC-003): jawaban AI bisa merangkum isi catatan dan
+/// SharedPreferences tidak terenkripsi, jadi umurnya dibatasi:
+/// - cache diberi tanggal dan hanya berlaku pada hari yang sama; cache hari
+///   lain (atau format lama tanpa tanggal) dibuang saat dibaca/ditulis;
+/// - [clearCache] dipanggil saat API key dihapus.
 class PrefsAssistantUsageRepository implements AssistantUsageRepository {
   PrefsAssistantUsageRepository({DateTime Function()? now})
     : _now = now ?? DateTime.now;
@@ -33,14 +40,20 @@ class PrefsAssistantUsageRepository implements AssistantUsageRepository {
     await prefs.setInt(_countKey, count + 1);
   }
 
+  /// Isi cache hari ini. Cache basi/rusak dihapus dari penyimpanan.
   Future<Map<String, dynamic>> _cache(SharedPreferences prefs) async {
     final raw = prefs.getString(_cacheKey);
     if (raw == null) return {};
     try {
-      return Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      final decoded = jsonDecode(raw) as Map;
+      if (decoded['date'] == _today && decoded['entries'] is Map) {
+        return Map<String, dynamic>.from(decoded['entries'] as Map);
+      }
     } on Object {
-      return {};
+      // Format rusak diperlakukan sama dengan cache basi.
     }
+    await prefs.remove(_cacheKey);
+    return {};
   }
 
   @override
@@ -59,6 +72,15 @@ class PrefsAssistantUsageRepository implements AssistantUsageRepository {
     while (cache.length > maxCacheEntries) {
       cache.remove(cache.keys.first);
     }
-    await prefs.setString(_cacheKey, jsonEncode(cache));
+    await prefs.setString(
+      _cacheKey,
+      jsonEncode({'date': _today, 'entries': cache}),
+    );
+  }
+
+  @override
+  Future<void> clearCache() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_cacheKey);
   }
 }

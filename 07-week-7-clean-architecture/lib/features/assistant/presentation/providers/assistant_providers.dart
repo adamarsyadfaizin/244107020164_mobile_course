@@ -49,8 +49,11 @@ class ApiKeyStatusNotifier extends AsyncNotifier<bool> {
     ref.invalidateSelf();
   }
 
+  /// Menghapus key sekaligus cache jawaban AI: pengguna yang mencabut key
+  /// tidak mengharapkan jawaban lama (yang bisa memuat isi catatan) tertinggal.
   Future<void> delete() async {
     await ref.read(apiKeyRepositoryProvider).delete();
+    await ref.read(assistantUsageRepositoryProvider).clearCache();
     ref.invalidateSelf();
   }
 }

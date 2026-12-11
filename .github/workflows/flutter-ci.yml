@@ -142,11 +142,15 @@ jobs:
           echo "CHANNEL=${channel}" >> "$GITHUB_ENV"
           echo "kanal=${channel} flags=${flags}"
 
+      # Week 15 (OWASP M7, SEC-005): nama kelas/fungsi Dart di libapp.so
+      # diobfuskasi. Simbol untuk membaca stack trace disimpan terpisah
+      # (artefak symbols-*, tidak ikut APK/AAB); baca dengan
+      # `flutter symbolize -i <trace> -d <file .symbols sesuai ABI>`.
       - name: flutter build apk --release
-        run: flutter build apk --release ${BUILD_FLAGS}
+        run: flutter build apk --release ${BUILD_FLAGS} --obfuscate --split-debug-info=build/symbols/apk
 
       - name: flutter build appbundle --release
-        run: flutter build appbundle --release ${BUILD_FLAGS}
+        run: flutter build appbundle --release ${BUILD_FLAGS} --obfuscate --split-debug-info=build/symbols/aab
 
       # Build hijau belum tentu benar: template Flutter hanya memberi izin
       # INTERNET pada debug/profile, sehingga APK release sempat lolos CI
@@ -164,6 +168,30 @@ jobs:
             echo "::error::APK release meminta izin advertising ID / ad services"; exit 1
           fi
           "$aapt2" dump badging "$apk" | grep -E "^package:" | tee build/badging.txt
+
+      # Week 15: hardening harus benar-benar ada di APK, bukan hanya di source.
+      - name: Periksa hardening di APK release (backup, jaringan, obfuskasi)
+        run: |
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          "$aapt2" dump xmltree "$apk" --file AndroidManifest.xml > build/manifest.txt
+          grep -qE "allowBackup\(0x01010280\)=false" build/manifest.txt \
+            || { echo "::error::allowBackup tidak false di APK release"; exit 1; }
+          grep -q "networkSecurityConfig" build/manifest.txt \
+            || { echo "::error::networkSecurityConfig tidak ada di APK release"; exit 1; }
+          if grep -q "debuggable" build/manifest.txt; then
+            echo "::error::APK release debuggable"; exit 1
+          fi
+          unzip -p "$apk" lib/arm64-v8a/libapp.so > build/libapp.so
+          for name in NotesNotifier SecureApiKeyRepository GeminiAiRepository; do
+            if grep -qa "$name" build/libapp.so; then
+              echo "::error::nama kelas $name terbaca di libapp.so (obfuskasi tidak aktif)"; exit 1
+            fi
+          done
+          # Regresi: string data (nama event Analytics) tidak ikut diubah.
+          grep -qa "notes_sync" build/libapp.so \
+            || { echo "::error::nama event notes_sync hilang dari libapp.so"; exit 1; }
+          echo "hardening OK: allowBackup=false, networkSecurityConfig, tidak debuggable, Dart terobfuskasi"
 
       # Pada event PR, GITHUB_SHA adalah merge commit sementara
       # (refs/pull/N/merge); commit branch yang dibangun ada di head.sha.
@@ -199,5 +227,13 @@ jobs:
             ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release.apk
             ${{ env.APP_DIR }}/build/app/outputs/bundle/release/app-release.aab
             ${{ env.APP_DIR }}/build/build-info.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Simpan simbol debug Dart (untuk flutter symbolize)
+        uses: actions/upload-artifact@v7
+        with:
+          name: symbols-${{ env.CHANNEL }}-${{ env.VERSION }}-run${{ github.run_number }}
+          path: ${{ env.APP_DIR }}/build/symbols/
           if-no-files-found: error
           retention-days: 7

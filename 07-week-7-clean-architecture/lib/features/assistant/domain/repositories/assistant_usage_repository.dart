@@ -5,4 +5,7 @@ abstract interface class AssistantUsageRepository {
   Future<void> recordRequest();
   Future<String?> cachedAnswer(String key);
   Future<void> cacheAnswer(String key, String answer);
+
+  /// Menghapus semua jawaban tersimpan (dipanggil saat API key dihapus).
+  Future<void> clearCache();
 }

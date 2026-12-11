@@ -50,10 +50,32 @@ class SettingsPage extends ConsumerWidget {
               ),
             ),
           ),
+          const _TelemetryConsentTile(),
           const AssistantSettingsSection(),
           if (ref.watch(betaToolsEnabledProvider)) const _BetaToolsSection(),
         ],
       ),
+    );
+  }
+}
+
+/// Week 15 (OWASP M6, SEC-004): persetujuan telemetri, mati secara default.
+class _TelemetryConsentTile extends ConsumerWidget {
+  const _TelemetryConsentTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final consent = ref.watch(telemetryConsentProvider);
+    return SwitchListTile(
+      key: const Key('telemetry-consent'),
+      title: const Text('Kirim laporan crash & statistik'),
+      subtitle: const Text(
+        'Opsional. Hanya data teknis dan hasil sinkron, tanpa isi catatan.',
+      ),
+      value: consent.value ?? false,
+      onChanged: consent.isLoading
+          ? null
+          : (value) => ref.read(telemetryConsentProvider.notifier).set(value),
     );
   }
 }
